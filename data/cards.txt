@@ -1,0 +1,479 @@
+# Flashcards. Format: "@ id [tag]" then F: (front) and B: (back). Markdown + $math$ allowed.
+# tags: def = 定義, formula = 公式, compare = 比較, phrase = 答題金句, calc = 計數要點
+
+# ---------------- L1 ----------------
+@ L1c01 [def]
+F: 用英文寫出 **digital image** 的定義。
+B: An image is a two-dimensional function $f(x,y)$, where $x$ and $y$ are **spatial (plane) coordinates** and the value of $f$ at $(x,y)$ is the **intensity (gray level)** at that point. When $x, y$ and $f$ are all **finite, discrete** quantities, it is a **digital image**.
+
+@ L1c02 [def]
+F: **Pixel** 係乜？Digital image processing 係乜？
+B: A digital image is composed of a **finite number of elements** called **image elements / pixels**, each with a particular location and value. **Digital image processing** = processing digital images by means of a digital computer.
+
+@ L1c03 [compare]
+F: EM spectrum 七個 bands，按 **能量由低到高** 排列？
+B: **Radio → Microwave → Infrared → Visible → Ultraviolet → X-ray → Gamma**（能量↑ = frequency↑ = wavelength↓）。口訣：Red Monkeys In Vans Use X-ray Glasses。
+
+@ L1c04 [compare]
+F: 配對 imaging modality 與 band：MRI、CT、PET / bone scan、thermal imaging、radar、fluorescence microscopy、ultrasound。
+B: MRI → **Radio**；CT → **X-ray**；PET / bone scan → **Gamma**；thermal → **Infrared**；radar → **Microwave**；fluorescence microscopy → **Ultraviolet**；ultrasound → **唔係 EM（聲波 acoustic）**。
+
+@ L1c05 [compare]
+F: Low / Mid / High-level processing 各自的例子同 input→output？
+B: **Low**：acquisition、enhancement、restoration、colour、compression（image → image）。**Mid**：segmentation、object recognition（image → attributes）。**High**：scene understanding（"making sense" of recognized objects）。
+
+@ L1c06 [compare]
+F: Image processing vs Computer vision vs Computer graphics？
+B: Image processing：image → image；Computer vision：image → understanding / description；Computer graphics：model / description → image（方向相反）。
+
+# ---------------- L2 ----------------
+@ L2c01 [compare]
+F: **Cones** 的數量、功能、分佈、光線條件？
+B: **6–7 million**；resolve **colour and fine details**（high spatial acuity）；**most dense in the centre of the retina (fovea)**；active at higher light levels → **photopic vision**。
+
+@ L2c02 [compare]
+F: **Rods** 的數量、功能、分佈、光線條件？
+B: **75–150 million**；vision at **low light levels** → **scotopic vision**；most dense at **~20° off the fovea**；冇 colour。
+
+@ L2c03 [def]
+F: Blind spot 同 fovea 係乜？
+B: **Blind spot**：absence of receptors（optic nerve 離開眼球處）。**Fovea**：central portion of the retina（cones 最密）。
+
+@ L2c04 [def]
+F: Eye 的 cornea、choroid（iris）、retina、lens 各自功能？
+B: **Cornea**：tough, transparent tissue covering the surface, protects the eye。**Choroid**：network of blood vessels providing nutrition；**iris** controls the amount of light entering by varying the central opening (pupil)。**Retina**：light receptors (cones & rods)，image formed here。**Lens**：refracts light onto the retina；**changes shape** to change focal length。
+
+@ L2c05 [calc]
+F: 15 m 高的樹距離 100 m，focal length 17 mm，retinal image 有幾高？
+B: 相似三角形：$\frac{15}{100}=\frac{h}{17}\Rightarrow h = 2.55$ mm。（對遠物 focal length ≈ 17 mm，最大。）
+
+@ L2c06 [phrase]
+F: 用英文解釋 **Mach band effect**。
+B: The visual system tends to **undershoot or overshoot around the boundary** of regions of different intensities, so we perceive bright/dark bands near edges although the actual intensity is constant → perceived brightness is **not a simple function of intensity**.
+
+@ L2c07 [phrase]
+F: 用英文解釋 **simultaneous contrast**。
+B: A region's perceived brightness **depends on its background**: the same gray square **appears darker as the background becomes lighter**.
+
+@ L2c08 [formula]
+F: Image formation model 公式同各項範圍？
+B: $f(x,y)=i(x,y)\,r(x,y)$；illumination $0\le i<\infty$；reflectance $0\le r\le1$（0 全吸收、1 全反射）。Transmission（X-ray）時用 **transmittance** 代替 reflectance。
+
+@ L2c09 [def]
+F: Typical illumination / reflectance 數值？
+B: Illumination：sunny 90,000、cloudy 10,000、office 1,000、night 0.1 lm/m²。Reflectance：black velvet 0.01、stainless steel 0.65、flat-white wall 0.80、snow 0.93。
+
+@ L2c10 [phrase]
+F: **Sampling** vs **Quantization**（英文定義）？
+B: **Sampling** = digitizing the **coordinate values**；**Quantization** = digitizing the **amplitude (intensity) values**。Sampling 決定 spatial resolution，quantization 決定 intensity resolution。
+
+@ L2c11 [formula]
+F: $k$-bit、$M\times N$ 圖要幾多 bits？有幾多 gray levels？
+B: $L = 2^k$ levels，範圍 $[0, L-1]$；storage $b = M\times N\times k$ bits。例：1024×1024×8 = 8,388,608 bits = 1 MB。
+
+@ L2c12 [phrase]
+F: 乜嘢係 **false contouring**？
+B: When the number of intensity levels is too small, **ridge-like false contours** appear in areas of smooth intensity variation（L ≤ 16 開始明顯）—— 因為 intensity resolution 不足。
+
+@ L2c13 [compare]
+F: Spatial resolution vs intensity resolution？
+B: **Spatial**：smallest discernible **detail**（line pairs / dots per unit distance, **dpi**）。**Intensity**：smallest discernible **change in intensity level**（用 levels 數或 bits 數表示）。
+
+@ L2c14 [def]
+F: 點解 "more pixels ≠ better resolution"？
+B: Pixel 冇 physical size；可以用 **interpolation**（例如 digital zoom 36×50 → 360×500）人工加 pixels，但**不會增加細節**。
+
+@ L2c15 [def]
+F: 三種 sensor 排列及例子？
+B: **Single sensing element**（photodiode + mechanical motion：inexpensive 但 slow、not portable）；**in-line sensor strip**（linear：scanner、airborne；circular ring：medical **CT**，cross-sectional images）；**sensor arrays**（digital camera 主流，**CCD**：response ∝ integral of light energy on the sensor）。
+
+@ L2c16 [def]
+F: $N_4(p)$、$N_D(p)$、$N_8(p)$？
+B: $N_4$：$(x\pm1,y),(x,y\pm1)$（上下左右）；$N_D$：$(x\pm1,y\pm1)$（四斜角）；$N_8 = N_4\cup N_D$。
+
+@ L2c17 [def]
+F: 4-、8-、m-adjacency 定義（$p,q$ 值都屬 $V$）？
+B: 4：$q\in N_4(p)$。8：$q\in N_8(p)$。**m**：$q\in N_4(p)$，**或** $q\in N_D(p)$ **且** $N_4(p)\cap N_4(q)$ **冇任何值屬於 $V$ 的 pixel**。
+
+@ L2c18 [phrase]
+F: 點解要有 m-adjacency？
+B: m-adjacency is introduced to **eliminate the ambiguities (multiple paths) that arise when 8-adjacency is used**.
+
+@ L2c19 [def]
+F: Digital path 的定義同 path length？
+B: Sequence of **distinct** pixels $(x_0,y_0),\dots,(x_n,y_n)$ where consecutive pixels are adjacent. **Length = $n$**（步數 = pixel 數 − 1）。起點 = 終點 → closed path。
+
+@ L2c20 [def]
+F: Connected component、connected set、region？
+B: Connected component：與 $p$ 在 $S$ 中相連的所有 pixels。Connected set：$S$ 只有**一個** component。**Region**：一個 connected set。
+
+@ L2c21 [def]
+F: Adjacent vs disjoint regions？
+B: $R_i\cup R_j$ 是 connected set → **adjacent**；否則 **disjoint**。（regions 只用 4- 或 8-adjacency；只靠斜角連住 → 8-adj 下 adjacent、4-adj 下 disjoint。）
+
+@ L2c22 [def]
+F: Boundary（inner / outer）定義？
+B: Boundary of $R$ = pixels in $R$ that are adjacent to pixels in the complement of $R$（at least one background neighbour）。Outer boundary = 在 background 那邊的 boundary pixels。只斜角接觸 background 的 pixel：8-adj 計 boundary、4-adj 唔計。
+
+@ L2c23 [formula]
+F: $D_e$、$D_4$、$D_8$ 公式及等距輪廓形狀？
+B: $D_e=\sqrt{(x-u)^2+(y-v)^2}$（圓）；$D_4 = |x-u|+|y-v|$（**city-block，菱形 diamond**）；$D_8=\max(|x-u|,|y-v|)$（**chessboard，正方形**）。$D_8\le D_e\le D_4$。
+
+@ L2c24 [def]
+F: $D_m$ 同 $D_4$/$D_8$ 有乜分別？
+B: $D_4, D_8$ **只取決於座標**，independent of paths / pixel values。$D_m$ = **shortest m-path** 長度，**取決於沿路 pixels 及其 neighbours 的值**。
+
+@ L2c25 [def]
+F: 表示 digital image 的三種方法？常見格式？
+B: ① surface plot ② visual intensity array ③ 2-D numeric matrix。Grayscale（1 value/pixel）、RGB（3）、**RGBA**（+ alpha = opacity，4）。
+
+# ---------------- L3 ----------------
+@ L3c01 [phrase]
+F: Intensity transformation 定義 + 點樣高效實作？
+B: Changes each pixel's intensity by a mapping function $s=T(r)$（只睇 pixel 自己）；implemented as a **look-up table (LUT)**：預先計好 $\text{round}[T(0)],\dots,\text{round}[T(L-1)]$。
+
+@ L3c02 [formula]
+F: Threshold、Negative、Log、Power-law 四條公式？
+B: Threshold $s=\begin{cases}0&r<T\\L-1&r>T\end{cases}$；Negative $s=L-1-r$；Log $s=c\log(1+r)$；Gamma $s=cr^\gamma$。
+
+@ L3c03 [compare]
+F: Negative 同 Log transformation 的用途？
+B: **Negative**：enhancing white/grey detail embedded in **dark regions**（mammogram lesion）。**Log**：maps a **narrow range of low intensities into a wider range**（stretch dark, compress bright）→ 顯示 **Fourier spectrum**。
+
+@ L3c04 [compare]
+F: $\gamma<1$ 同 $\gamma>1$ 的效果及適用圖像？
+B: $\gamma<1$：stretch **low** intensities、compress high → **變光**，用於**太暗**圖（MRI、spectrum）；γ 太細會 washed-out。$\gamma>1$：stretch **high** intensities → **變暗、對比↑**，用於 **washed-out / 太光** 圖（aerial image）。
+
+@ L3c05 [phrase]
+F: 乜嘢係 gamma correction？
+B: Devices (camera, printer, **monitor**) have a power-law response $B=V^{\gamma_0}$ (e.g., $\gamma_0=2.5$ makes images darker). **Gamma correction (gamma encoding)** pre-processes the image with $s=r^{1/\gamma_0}$ so the displayed result looks correct.
+
+@ L3c06 [formula]
+F: Contrast stretching 公式？Thresholding 係佢的乜嘢特例？
+B: $(r_1,s_1)=(r_{\min},0)$、$(r_2,s_2)=(r_{\max},L-1)$：$s=\dfrac{r-r_{\min}}{r_{\max}-r_{\min}}(L-1)$。特例：$r_1=r_2$、$s_1=0$、$s_2=L-1$ → **thresholding**。
+
+@ L3c07 [def]
+F: Intensity-level slicing 兩種做法？
+B: Highlight range $[A,B]$：(a) $[A,B]$ 設高值、**其他全部設低值**（binary）；(b) 只改 $[A,B]$（變光/暗），**其他保持不變**。例：angiogram 血管。
+
+@ L3c08 [def]
+F: Bit-plane slicing：高位 vs 低位 planes？
+B: 8-bit → 8 planes（plane 8 = MSB）。**High-order planes contain most visually-significant data；lower-order planes contribute subtle details**（似 noise）。194 = 11000010₂。
+
+@ L3c09 [calc]
+F: 只保留 planes 8&7 / 8,7,6 / 8–5 的 storage？Watermark 放邊個 plane？
+B: 1/4、3/8、1/2 storage。Watermark 放 **bit plane 1（LSB）** → 肉眼睇唔到（Assignment 1 P6）。
+
+@ L3c10 [formula]
+F: Unnormalized / normalized histogram？
+B: $h(r_k)=n_k$；$p(r_k)=\dfrac{n_k}{MN}$，$\sum p = 1$。
+
+@ L3c11 [compare]
+F: Histogram 形狀 ↔ 圖像外觀？
+B: 集中低位 → **dark**；集中高位 → **bright**；**narrow** → **low contrast**；**wide & near-uniform** → **high contrast**（high dynamic range, many gray tones）。
+
+@ L3c12 [formula]
+F: Discrete histogram equalization 公式？
+B: $s_k=T(r_k)=(L-1)\sum_{j=0}^{k}p_r(r_j)=\dfrac{L-1}{MN}\sum_{j=0}^{k}n_j$，再 **round**。表頭：$r_k, n_k, p_r, \text{CDF}, \text{CDF}\times(L-1), \text{round}$。
+
+@ L3c13 [def]
+F: HE 的 $T(r)$ 要滿足咩條件？
+B: (a) **monotonically increasing**（$T(r_1)\ge T(r_2)$ if $r_1>r_2$，保持光暗次序）；(b) $0\le T(r)\le L-1$ for $0\le r\le L-1$。
+
+@ L3c14 [formula]
+F: HE 連續推導的結論？
+B: $p_s(s)=p_r(r)\left|\frac{dr}{ds}\right|$，$\frac{ds}{dr}=(L-1)p_r(r)$ ⇒ $p_s(s)=\dfrac{1}{L-1}$ → **uniform distribution**。
+
+@ L3c15 [phrase]
+F: 點解 discrete HE 唔會得到完全 uniform 的 histogram？
+B: All pixels with the same input value must map to the **same output** (a bin cannot be split), and **rounding merges some levels and leaves others empty**; HE only spreads the histogram over a wider range.
+
+@ L3c16 [phrase] private
+F: "Is histogram equalization always good?"（2022 標準答案）
+B: **No.** It may **increase the contrast of background noise while decreasing the useful signal**, or **remove small details**; it is also global, so it cannot enhance local details.
+
+@ L3c17 [formula]
+F: Histogram matching (specification) 連續公式？
+B: $s=T(r)=(L-1)\int_0^r p_r(w)dw$，$G(z)=(L-1)\int_0^z p_z(t)dt=s$ ⇒ $z=G^{-1}(s)=G^{-1}[T(r)]$。
+
+@ L3c18 [def]
+F: Histogram matching 離散步驟？
+B: ① 計 $s_k$（HE of input，round）② 計所有 $G(z_q)$（HE of specified，round）③ 每個 $s_k$ 搵 **$G(z_q)$ 最接近 $s_k$** 的 $z_q$（多個就揀最細）④ $r_k\to s_k\to z_q$。
+
+@ L3c19 [compare]
+F: Global HE vs Local HE？
+B: Global：transformation based on **entire image** → enhance global details，**cannot enhance local details**（small areas negligible）。Local：define a neighbourhood, **move its centre pixel to pixel**, equalize the neighbourhood histogram and **map only the centre pixel**。
+
+@ L3c20 [def]
+F: Linear operator 定義？Sum / max 係咪 linear？
+B: $H[af_1+bf_2]=aH[f_1]+bH[f_2]$。Sum ✓ linear；**max ✗**（反例：$f_1=[0\ 2;2\ 3]$，$f_2=[6\ 5;4\ 7]$，$a=1,b=-1$：$-2\ne-4$）。
+
+@ L3c21 [formula]
+F: 平均 $K$ 張 noisy images 的 mean 同 variance？
+B: $E\{\bar g\}=f$；$\sigma^2_{\bar g}=\frac1K\sigma^2_n$，$\sigma_{\bar g}=\frac{1}{\sqrt K}\sigma_n$（noise uncorrelated, zero mean）。應用：astronomy。
+
+@ L3c22 [def]
+F: Mask mode radiography 點做？
+B: $g$ = 注射 iodine contrast medium **前**的 X-ray（mask）；$f$ = **後**；$f-g$ 只剩 **blood vessels**（背景抵消）。
+
+@ L3c23 [def]
+F: Shading correction 同 ROI masking？
+B: Shading：$g=f\cdot h$（$h$ = shading function）⇒ 估計 $h$ 後 $f=g/h$（division）。Masking：$g=f\cdot h$，$h$ = ROI mask（ROI 內 1、外 0）。
+
+@ L3c24 [phrase]
+F: Image interpolation 定義？
+B: Using **known pixel values to estimate values at unknown locations**; used in zooming, shrinking, rotating and geometric correction.
+
+@ L3c25 [compare]
+F: NN / bilinear / bicubic：用幾多 neighbours？效果？
+B: NN：1（最快、**blocky / jagged**）；Bilinear：**4（2×2）**（平滑、少少 blur）；Bicubic：**16（4×4）**（最 sharp、保留細節、最慢）。
+
+@ L3c26 [formula]
+F: Bilinear interpolation（單位格）公式？
+B: $f(\alpha,\beta)=(1-\alpha)(1-\beta)A+\alpha(1-\beta)B+(1-\alpha)\beta C+\alpha\beta D$，$A=f(0,0)$、$B=f(1,0)$、$C=f(0,1)$、$D=f(1,1)$。先兩次 x 方向 linear（$R_1,R_2$），再一次 y 方向。
+
+@ L3c27 [formula]
+F: Rotation、translation、scaling 的 affine matrix？
+B: Rotation $\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}$；Translation $\begin{bmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{bmatrix}$；Scaling $\begin{bmatrix}c_x&0&0\\0&c_y&0\\0&0&1\end{bmatrix}$。
+
+@ L3c28 [formula]
+F: Shear（vertical / horizontal）matrix？
+B: Vertical $\begin{bmatrix}1&s_v&0\\0&1&0\\0&0&1\end{bmatrix}$：$x'=x+s_vy$。Horizontal $\begin{bmatrix}1&0&0\\s_h&1&0\\0&0&1\end{bmatrix}$：$y'=s_hx+y$。
+
+@ L3c29 [phrase]
+F: 點解要 3 對 non-collinear 點先可以解 affine？
+B: 6 unknowns, each pair gives 2 equations → need 3 pairs. If the 3 source points are **collinear**, the coefficient matrix $[x_i\ y_i\ 1]$ is **singular (rank 2, det = 0)** → infinitely many solutions; the direction off the line is undetermined.
+
+@ L3c30 [def]
+F: 多個 transformations 組合？
+B: Matrix 相乘：先 $A_1$ 再 $A_2$ ⇒ $A=A_2A_1$（次序重要，matrix multiplication 不可交換）。
+
+# ---------------- L4 ----------------
+@ L4c01 [phrase]
+F: Spatial filtering 定義？Linear vs nonlinear？
+B: Replaces each pixel by a **function of the pixel and its neighbours**; consists of **a neighbourhood + a predefined operation $T$**. $T$ linear → **linear spatial filter**（sum-of-products）；otherwise nonlinear。
+
+@ L4c02 [formula]
+F: Correlation 公式？
+B: $(w☆f)(x,y)=\sum_{s=-a}^{a}\sum_{t=-b}^{b}w(s,t)\,f(x+s,y+t)$（kernel 直接放上去相乘再加）。
+
+@ L4c03 [formula]
+F: Convolution 公式？手計點做？
+B: $(w⋆f)(x,y)=\sum_{s}\sum_{t}w(s,t)\,f(x-s,y-t)$ ⇒ **先將 kernel rotate 180°**（上下左右翻轉），再做 correlation。
+
+@ L4c04 [compare]
+F: Correlation vs convolution 對 discrete impulse 的 response？
+B: Correlation → **kernel rotated by 180°**；Convolution → **kernel 本身**。所以 symmetric kernel 時兩者相同。
+
+@ L4c05 [def]
+F: Convolution 同 correlation 各有咩性質？
+B: Convolution：**commutative、associative、distributive**。Correlation：只有 **distributive**。
+
+@ L4c06 [formula]
+F: Valid / same / full 的 output size（image $M\times N$，kernel $m\times n=(2a+1)\times(2b+1)$）？
+B: Valid：$(M-m+1)\times(N-n+1)=(M-2a)\times(N-2b)$；Same：$M\times N$（每邊 pad $a$、$b$）；Full：$(M+2a)\times(N+2b)$。
+
+@ L4c07 [formula]
+F: Separable kernel 的計算量同 advantage？
+B: $w=w_1w_2^T$ ⇒ $w⋆f=w_1⋆(w_2⋆f)$（associativity）。$O(MNmn)\to O(MN(m+n))$，advantage $C=\dfrac{mn}{m+n}$（3×3：1.5；11×11：5.5）。
+
+@ L4c08 [def]
+F: 邊啲 kernel 係 separable？點判斷？
+B: Box、**Gaussian**、Sobel：$g_x=[-1;0;1][1\ 2\ 1]$（2022 Q3 的 $h=[1;0;-1][1\ 2\ 1]=-g_x$）。Kernel 矩陣 **rank = 1** 就 separable。
+
+@ L4c09 [compare]
+F: Lowpass vs highpass spatial filtering 用途？
+B: Lowpass → **smoothing**：reduce irrelevant high-frequency details、remove noise、blur。Highpass → **sharpening**：highlight intensity transitions、edge detection、enhancement。
+
+@ L4c10 [formula]
+F: Gaussian kernel 公式同特性？
+B: $w(s,t)=\frac{1}{2\pi\sigma^2}e^{-\frac{s^2+t^2}{2\sigma^2}}$；weights fall off with distance；**isotropic**；**separable**；truncate at **~3σ**（size ≈ 6σ）。
+
+@ L4c11 [compare]
+F: Box vs Gaussian smoothing？
+B: Box：equal weights，產生 **blocky / directional artifacts**（FT = sinc 有 side lobes）。Gaussian：模糊更**自然平滑**（FT 仍是 Gaussian，冇 ripples）。
+
+@ L4c12 [def]
+F: Lowpass filtering 的兩個 applications？
+B: ① **Region extraction**：lowpass + **thresholding**（Hubble 圖去細物件）② **Shading correction**：用大 lowpass 估計 shading，再 **divide**。
+
+@ L4c13 [phrase]
+F: Order-statistic filter 定義？
+B: Nonlinear filters based on **ordering (ranking) the pixels in the mask** and **replacing the centre pixel with the value determined by the ranking** (median, max, min).
+
+@ L4c14 [compare]
+F: Median / max / min filter 用途？
+B: **Median**：remove **impulse (salt-and-pepper)** noise、**preserve edges**。**Max**：搵最亮點、去 **pepper**（黑點）。**Min**：搵最暗點、去 **salt**（白點）。
+
+@ L4c15 [compare]
+F: 重複做 median vs 重複做 box filter 會收斂到乜？
+B: Median → **an image invariant to the filter**（root image）。Box (local averaging) → **an image with constant intensity**。
+
+@ L4c16 [formula]
+F: 1st & 2nd derivative（1D 離散）公式？
+B: $\frac{\partial f}{\partial x}=f(x+1)-f(x)$；$\frac{\partial^2 f}{\partial x^2}=f(x+1)+f(x-1)-2f(x)$。
+
+@ L4c17 [compare]
+F: 1st vs 2nd derivative 在 constant / onset / ramp 的行為？
+B: Constant：兩者 0。Onset of step/ramp：兩者 nonzero。**Along ramp：1st nonzero（thick edges）、2nd zero**（thin double edge，**zero crossing** 定位 edge）。2nd derivative enhances fine detail better → sharpening。
+
+@ L4c18 [formula]
+F: Gradient magnitude 公式？
+B: $\nabla f=[g_x,g_y]^T$，$M(x,y)=\sqrt{g_x^2+g_y^2}\approx|g_x|+|g_y|$；最簡單 $|z_8-z_5|+|z_6-z_5|$。
+
+@ L4c19 [formula]
+F: Roberts cross-gradient？
+B: $M\approx|z_9-z_5|+|z_8-z_6|$；kernels $\begin{bmatrix}-1&0\\0&1\end{bmatrix}$、$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$（2×2，對角差）。
+
+@ L4c20 [formula]
+F: Sobel operators？
+B: $M\approx|(z_7+2z_8+z_9)-(z_1+2z_2+z_3)|+|(z_3+2z_6+z_9)-(z_1+2z_4+z_7)|$；$g_x=\begin{bmatrix}-1&-2&-1\\0&0&0\\1&2&1\end{bmatrix}$、$g_y=\begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix}$。中心權重 2 = 少少 smoothing。
+
+@ L4c21 [phrase]
+F: 點解 derivative kernels 係數總和 = 0？點解要先 blur？
+B: Sum to zero ⇒ **zero response in areas of constant intensity**. Differentiation is **very sensitive to noise** ⇒ **blur first (e.g., Gaussian), then differentiate**.
+
+@ L4c22 [formula]
+F: Laplacian 公式及 4 個 kernels？
+B: $\nabla^2f=f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)$。Kernels：$[0\ 1\ 0;1\ {-4}\ 1;0\ 1\ 0]$、$[1\ 1\ 1;1\ {-8}\ 1;1\ 1\ 1]$（diagonal）、及其負號版本（中心 4、8）。
+
+@ L4c23 [formula]
+F: Laplacian sharpening 公式同 $c$ 的正負？
+B: $g=f+c\nabla^2f$；kernel 中心**負**（−4、−8）→ $c=-1$；中心**正** → $c=+1$。合併 kernel：$[0\ {-1}\ 0;{-1}\ 5\ {-1};0\ {-1}\ 0]$ 或中心 9 版本。
+
+@ L4c24 [formula]
+F: Unsharp masking 三步 + 公式 + $k$？
+B: ① blur $\bar f$ ② mask $g_{mask}=f-\bar f$ ③ $g=f+k\,g_{mask}$。$k=1$ unsharp masking；$k>1$ **highboost**；$0\le k<1$ 減弱 mask。
+
+@ L4c25 [calc]
+F: 3×3 box 的 unsharp masking（k=1）等價 kernel？
+B: $2\delta-\frac19\mathbf{1}=\frac19\begin{bmatrix}-1&-1&-1\\-1&17&-1\\-1&-1&-1\end{bmatrix}$：flat areas 不變、強調 intensity peaks。
+
+@ L4c26 [phrase]
+F: Oversharpening 會有咩問題？
+B: **Halo artifacts**（edges 旁出現光暈 / 黑邊、overshoot）同 **noise amplification**。
+
+@ L4c27 [compare]
+F: Smoothing vs sharpening 一句總結？
+B: **Smoothing** blurs intensity transitions by **averaging (integration)**；**sharpening** highlights transitions by **differentiation**。
+
+# ---------------- L5 ----------------
+@ L5c01 [phrase]
+F: 點解要用 frequency domain？
+B: Different views make problems easier; transforming to frequency may **reduce complexity**; some tasks are much easier there — e.g., **efficient computation of convolution (FFT)** and **frequency analysis of filters**.
+
+@ L5c02 [compare]
+F: Fourier series vs Fourier transform？
+B: Series：**periodic** function = **discrete weighted sum** of sines & cosines。Transform：**non-periodic, finite-duration** function = **weighted integral** of sines & cosines（更 general）。
+
+@ L5c03 [formula]
+F: Euler's formula 同常用值？
+B: $e^{j\theta}=\cos\theta+j\sin\theta$。$e^{-j\pi/2}=-j$、$e^{-j\pi}=-1$、$e^{-j3\pi/2}=+j$、$e^{-j2\pi}=1$。
+
+@ L5c04 [formula]
+F: Complex number 的 magnitude、phase、conjugate、polar form？
+B: $C=R+jI$；$|C|=\sqrt{R^2+I^2}$；$\theta=\arctan(I/R)$（注意象限）；$C^*=R-jI$；$C=|C|e^{j\theta}$。
+
+@ L5c05 [formula]
+F: 1D continuous Fourier transform pair？
+B: $F(\mu)=\int_{-\infty}^{\infty}f(t)e^{-j2\pi\mu t}dt$；$f(t)=\int_{-\infty}^{\infty}F(\mu)e^{j2\pi\mu t}d\mu$。
+
+@ L5c06 [formula]
+F: Shift、frequency shift、scaling properties？
+B: $f(t-t_0)\Leftrightarrow e^{-j2\pi t_0\mu}F(\mu)$；$e^{j2\pi\mu_0t}f(t)\Leftrightarrow F(\mu-\mu_0)$；$f(at)\Leftrightarrow\frac{1}{|a|}F(\mu/a)$。
+
+@ L5c07 [formula]
+F: Box function 的 Fourier transform？
+B: $AW\dfrac{\sin(\pi\mu W)}{\pi\mu W}$（**sinc**），zeros at $\mu=\pm1/W,\pm2/W,\dots$；box 越闊 sinc 越窄（inverse relationship）；side lobes → ringing / artifacts。
+
+@ L5c08 [formula]
+F: Convolution theorem？
+B: $f⋆h\Leftrightarrow H\cdot F$；$f\cdot h\Leftrightarrow H⋆F$（2D 離散：$\frac{1}{MN}H⋆F$）。**Spatial convolution = frequency multiplication**。
+
+@ L5c09 [formula]
+F: 1D DFT / IDFT？
+B: $F(u)=\sum_{x=0}^{M-1}f(x)e^{-j2\pi ux/M}$；$f(x)=\frac1M\sum_{u=0}^{M-1}F(u)e^{j2\pi ux/M}$；periodic：$F(u)=F(u+M)$。
+
+@ L5c10 [calc]
+F: 4-point DFT 快捷公式？
+B: $F(0)=f_0+f_1+f_2+f_3$；$F(1)=(f_0-f_2)-j(f_1-f_3)$；$F(2)=f_0-f_1+f_2-f_3$；$F(3)=(f_0-f_2)+j(f_1-f_3)=F^*(1)$。
+
+@ L5c11 [def]
+F: Real signal 的 DFT 有咩對稱性？
+B: **Conjugate symmetry**：$F(M-u)=F^*(u)$ → 用嚟檢查答案（例 $F(3)=F^*(1)$）。
+
+@ L5c12 [formula]
+F: 2D DFT 同 $F(0,0)$？
+B: $F(u,v)=\sum_x\sum_y f(x,y)e^{-j2\pi(ux/M+vy/N)}$；$f=\frac{1}{MN}\sum\sum F e^{+j2\pi(\cdot)}$。$F(0,0)=\sum\sum f=MN\bar f$（DC term）。
+
+@ L5c13 [compare]
+F: Translation / rotation 對 spectrum 同 phase 的影響？
+B: Translation：$f(x-x_0,y-y_0)\Leftrightarrow F e^{-j2\pi(ux_0/M+vy_0/N)}$ → **$|F|$ 不變，只 phase 變**。Rotation：spectrum **旋轉同一角度**。
+
+@ L5c14 [formula]
+F: 點樣將 DFT 置中（centering）？
+B: $f(x,y)(-1)^{x+y}\Leftrightarrow F(u-M/2,v-N/2)$ → $F(0,0)$ 移到中心 $(M/2,N/2)$。
+
+@ L5c15 [formula]
+F: Fourier spectrum、power spectrum、phase angle？
+B: $|F|=[R^2+I^2]^{1/2}$；$P=|F|^2=R^2+I^2$；$\phi=\arctan[I/R]$；$F=|F|e^{j\phi}$。顯示 spectrum 用 $\log(1+|F|)$。
+
+@ L5c16 [phrase]
+F: Spectrum 同 phase 各自代表乜？
+B: Large $|F(u,v)|$ = greater **prominence of that sinusoid**; spectrum determines **intensities**. Phase = **displacement of the sinusoids relative to their origin**; it carries information about **where discernible objects are located** (shape/structure).
+
+@ L5c17 [phrase]
+F: Phase swap（A phase + B magnitude）結果似邊張？
+B: 似 **A（phase 的來源）** —— image phase matters!（2022 Q4(1)：重建圖似 (b) → 用 (b) 的 phase。）
+
+@ L5c18 [formula]
+F: Frequency domain filtering 的基本公式同流程？
+B: $g(x,y)=\mathfrak{F}^{-1}\{H(u,v)F(u,v)\}$：pre-process（×$(-1)^{x+y}$、padding）→ DFT → ×$H$（element-wise）→ IDFT → post-process（real part、×$(-1)^{x+y}$、crop）。
+
+@ L5c19 [phrase]
+F: 點解 Gaussian blur 平滑、box blur 有 artifacts？
+B: The FT of a Gaussian is a **Gaussian** (smooth, no side lobes); the FT of a box is a **sinc** with **side lobes**, so some high frequencies leak through → edgy / ringing artifacts.
+
+@ L5c20 [formula]
+F: $D(u,v)$ 公式？
+B: $D(u,v)=\left[(u-P/2)^2+(v-Q/2)^2\right]^{1/2}$：$(u,v)$ 到 (padded $P\times Q$) frequency rectangle 中心的距離。
+
+@ L5c21 [formula]
+F: ILPF、GLPF、BLPF 公式？
+B: ILPF $H=1$ if $D\le D_0$ else 0；GLPF $H=e^{-D^2/2D_0^2}$；BLPF $H=\dfrac{1}{1+[D/D_0]^{2n}}$。
+
+@ L5c22 [calc]
+F: 喺 $D=D_0$ 時，GLPF 同 BLPF 的 $H$？
+B: GLPF：$e^{-1/2}=\mathbf{0.607}$；BLPF：$\mathbf{0.5}$；ILPF：1（邊界內）。
+
+@ L5c23 [phrase]
+F: 乜嘢係 ringing artifact？邊個 filter 最嚴重？
+B: The **sharp cutoff** of the ideal filter in frequency gives a **sinc-like spatial kernel**, producing **ripples (ringing)** around edges. ILPF/IHPF worst; GLPF none; BLPF: none at $n=1$, barely visible at $n=2$, obvious at large $n$.
+
+@ L5c24 [formula]
+F: Image power enclosed $\alpha$？
+B: $P_T=\sum\sum P(u,v)$；$\alpha=100\sum_{u,v\in\text{circle}}P(u,v)/P_T$。例：半徑 10/30/60/160/460 → 86.9/92.8/95.1/97.6/99.4%。
+
+@ L5c25 [formula]
+F: Highpass 與 lowpass 的關係 + IHPF、GHPF、BHPF？
+B: $H_{HP}=1-H_{LP}$。IHPF：0 if $D\le D_0$ else 1；GHPF：$1-e^{-D^2/2D_0^2}$；BHPF：$\dfrac{1}{1+[D_0/D]^{2n}}$。
+
+@ L5c26 [phrase]
+F: 點解 highpass 結果圖好暗？
+B: $H_{HP}(0,0)=0$ removes the **DC term (average intensity)**, so only edges/fine details remain on a near-zero (dark) background.
+
+@ L5c27 [formula]
+F: Frequency domain 的 unsharp masking / highboost？
+B: $g=\mathfrak{F}^{-1}\{[1+k(1-H_{LP})]F\}=\mathfrak{F}^{-1}\{[1+kH_{HP}]F\}$；$k=1$ unsharp、$k>1$ highboost。
+
+@ L5c28 [formula]
+F: High-frequency-emphasis filtering 公式同 $k_1,k_2$ 作用？
+B: $g=\mathfrak{F}^{-1}\{[k_1+k_2H_{HP}]F\}$；$k_1\ge0$ **offsets** the transfer function so the **average intensity is not zeroed**；$k_2\ge0$ controls the **contribution of high frequencies**。例：X-ray $k_1=0.5,k_2=0.75$ + HE。
+
+@ L5c29 [compare]
+F: Lowpass / highpass / band-pass 結果點樣認？
+B: Lowpass：**模糊**（$D_0$ 細更模糊 + ILPF ringing）。Highpass：**暗底 + edges**（$D_0$ 大剩低更少）。Band-pass：**灰底 + 波紋 / blob texture**。
+
+@ L5c30 [compare]
+F: BLPF order $n$ 的影響？
+B: $n$ 越大 transition 越 sharp、越接近 ILPF → ringing 越明顯；$n=1$ 冇 ringing；$n=2$ 為 good compromise。

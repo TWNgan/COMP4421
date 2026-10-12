@@ -1,0 +1,996 @@
+# Quiz bank. "@ id type [pre]" ; Q: question ; O: options (mcq) ; A: answer (mcq: 1-based index; num: value; nums: v1 ; v2) ;
+# L: labels for nums ; T: tolerance ; E: explanation ; P: key points (open)
+
+# ================= L1 =================
+@ L1q01 mcq pre
+Q: EM spectrum 入面，邊個 band 的 photon energy 最高？
+O: Radio
+O: Infrared
+O: X-ray
+O: Gamma ray
+A: 4
+E: 能量由低到高：Radio → Microwave → Infrared → Visible → Ultraviolet → X-ray → **Gamma**。
+
+@ L1q02 mcq pre
+Q: MRI（磁力共振）影像屬於邊個 band？
+O: Gamma ray
+O: X-ray
+O: Radio
+O: Ultraviolet
+A: 3
+E: MRI 用 **radio** waves；CT 先係 X-ray；PET / bone scan 係 gamma。
+
+@ L1q03 mcq
+Q: 以下邊個係 **mid-level** image processing？
+O: Noise reduction
+O: Contrast enhancement
+O: Image segmentation
+O: Scene understanding
+A: 3
+E: Mid-level：segmentation、object recognition（input 係 image，output 係 attributes）。Noise reduction / contrast enhancement 係 low-level；scene understanding 係 high-level。
+
+@ L1q04 mcq
+Q: Low-level processing 的 input 同 output 係乜？
+O: Image → attributes
+O: Image → image
+O: Attributes → image
+O: Objects → scene description
+A: 2
+E: Low-level（enhancement、restoration、compression 等）：**both inputs and outputs are images**。
+
+@ L1q05 mcq
+Q: Ultrasound imaging 用乜嘢成像？
+O: Microwave
+O: Infrared
+O: Sound waves（非 EM）
+O: Gamma ray
+A: 3
+E: Ultrasound 係 acoustic（聲波），slides 將佢列入 "Other imaging modalities"，唔屬 EM spectrum。
+
+@ L1q06 mcq
+Q: 以下邊個配對**正確**？
+O: Thermal imaging — Ultraviolet
+O: Fluorescence microscopy — Ultraviolet
+O: Radar — Infrared
+O: CT — Radio
+A: 2
+E: Fluorescence microscopy（正常 vs smut corn）屬 **UV**。Thermal = infrared；radar = microwave；CT = X-ray。
+
+# ================= L2 =================
+@ L2q01 mcq pre
+Q: 負責 **colour vision** 同 fine details 的感光細胞係？
+O: Rods
+O: Cones
+O: Blind spot
+O: Choroid
+A: 2
+E: **Cones**（6–7 million）：colour、fine detail、集中 fovea、photopic vision。Rods 負責 low-light（scotopic）。
+
+@ L2q02 mcq pre
+Q: **Sampling** 係指數碼化乜嘢？
+O: Amplitude (intensity) values
+O: Coordinate values
+O: Colour channels
+O: Bit planes
+A: 2
+E: Sampling = digitizing **coordinate** values；Quantization = digitizing **amplitude** values。
+
+@ L2q03 num pre
+Q: $p=(2,3)$、$q=(5,7)$。求 $D_4(p,q)$。
+A: 7
+T: 0
+E: $D_4=|2-5|+|3-7|=3+4=7$。（$D_8=\max(3,4)=4$，$D_e=5$。）
+
+@ L2q04 num
+Q: 同上，$p=(2,3)$、$q=(5,7)$，求 $D_8(p,q)$。
+A: 4
+T: 0
+E: $D_8=\max(|2-5|,|3-7|)=\max(3,4)=4$。
+
+@ L2q05 mcq
+Q: Rods 最密集的位置係？
+O: Fovea 正中
+O: 約 20° off the fovea
+O: Blind spot
+O: Lens
+A: 2
+E: Rods 最密集於 **~20° off the fovea**；fovea 主要係 cones；blind spot 冇 receptors。
+
+@ L2q06 mcq
+Q: Image formation model $f(x,y)=i(x,y)r(x,y)$ 中，reflectance $r$ 的範圍係？
+O: $0\le r<\infty$
+O: $0\le r\le 1$
+O: $-1\le r\le1$
+O: $0\le r\le L-1$
+A: 2
+E: Reflectance $0\le r\le1$（0 全吸收、1 全反射）；illumination $0\le i<\infty$。
+
+@ L2q07 num
+Q: 一張 512×512、8-bit 的灰階圖，未經壓縮需要幾多 **bytes**？
+A: 262144
+T: 0
+E: $b=MNk=512\times512\times8=2{,}097{,}152$ bits $=262{,}144$ bytes（256 KB）。
+
+@ L2q08 num
+Q: 一張 1024×768、有 64 個 gray levels 的圖，需要幾多 **bits**？
+A: 4718592
+T: 0
+E: $L=64\Rightarrow k=6$；$b=1024\times768\times6=4{,}718{,}592$ bits。
+
+@ L2q09 mcq
+Q: 將 intensity levels 由 256 減到 8，smooth 區域最可能出現？
+O: Aliasing
+O: False contouring
+O: Mach bands
+O: Ringing
+A: 2
+E: Intensity resolution 不足 → **false contouring**（假等高線）。
+
+@ L2q10 num
+Q: 一棵 15 m 高的樹距離觀察者 100 m，eye focal length = 17 mm。Retinal image 高度（mm）？
+A: 2.55
+T: 0.01
+E: $\frac{15}{100}=\frac{h}{17}\Rightarrow h=2.55$ mm。
+
+@ L2q11 num
+Q: Office 照明 1,000 lm/m²，照射 flat-white wall（reflectance 0.8）。$f=i\cdot r$ = ?
+A: 800
+T: 0
+E: $f=1000\times0.8=800$。
+
+@ L2q12 mcq
+Q: 一條 path 經過 5 個 pixels（包括起點同終點），path length 係？
+O: 5
+O: 4
+O: 6
+O: 視乎 adjacency
+A: 2
+E: Path length $n$ = **步數** = pixel 數 − 1 = 4。
+
+@ L2q13 mcq
+Q: 點解要引入 **m-adjacency**？
+O: 令 path 一定更短
+O: 消除 8-adjacency 產生的 ambiguity（多條路徑）
+O: 令 D4 = D8
+O: 方便計 Euclidean distance
+A: 2
+E: m-adjacency eliminates the **ambiguities (multiple paths)** that arise with 8-adjacency。
+
+@ L2q14 mcq
+Q: $V=\{1\}$，下圖中心 $p=1$。$p$ 同右上角的 1 係咪 **m-adjacent**？<br>`0 1 1`<br>`0 p 0`<br>`0 0 1`
+O: 係，因為係 diagonal neighbour
+O: 唔係，因為 $N_4(p)\cap N_4(q)$ 有一個值屬 $V$ 的 pixel（上面的 1）
+O: 係，因為兩者值都係 1
+O: 唔係，因為 diagonal 永遠唔係 m-adjacent
+A: 2
+E: m-adjacency 要求斜角時共同 4-neighbours **冇** V 值。右上角同 p 共享「上面的 1」→ 唔係 m-adjacent。右下角就係（共同 4-neighbours 都係 0）。
+
+@ L2q15 num
+Q: Slides $D_m$ 例子：排列為 `p3 p4` / `p1 p2` / `p`（$p$ 左下）。$p,p_2,p_4=1$，$p_1=1$、$p_3=0$。求 $D_m(p,p_4)$。
+A: 3
+T: 0
+E: $p\to p_2$ 斜行唔准（$p_1\in V$），要行 $p\to p_1\to p_2$；$p_2\to p_4$ 斜行 OK（$p_3=0$）。共 3 步。
+
+@ L2q16 mcq
+Q: 下列邊句關於 $D_4$、$D_8$ 係**正確**？
+O: 佢哋會因 pixel 值不同而改變
+O: 佢哋只取決於兩點座標，與 path 無關
+O: $D_4\le D_8$ 永遠成立
+O: $D_8$ 等距輪廓係菱形
+A: 2
+E: $D_4,D_8$ 只用座標。永遠 $D_8\le D_e\le D_4$；$D_4$ 輪廓係菱形，$D_8$ 係正方形。
+
+@ L2q17 mcq
+Q: 一個 region 內的 pixel，只係**斜角**接觸 background。佢係咪 boundary pixel？
+O: 用 4-adjacency 同 8-adjacency 都係
+O: 用 8-adjacency 係，用 4-adjacency 唔係
+O: 用 4-adjacency 係，用 8-adjacency 唔係
+O: 兩種都唔係
+A: 2
+E: 斜角接觸只喺 8-adjacency 下算 adjacent → 8-adj：boundary；4-adj：唔係。所以通常用 8-adjacency 定 region 與 background 的 boundary。
+
+@ L2q18 mcq
+Q: Digital camera 最主流的 sensor 排列係？
+O: Single sensing element + mechanical motion
+O: Linear sensor strip
+O: Circular sensor strip
+O: 2D sensor array（e.g. CCD）
+A: 4
+E: Sensor arrays 係 dominant arrangement in digital cameras；circular strip 用於 CT；single element 平但慢。
+
+@ L2q19 mcq
+Q: **Simultaneous contrast** 描述乜現象？
+O: 邊界附近出現光暗帶
+O: 同一灰色方塊，背景越光佢睇落越暗
+O: 低 intensity levels 出現假等高線
+O: 眼睛見到唔存在的三角形
+A: 2
+E: Simultaneous contrast：perceived brightness 取決於背景。選項 1 係 Mach band；3 係 false contouring；4 係 Kanizsa triangle（optical illusion）。
+
+@ L2q20 open
+Q: 用英文解釋 spatial resolution 同 intensity resolution 的分別，並各講一個不足時的效果。
+A: **Spatial resolution** is the smallest discernible detail in an image, measured in line pairs or dots (pixels) per unit distance (e.g., dpi); too low → loss of detail, blocky appearance. **Intensity resolution** is the smallest discernible change in intensity level, described by the number of levels or bits; too low → **false contouring** in smooth regions.
+P: Spatial = smallest discernible detail（dpi / line pairs per unit distance）
+P: Intensity = smallest discernible change in intensity（levels / bits）
+P: 不足的效果：blocky vs false contouring
+
+@ L2q21 num
+Q: $V=\{1\}$。$p=(1,1)$ 至 $q=(3,3)$，所有 pixels 都係 1（3×3 全 1）。最短 **4-path** 長度？
+A: 4
+T: 0
+E: 只可上下左右：需要 2 步向下 + 2 步向右 = 4 步（$=D_4$）。
+
+@ L2q22 num
+Q: 同上（3×3 全 1），最短 **m-path** 長度？
+A: 4
+T: 0
+E: 每次想斜行，共同 4-neighbours 都係 1（屬 V）→ 唔准斜行，所以同 4-path 一樣 = 4。（8-path 則係 2。）
+
+# ================= L3 =================
+@ L3q01 mcq pre
+Q: 一張 Fourier spectrum 圖顯示時幾乎全黑，只有中心一點白。最適合用邊個 transformation 令細節睇得到？
+O: Negative
+O: Log transformation（或 γ < 1）
+O: Power-law γ > 1
+O: Thresholding
+A: 2
+E: Spectrum 動態範圍極大，大部分值相對好細 → 用 **log** 或 **γ<1** 拉闊暗部（2022 Q1(3)(a) 官方答案）。
+
+@ L3q02 mcq pre
+Q: Histogram equalization 的 transformation $s_k$ 用咗乜嘢？
+O: Image 的 mean 同 variance
+O: Image 的 CDF（累積分佈）
+O: Image 的 Fourier spectrum
+O: Image 的 maximum 同 minimum
+A: 2
+E: $s_k=(L-1)\sum_{j\le k}p_r(r_j)$ = $(L-1)\times$ **CDF**。
+
+@ L3q03 mcq pre
+Q: 一張 washed-out（太光、灰白）的 aerial image，應該用？
+O: Power-law γ < 1
+O: Power-law γ > 1
+O: Log transformation
+O: Negative
+A: 2
+E: γ > 1 compress 亮部、stretch 高 intensity 範圍 → 對比提高（2022 Q1(3)(b)）。
+
+@ L3q04 num
+Q: 3-bit 圖，$r=5$ 做 negative transformation 後 $s=?$
+A: 2
+T: 0
+E: $s=L-1-r=7-5=2$。
+
+@ L3q05 num
+Q: 8-bit 圖，用 normalized gamma $s=255(r/255)^{\gamma}$，$\gamma=0.5$，$r=64$。$s\approx$？（取整數）
+A: 128
+T: 1
+E: $64/255=0.251$；$\sqrt{0.251}=0.501$；$\times255=127.7\approx128$（變光）。
+
+@ L3q06 num
+Q: 8-bit 圖 contrast stretching：$r_{\min}=50$、$r_{\max}=150$ 拉到 $[0,255]$。$r=100$ 時 $s=?$
+A: 127.5
+T: 0.6
+E: $s=\frac{100-50}{150-50}\times255=127.5$。
+
+@ L3q07 mcq
+Q: Piecewise linear contrast stretching 中，邊個設定會變成 **thresholding**？
+O: $r_1=s_1$、$r_2=s_2$
+O: $r_1=r_2$、$s_1=0$、$s_2=L-1$
+O: $r_1=r_{\min}$、$r_2=r_{\max}$
+O: $s_1=s_2$
+A: 2
+E: $r_1=r_2$、$s_1=0$、$s_2=L-1$ → 一刀切 binary = thresholding。選項 1 係 identity。
+
+@ L3q08 num
+Q: Pixel 值 173。佢的 **bit plane 7**（plane 8 = MSB）係 0 定 1？
+A: 0
+T: 0
+E: $173=10101101_2$：plane 8 = 1、**plane 7 = 0**、plane 6 = 1、5 = 0、4 = 1、3 = 1、2 = 0、1 = 1。
+
+@ L3q09 num
+Q: 同上（173），只保留 bit planes 8, 7, 6, 5（其他設 0），重建值 = ？
+A: 160
+T: 0
+E: $1\cdot128+0\cdot64+1\cdot32+0\cdot16=160$。
+
+@ L3q10 num
+Q: 8-bit 圖只保留 bit planes 8, 7, 6，storage 係原本的幾多？（小數）
+A: 0.375
+T: 0.001
+E: 3/8 = 0.375。（8&7 → 1/4；8–5 → 1/2。）
+
+@ L3q11 mcq
+Q: 想喺圖入面藏一個肉眼睇唔到的 binary watermark，應放喺？
+O: Bit plane 8
+O: Bit plane 5
+O: Bit plane 1（LSB）
+O: 所有 planes 平均分佈
+A: 3
+E: LSB 對外觀影響最細 → watermarking 放 bit plane 1（Assignment 1 P6 亦係 plane 1）。
+
+@ L3q12 num private
+Q: 2022 Q1：3-bit、MN = 2000，$n_k=$ 300, 240, 160, 400, 100, 250, 200, 350。$r=3$ 經 HE 後 $s=?$
+A: 4
+T: 0
+E: CDF(3) = (300+240+160+400)/2000 = 0.55；×7 = 3.85 → **4**。
+
+@ L3q13 num private
+Q: 同上（2022 Q1），equalized image 中 $s=2$ 有幾多 pixels？
+A: 400
+T: 0
+E: $r=1$：0.27×7 = 1.89 → 2；$r=2$：0.35×7 = 2.45 → 2。兩者合併：240 + 160 = **400**。
+
+@ L3q14 nums private
+Q: Assignment 1 P5：MN = 600，$n_k$ = 30, 60, 90, 150, 120, 90, 40, 20（L = 8）。求 $r=3$ 同 $r=6$ 經 HE 後的 $s$。
+L: s(r=3) ; s(r=6)
+A: 4 ; 7
+T: 0
+E: CDF(3) = 330/600 = 0.55 → 3.85 → 4；CDF(6) = 580/600 = 0.9667 → 6.77 → 7。
+
+@ L3q15 mcq
+Q: HE 的 $T(r)$ 必須 monotonically increasing，主要原因係？
+O: 令 histogram 完全 uniform
+O: 保持 intensity 的次序（唔會出現光暗倒轉）
+O: 減少計算量
+O: 令 $T$ 係 linear
+A: 2
+E: Monotonic increasing ⇒ 原本較光的 pixel 輸出唔會變得較暗（no intensity reversal）；另一條件係 $0\le T(r)\le L-1$。
+
+@ L3q16 mcq
+Q: Discrete HE 的 output histogram 通常係？
+O: 完全 uniform
+O: 唔一定 uniform，但分佈較闊
+O: 一定比原本更窄
+O: 同原本一樣
+A: 2
+E: 同一 input level 必須 map 去同一 output，加上 rounding 合併 levels → 唔會完全 uniform，但會 spread 到更闊範圍。
+
+@ L3q17 open private
+Q: "Histogram equalization could enhance the contrast of images. Is it always good? Please justify."（2022 Q1(2)）
+A: **No.** HE may **increase the contrast of background noise while decreasing the useful signal**, or it may **remove small details**. Because it is a global, fully automatic method based on the whole-image histogram, it can also produce washed-out results and cannot enhance local details.
+P: 答 No
+P: 放大 background noise、減弱有用 signal
+P: 可能 remove small details / global 方法唔理 local detail
+
+@ L3q18 mcq
+Q: 連續 HE 推導中，output 的 PDF $p_s(s)$ 等於？
+O: $p_r(r)$
+O: $\frac{1}{L-1}$
+O: $(L-1)p_r(r)$
+O: $\frac{1}{MN}$
+A: 2
+E: $p_s=p_r\left|\frac{dr}{ds}\right|=p_r\cdot\frac{1}{(L-1)p_r}=\frac{1}{L-1}$（uniform）。
+
+@ L3q19 mcq
+Q: Histogram 集中喺中間、好窄，圖像外觀最可能係？
+O: Dark image
+O: Bright image
+O: Low-contrast image
+O: High-contrast image
+A: 3
+E: Narrow histogram ⇒ intensity 範圍細 ⇒ **low contrast**。
+
+@ L3q20 mcq
+Q: Histogram matching 的 mapping 係？
+O: $z=T(r)$
+O: $z=G(T(r))$
+O: $z=G^{-1}(T(r))$
+O: $z=T^{-1}(G(r))$
+A: 3
+E: $s=T(r)$，$G(z)=s$ ⇒ $z=G^{-1}(s)=G^{-1}[T(r)]$。
+
+@ L3q21 num
+Q: 連續 histogram matching：$p_r(r)=\frac{2r}{(L-1)^2}$、$p_z(z)=\frac{3z^2}{(L-1)^3}$，已知 $z=[(L-1)r^2]^{1/3}$。$L=256$、$r=100$ 時 $z\approx$？
+A: 136.6
+T: 0.2
+E: $z=(255\times100^2)^{1/3}=(2{,}550{,}000)^{1/3}\approx136.6$。
+
+@ L3q22 num
+Q: Slides 離散 matching 例：$s=1,3,5,6,6,7,7,7$；$G(z_q)=0,0,0,1,2,5,6,7$（$q=0..7$）。$r_1$（$s_1=3$）會 map 去 $z=?$
+A: 4
+T: 0
+E: 搵 $G(z_q)$ 最接近 3：$G(z_4)=2$（差 1）比 $G(z_5)=5$（差 2）更近 → $z=4$。
+
+@ L3q23 mcq
+Q: Local histogram equalization 主要解決咩問題？
+O: Global HE 計算太慢
+O: Global HE 無法增強細小區域的 local details
+O: Global HE 會令圖變 binary
+O: Global HE 唔係 monotonic
+A: 2
+E: Global transformation 由全圖 histogram 決定，細小區域影響可忽略 → 用 neighbourhood HE，只 map 中心 pixel。
+
+@ L3q24 mcq
+Q: 以下邊個 operator 係 **nonlinear**？
+O: Sum
+O: Averaging（box filter）
+O: Max
+O: Image subtraction
+A: 3
+E: Max 唔滿足 $H[af_1+bf_2]=aH[f_1]+bH[f_2]$（slides 反例：−2 ≠ −4）。
+
+@ L3q25 num
+Q: 每張 noisy image 的 noise std $\sigma_n=8$（zero-mean、uncorrelated）。平均 $K=16$ 張後，std = ?
+A: 2
+T: 0
+E: $\sigma_{\bar g}=\sigma_n/\sqrt K=8/4=2$。
+
+@ L3q26 mcq
+Q: Mask mode radiography 計算邊個差？
+O: 注射 contrast 前 − 注射後
+O: 注射 contrast 後 − 注射前（mask）
+O: 原圖 − blurred 圖
+O: 原圖 ÷ shading function
+A: 2
+E: $f$（after iodine）$-\,g$（mask，before）→ 只剩血管。
+
+@ L3q27 mcq
+Q: Bilinear 同 bicubic interpolation 各用幾多個 neighbours？
+O: 2 同 4
+O: 4 同 9
+O: 4 同 16
+O: 8 同 16
+A: 3
+E: Bilinear 2×2 = 4；bicubic 4×4 = 16；nearest neighbor 用 1 個。
+
+@ L3q28 num
+Q: Bilinear：$f(0,0)=10$、$f(1,0)=20$、$f(0,1)=30$、$f(1,1)=40$，求 $f(0.25,0.75)$。
+A: 27.5
+T: 0.01
+E: $R_1=0.75(10)+0.25(20)=12.5$；$R_2=0.75(30)+0.25(40)=32.5$；$f=0.25(12.5)+0.75(32.5)=27.5$。
+
+@ L3q29 num
+Q: Nearest neighbor 放大 2 倍：input $\begin{bmatrix}10&4&22\\2&18&7\\9&14&25\end{bmatrix}$。Output（6×6）第 3 行第 4 列（1-based）的值？
+A: 18
+T: 0
+E: 每個 pixel 變 2×2 block：第 3 行 = `2 2 18 18 7 7` → 第 4 列 = 18。
+
+@ L3q30 nums
+Q: 點 $(3,4)$ 繞原點旋轉 $\theta=90°$（$x'=x\cos\theta-y\sin\theta$，$y'=x\sin\theta+y\cos\theta$）。求 $(x',y')$。
+L: x' ; y'
+A: -4 ; 3
+T: 0.001
+E: $x'=3(0)-4(1)=-4$；$y'=3(1)+4(0)=3$。
+
+@ L3q31 nums private
+Q: Assignment 1 P4：$(1,1)\to(4,3)$、$(3,1)\to(6,1)$、$(1,3)\to(6,5)$。求 $a_{11},a_{12},a_{13}$（$x'=a_{11}x+a_{12}y+a_{13}$）。
+L: a11 ; a12 ; a13
+A: 1 ; 1 ; 2
+T: 0.001
+E: (2)−(1)：$2a_{11}=2$；(3)−(1)：$2a_{12}=2$；$a_{13}=4-1-1=2$。完整 $A=\begin{bmatrix}1&1&2\\-1&1&3\\0&0&1\end{bmatrix}$。
+
+@ L3q32 mcq
+Q: 用 3 對點解 affine transformation，如果 3 個 source points 共線（collinear）會點？
+O: 一樣有唯一解
+O: 係數矩陣 singular（det = 0），有無限多解
+O: 冇解，因為 affine 唔可以有共線點
+O: 只會影響 translation 部分
+A: 2
+E: 方程組係數 $[x_i\ y_i\ 1]$ 線性相關（rank 2）→ 唔獨立 → 無限多解；直線以外方向的變換無法確定。
+
+@ L3q33 num private
+Q: Assignment 1 P1(a)：5-bit 圖，$C=\min(A+B,31)$，$A\equiv6$；B 的 histogram：0:100, 2:150, 5:250, 10:300, 15:300, 20:300, 25:250, 27:150, 29:100, 31:100。C 中 intensity 31 有幾多 pixels？
+A: 600
+T: 0
+E: $B\ge25$ 都會變 31：250+150+100+100 = 600（25+6 = 31 剛好；其他 clip）。
+
+@ L3q34 num private
+Q: Assignment 1 P1(b)：2000 pixels；150 個由 8→13，90 個由 18→14，其餘不變。Difference image $D=I_{after}-I_{before}$ 中 $D=0$ 有幾多？
+A: 1760
+T: 0
+E: 2000 − 150 − 90 = 1760（另 $D=+5$：150、$D=-4$：90）。
+
+@ L3q35 mcq
+Q: Gamma correction：monitor 的 $\gamma_0=2.5$，顯示前應將圖像做？
+O: $s=r^{2.5}$
+O: $s=r^{1/2.5}=r^{0.4}$
+O: $s=\log(1+r)$
+O: $s=L-1-r$
+A: 2
+E: 預先做 $r^{1/\gamma_0}$，再經 monitor 的 $(\cdot)^{\gamma_0}$ 抵消，顯示正確。
+
+@ L3q36 open
+Q: 用英文簡述 discrete histogram matching（specification）的步驟。
+A: (1) Compute the histogram-equalized values $s_k=\text{round}[(L-1)\sum_{j\le k}p_r(r_j)]$ of the input image. (2) Compute $G(z_q)=\text{round}[(L-1)\sum_{i\le q}p_z(z_i)]$ for all $q$ from the specified histogram. (3) For every $s_k$, find the $z_q$ whose $G(z_q)$ is closest to $s_k$ (choose the smallest if several), i.e., $z_q=G^{-1}(s_k)$. (4) Map each pixel $r_k\to s_k\to z_q$; the output histogram approximates the specified one.
+P: Equalize input → $s_k$
+P: Equalize specified → $G(z_q)$
+P: 搵最接近的 $G(z_q)$，map $r_k\to z_q$
+
+# ================= L4 =================
+@ L4q01 mcq pre
+Q: 手計 **convolution** 前要對 kernel 做乜？
+O: 唔使做嘢
+O: Rotate 180°（上下 + 左右翻轉）
+O: Transpose
+O: Normalize 到總和 = 0
+A: 2
+E: Convolution $=\sum w(s,t)f(x-s,y-t)$ ⇔ 將 kernel rotate 180° 再做 correlation。
+
+@ L4q02 mcq pre
+Q: 對付 **salt-and-pepper noise** 最有效、又保留 edges 的係？
+O: Box filter
+O: Gaussian filter
+O: Median filter
+O: Laplacian filter
+A: 3
+E: Median 排序取中間值，極端 impulse 值唔會被選中，edges 保留；averaging 只會將 noise 攤開。
+
+@ L4q03 num pre
+Q: 10×10 圖用 3×3 filter（stride 1、no padding），output 有幾多 rows？
+A: 8
+T: 0
+E: Valid：$M-m+1=10-3+1=8$（8×8）。
+
+@ L4q04 nums private
+Q: 2022 Q3：$f(x,y)=xy$（4×4，1-based），$h=\begin{bmatrix}1&2&1\\0&0&0\\-1&-2&-1\end{bmatrix}$，filter 中心喺 $(2,2)$。求 correlation 同 convolution 結果。
+L: correlation ; convolution
+A: -16 ; 16
+T: 0
+E: Window $=\begin{bmatrix}1&2&3\\2&4&6\\3&6&9\end{bmatrix}$。Corr：$(1+4+3)-(3+12+9)=8-24=-16$。Conv：kernel 轉 180° 後 $=-8+24=16$。
+
+@ L4q05 nums
+Q: 同上 $f$（4×4，$f=xy$），3×3 median filter（valid，2×2 output）。求左上同右下的值。
+L: 左上 ; 右下
+A: 3 ; 8
+T: 0
+E: 左上 window $\{1,2,3,2,4,6,3,6,9\}$ → 中位數 3；右下 $\{4,6,8,6,9,12,8,12,16\}$ → 8。結果 $\begin{bmatrix}3&6\\6&8\end{bmatrix}$。
+
+@ L4q06 num
+Q: 一個 $m\times n=3\times3$ 的 separable kernel，用兩次 1D filtering 的 computational advantage $C=\frac{mn}{m+n}$ = ?
+A: 1.5
+T: 0.001
+E: $9/6=1.5$（2022 Q3(4)）。
+
+@ L4q07 num
+Q: 同上，若 kernel 係 11×11，advantage = ?
+A: 5.5
+T: 0.001
+E: $121/22=5.5$。Kernel 越大，separable 越著數。
+
+@ L4q08 num
+Q: 想 output 同 input 一樣大（same），5×5 kernel 每邊要 zero-pad 幾多 rows/columns？
+A: 2
+T: 0
+E: $a=(m-1)/2=(5-1)/2=2$。
+
+@ L4q09 num
+Q: 1D 訊號長度 $M=8$，kernel 長度 5（$a=2$），**full** correlation result 長度？
+A: 12
+T: 0
+E: $M+2a=8+4=12$（slides 例子）。
+
+@ L4q10 mcq
+Q: 將 kernel 同一個 discrete impulse 做 **correlation**，結果係？
+O: Kernel 本身
+O: Kernel rotate 180°
+O: 全零
+O: Kernel 的 transpose
+A: 2
+E: Correlation 得到 rotated kernel；convolution 先得到 kernel 本身（所以叫 convolution kernel）。
+
+@ L4q11 mcq
+Q: 以下邊個係 correlation **冇** 的性質？
+O: Distributive
+O: Commutative 同 associative
+O: Linear
+O: Shift-invariant
+A: 2
+E: Convolution：commutative、associative、distributive；correlation 只有 distributive。
+
+@ L4q12 mcq
+Q: 幾時 correlation 同 convolution 結果一樣？
+O: Kernel 係 3×3
+O: Kernel 係 180° 對稱（例如 box、Gaussian、Laplacian）
+O: Image 係 binary
+O: 永遠一樣
+A: 2
+E: Rotate 180° 後 kernel 不變 → 兩者相同。
+
+@ L4q13 mcq
+Q: 重複用 **box filter** 平滑好多次，圖像會收斂到？
+O: 原圖
+O: 一張對 filter 不變的 root image
+O: Constant intensity 的圖
+O: Binary 圖
+A: 3
+E: Local averaging → constant intensity；median → image invariant to the filter（2022 Q3(5)）。
+
+@ L4q14 mcq
+Q: Max filter 適合用嚟？
+O: 去 salt（白點）noise
+O: 去 pepper（黑點）noise / 搵最亮點
+O: Sharpen edges
+O: 計 gradient
+A: 2
+E: Max 取最大值 → 黑點（pepper）被鄰近較亮值取代；min filter 先去 salt。
+
+@ L4q15 mcq
+Q: 沿住一段 **intensity ramp**，second derivative 係？
+O: 一路 nonzero
+O: Zero
+O: 一路負數
+O: 等於 first derivative
+A: 2
+E: Ramp 上 $f(x+1)+f(x-1)-2f(x)=0$；只喺 ramp 開始同結束位置 nonzero。First derivative 喺 ramp 上 nonzero → thick edges。
+
+@ L4q16 num
+Q: 1D 訊號 $f=[1,1,1,6,6]$（index 0–4）。$x=2$ 的 second derivative $f(x+1)+f(x-1)-2f(x)$ = ?
+A: 5
+T: 0
+E: $6+1-2(1)=5$。（$x=3$：$6+1-12=-5$ → 中間 zero crossing = edge。）
+
+@ L4q17 nums
+Q: 3×3 window $\begin{bmatrix}1&2&1\\2&5&2\\1&2&1\end{bmatrix}$。用 Laplacian kernel $[0\ 1\ 0;1\ {-4}\ 1;0\ 1\ 0]$ 求 $\nabla^2f$，再求 sharpened $g=f+c\nabla^2f$（中心）。
+L: ∇²f ; g
+A: -12 ; 17
+T: 0
+E: $\nabla^2f=2+2+2+2-4(5)=-12$；中心係負 → $c=-1$：$g=5-(-12)=17$。
+
+@ L4q18 num
+Q: Sobel：window $\begin{bmatrix}10&10&10\\10&10&10\\50&50&50\end{bmatrix}$。$g_x=(z_7+2z_8+z_9)-(z_1+2z_2+z_3)$ = ?
+A: 160
+T: 0
+E: $(50+100+50)-(10+20+10)=200-40=160$；$g_y=0$ → $M\approx160$（horizontal edge）。
+
+@ L4q19 num
+Q: Roberts：$z_5=10$、$z_6=20$、$z_8=30$、$z_9=50$。$M\approx|z_9-z_5|+|z_8-z_6|$ = ?
+A: 50
+T: 0
+E: $|50-10|+|30-20|=40+10=50$。
+
+@ L4q20 mcq
+Q: $g=f+c\nabla^2f$，用 kernel $[0\ 1\ 0;1\ {-4}\ 1;0\ 1\ 0]$ 時 $c$ = ?
+O: +1
+O: −1
+O: 0
+O: 4
+A: 2
+E: Kernel 中心為負 → $c=-1$（Assignment 1 P6 hint）。中心為正（例如 $[0\ {-1}\ 0;{-1}\ 4\ {-1};0\ {-1}\ 0]$）先用 $c=+1$。
+
+@ L4q21 num
+Q: Unsharp masking：某 pixel $f=100$，blurred $\bar f=90$，$k=2$（highboost）。$g=?$
+A: 120
+T: 0
+E: Mask $=100-90=10$；$g=100+2(10)=120$。
+
+@ L4q22 mcq
+Q: Unsharp masking 中 $k>1$ 叫做？
+O: Unsharp masking
+O: Highboost filtering
+O: High-frequency emphasis
+O: Laplacian sharpening
+A: 2
+E: $k=1$ unsharp masking；$k>1$ highboost；$0\le k<1$ 減弱 mask。
+
+@ L4q23 num
+Q: 3×3 Gaussian kernel（σ = 1，未 normalize 時中心 1、邊 0.6065、角 0.3679）normalize 後中心權重 ≈ ?（3 位小數）
+A: 0.204
+T: 0.002
+E: 總和 $=1+4(0.6065)+4(0.3679)=4.8976$；中心 $=1/4.8976=0.204$。
+
+@ L4q24 open private
+Q: "When applying the filter $h=\begin{bmatrix}1&2&1\\0&0&0\\-1&-2&-1\end{bmatrix}$ to an image, describe the effect."（2022 Q3(2)）
+A: It **sharpens / detects edges**. The difference between the third and first rows approximates the **partial derivative in the x-direction**, so it responds strongly to **horizontal edges**. The centre weight 2 gives **some smoothing** by emphasizing the centre. The **coefficients sum to zero**, so it gives **zero response in areas of constant intensity**, as expected of a derivative operator.
+P: Sharpening / edge detection（Sobel）
+P: 第三行減第一行 ≈ x 方向 derivative → horizontal edges
+P: 中心權重 2 = smoothing；係數和 = 0 → flat 區域 0
+
+@ L4q25 mcq
+Q: 點解用 derivative filter 之前通常要先 blur？
+O: 令圖變光
+O: Differentiation 對 noise 好敏感
+O: 令 kernel 變 separable
+O: 減少 output size
+A: 2
+E: Noise 係高頻，微分會放大 → 先 Gaussian smoothing 再微分。
+
+@ L4q26 num
+Q: 3×3 box filter（1/9）作用喺 window $\begin{bmatrix}0&0&0\\0&90&90\\0&90&90\end{bmatrix}$，輸出 = ?
+A: 40
+T: 0
+E: $(4\times90)/9=360/9=40$。
+
+@ L4q27 nums private
+Q: Assignment 1 P3：10×10 binary image A（cols 1–5 = 0、cols 6–10 = 1），3×3 average、valid（8×8）。求 output 值 0 同 1 的 pixel 數。
+L: 值 0 的數量 ; 值 1 的數量
+A: 24 ; 24
+T: 0
+E: 每行 output = 0, 0, 0, 3/9, 6/9, 1, 1, 1 → 8 行：0 有 24、1/3 有 8、2/3 有 8、1 有 24。
+
+@ L4q28 mcq
+Q: 兩張圖原本 histogram 一樣，做同一個 spatial filter 之後 histogram 可以唔同，因為？
+O: Filter 係 nonlinear
+O: Histogram 唔記錄 pixel 位置，而 filtering 取決於 neighbours 的空間排列
+O: Filter 會改變 image size
+O: Histogram 只計 binary 值
+A: 2
+E: Histogram 只數每個值有幾多個；filter output 取決於 spatial arrangement（Assignment 1 P3(d)）。
+
+@ L4q29 mcq
+Q: Linear spatial filters 同 nonlinear filters 最大分別之一係？
+O: Linear filters 冇 kernel
+O: Linear filters 有對應的 frequency domain filters；order-statistic filters 冇
+O: Nonlinear filters 一定較快
+O: Nonlinear filters 只可 3×3
+A: 2
+E: Linear filter = convolution ⇒ 有 transfer function $H(u,v)$；median 等 nonlinear 唔可以用 convolution 表示。
+
+@ L4q30 mcq
+Q: 以下邊個 Laplacian kernel「包括 diagonal terms」？
+O: $[0\ 1\ 0;1\ {-4}\ 1;0\ 1\ 0]$
+O: $[1\ 1\ 1;1\ {-8}\ 1;1\ 1\ 1]$
+O: $[1\ 2\ 1;0\ 0\ 0;{-1}\ {-2}\ {-1}]$
+O: $\frac19[1\ 1\ 1;1\ 1\ 1;1\ 1\ 1]$
+A: 2
+E: 中心 −8、周圍 8 個 1 = 4 個方向 + 4 個 diagonal；sharpen 效果更強（45° isotropic）。
+
+@ L4q31 open
+Q: 比較 median filter 同 box filter 處理 salt-and-pepper noise 的效果（英文）。
+A: The **box (averaging) filter** spreads each impulse over its neighbours, so the noise becomes blurred grey blobs and **edges are blurred**. The **median filter** sorts the neighbourhood and picks the middle value, so isolated extreme values (salt = 255, pepper = 0) are **rejected**; it removes impulse noise effectively while **preserving edges** and avoiding excessive smoothing.
+P: Box：noise 被攤開 + edges 變模糊
+P: Median：排序取中間值，extreme impulse 被排除
+P: Median 保留 edges
+
+# ================= L5 =================
+@ L5q01 mcq pre
+Q: Convolution theorem 話 spatial domain 的 convolution 等於 frequency domain 的？
+O: Convolution
+O: Element-wise multiplication
+O: Addition
+O: Division
+A: 2
+E: $f⋆h\Leftrightarrow H\cdot F$。
+
+@ L5q02 num pre
+Q: 4 個 samples $f=[3,2,5,7]$。DFT $F(0)=?$
+A: 17
+T: 0
+E: $F(0)=\sum f(x)=3+2+5+7=17$（DC）。
+
+@ L5q03 mcq pre
+Q: 用 A 圖的 **phase** 加 B 圖的 **magnitude** 重建，結果睇落似？
+O: A
+O: B
+O: 兩者平均
+O: 全灰
+A: 1
+E: Phase 帶有 objects 的位置 / 形狀資訊 → 似 phase 的來源 A（image phase matters）。
+
+@ L5q04 nums private
+Q: 2022 Q4(3)：$f=[3,2,5,7]$，求 $F(1)$ 的 real 同 imaginary part。
+L: Re F(1) ; Im F(1)
+A: -2 ; 5
+T: 0
+E: $F(1)=(f_0-f_2)-j(f_1-f_3)=(3-5)-j(2-7)=-2+5j$。
+
+@ L5q05 nums
+Q: Slides 例：$f=[1,2,4,4]$，求 $F(2)$ 同 $F(3)$ 的 imaginary part。
+L: F(2)（real） ; Im F(3)
+A: -1 ; -2
+T: 0
+E: $F(2)=1-2+4-4=-1$；$F(3)=(1-4)+j(2-4)=-3-2j$ → Im = −2。
+
+@ L5q06 num
+Q: $F(1)=-2+5j$ 的 magnitude $|F(1)|$ ≈ ?（3 位小數）
+A: 5.385
+T: 0.002
+E: $\sqrt{(-2)^2+5^2}=\sqrt{29}\approx5.385$。
+
+@ L5q07 num
+Q: 同上，phase angle（degree，0–360 或 −180–180 均可，用正確象限）≈ ?
+A: 111.8
+T: 0.2
+E: $\arctan(5/-2)$ 計數機會畀 −68.2°，但 $R<0,I>0$ 喺第二象限 → $180-68.2=111.8°$。
+
+@ L5q08 nums
+Q: 2×2 image $\begin{bmatrix}1&2\\3&4\end{bmatrix}$（$x$ = row）。求 $F(0,0)$ 同 $F(1,0)$。
+L: F(0,0) ; F(1,0)
+A: 10 ; -4
+T: 0
+E: $M=N=2$ 時 kernel $=(-1)^{ux+vy}$。$F(0,0)=10$；$F(1,0)=(1+2)-(3+4)=-4$；$F(0,1)=-2$；$F(1,1)=0$。
+
+@ L5q09 num
+Q: 一張 4×4 image 的 average intensity = 10。$F(0,0)=?$
+A: 160
+T: 0
+E: $F(0,0)=MN\bar f=16\times10=160$。
+
+@ L5q10 mcq
+Q: 將 image 平移（translate），佢的 Fourier **spectrum $|F|$** 會？
+O: 跟住平移
+O: 不變（只有 phase 改變）
+O: 旋轉
+O: 變成 0
+A: 2
+E: $f(x-x_0,y-y_0)\Leftrightarrow F e^{-j2\pi(\cdot)}$，$|e^{\cdot}|=1$ → magnitude 不變。
+
+@ L5q11 mcq
+Q: 將 image 旋轉 30°，佢的 spectrum 會？
+O: 不變
+O: 旋轉 30°
+O: 旋轉 −30°
+O: 平移
+A: 2
+E: Rotation property：$f(r,\theta+\theta_0)\Leftrightarrow F(\omega,\varphi+\theta_0)$。
+
+@ L5q12 mcq
+Q: DFT 前將 $f(x,y)$ 乘以 $(-1)^{x+y}$ 的目的？
+O: 去 noise
+O: 將 $F(0,0)$ 移到 frequency rectangle 中心
+O: 令 spectrum 變 real
+O: 加強 edges
+A: 2
+E: $f(x,y)(-1)^{x+y}\Leftrightarrow F(u-M/2,v-N/2)$ → centering。
+
+@ L5q13 mcq
+Q: 以下邊個主要帶有「物件喺邊度」的資訊？
+O: Fourier spectrum
+O: Power spectrum
+O: Phase angle
+O: DC term
+A: 3
+E: Phase = displacement of sinusoids relative to origin → 決定物件位置 / 形狀。
+
+@ L5q14 num
+Q: GLPF $H=e^{-D^2/2D_0^2}$，喺 $D=D_0$ 時 $H$ ≈ ?（3 位小數）
+A: 0.607
+T: 0.002
+E: $e^{-0.5}=0.607$。
+
+@ L5q15 num
+Q: BLPF $H=\frac{1}{1+[D/D_0]^{2n}}$，喺 $D=D_0$ 時 $H$ = ?
+A: 0.5
+T: 0.001
+E: $\frac{1}{1+1}=0.5$（任何 order $n$）。
+
+@ L5q16 num
+Q: GLPF，$D_0=30$，某點 $D=60$。$H$ ≈ ?（3 位小數）
+A: 0.135
+T: 0.002
+E: $e^{-60^2/(2\cdot30^2)}=e^{-2}=0.135$。
+
+@ L5q17 num
+Q: BLPF order $n=2$，$D_0=30$，$D=60$。$H$ ≈ ?（4 位小數）
+A: 0.0588
+T: 0.0005
+E: $\frac{1}{1+2^{4}}=\frac{1}{17}=0.0588$。
+
+@ L5q18 num
+Q: BHPF order $n=2$，$D_0=30$，$D=60$：$H=\frac{1}{1+[D_0/D]^{2n}}$ ≈ ?（3 位小數）
+A: 0.941
+T: 0.002
+E: $\frac{1}{1+(0.5)^4}=\frac{1}{1.0625}=0.941$。
+
+@ L5q19 num
+Q: 256×256 image（無 padding，中心 $(128,128)$）。點 $(u,v)=(158,168)$ 的 $D(u,v)$ = ?
+A: 50
+T: 0
+E: $\sqrt{30^2+40^2}=50$。
+
+@ L5q20 mcq
+Q: 邊個 lowpass filter 會產生最明顯的 **ringing**？
+O: GLPF
+O: BLPF（n = 1）
+O: ILPF
+O: 三者一樣
+A: 3
+E: ILPF sharp cutoff → spatial kernel 似 sinc → ringing。GLPF 冇；BLPF n=1 冇、n 大先明顯。
+
+@ L5q21 mcq
+Q: ILPF 的 cutoff $D_0$ 越細，結果會？
+O: 越清楚、冇 ringing
+O: 越模糊、ringing 越明顯
+O: 越暗
+O: 越多 noise
+A: 2
+E: 保留嘅頻率越少 → 越模糊；sinc kernel 越闊 → ringing 越明顯。
+
+@ L5q22 mcq
+Q: Highpass filtered image 背景好暗，因為？
+O: Filter 有 bug
+O: $H(0,0)=0$，DC（平均亮度）被移除
+O: Phase 被移除
+O: 用咗 log
+A: 2
+E: Highpass 去走 DC term → 平均值 ≈ 0，只剩 edges。要保留色調可用 offset highpass / high-frequency emphasis。
+
+@ L5q23 mcq
+Q: IHPF $D_0=10$ 同 $D_0=40$ 比較，邊個結果保留較多結構、edges 較粗較多？
+O: $D_0=10$
+O: $D_0=40$
+O: 一樣
+O: 視乎 image size 以外冇分別
+A: 1
+E: $D_0$ 細 → 只去走極低頻 → 保留更多中高頻內容。$D_0=40$ 只剩最細的 edges（2022 Q4(2)：(f) = IHPF 10、(d) = IHPF 40）。
+
+@ L5q24 mcq
+Q: High-frequency emphasis $g=\mathfrak{F}^{-1}\{[k_1+k_2H_{HP}]F\}$ 中 $k_1$ 的作用？
+O: 控制高頻放大幾多
+O: Offset transfer function，避免 average intensity 被清零
+O: 決定 cutoff frequency
+O: 決定 filter order
+A: 2
+E: $k_1\ge0$ 保留 DC / 色調；$k_2$ 控制 high-frequency contribution。
+
+@ L5q25 mcq
+Q: Frequency domain 的 unsharp masking / highboost transfer function 係？
+O: $H_{LP}$
+O: $1-H_{LP}$
+O: $1+kH_{HP}$
+O: $kH_{LP}$
+A: 3
+E: $g=\mathfrak{F}^{-1}\{[1+k(1-H_{LP})]F\}=\mathfrak{F}^{-1}\{[1+kH_{HP}]F\}$。
+
+@ L5q26 mcq
+Q: 點解 box filter blur 會有 edgy artifacts，而 Gaussian 冇？
+O: Box filter 太細
+O: Box 的 Fourier transform 係有 side lobes 的 sinc；Gaussian 的 FT 仍係 Gaussian
+O: Gaussian 係 nonlinear
+O: Box filter 唔係 separable
+A: 2
+E: Sinc side lobes 令部分高頻漏過 → artifacts；Gaussian 平滑衰減。
+
+@ L5q27 mcq
+Q: Fourier **series** 適用於？
+O: Periodic functions
+O: 只限 finite-duration non-periodic functions
+O: 只限 discrete signals
+O: 只限 2D images
+A: 1
+E: Series：periodic → discrete weighted sum；Transform：non-periodic finite duration → integral（more general）。
+
+@ L5q28 num
+Q: Slides：ILPF 半徑 10 的 circle 包含 86.9% 的 image power。用 $D_0=10$ 的 ILPF 會去走幾多 % power？
+A: 13.1
+T: 0.05
+E: $100-86.9=13.1\%$。雖然只去走 13.1%，圖已經極模糊 → 細節集中喺少量 power 的高頻。
+
+@ L5q29 mcq
+Q: Box function 闊度 $W$ 增加，佢的 sinc 頻譜會？
+O: 更闊
+O: 更窄（零點 $1/W$ 更密）
+O: 不變
+O: 變成 Gaussian
+A: 2
+E: Zeros at $\mu=\pm1/W$ → $W$ 大 → 零點更近原點 → main lobe 更窄（inverse relationship）。
+
+@ L5q30 mcq
+Q: 一張濾波後的圖：灰色背景，佈滿中等大小的波紋 / blob 狀 texture，原圖細節幾乎認唔出。最可能用咗？
+O: ILPF
+O: IHPF
+O: Band-pass filter
+O: GLPF
+A: 3
+E: Band-pass 只保留一圈頻率 → 特定尺度的波紋（2022 Q4(2)(e)）。
+
+@ L5q31 mcq
+Q: $e^{-j3\pi/2}$ = ?
+O: $-j$
+O: $+j$
+O: $-1$
+O: $1$
+A: 2
+E: $\cos(3\pi/2)-j\sin(3\pi/2)=0-j(-1)=+j$。
+
+@ L5q32 mcq
+Q: Real-valued $f(x)$（M = 4）的 DFT 滿足？
+O: $F(3)=F(1)$
+O: $F(3)=F^*(1)$
+O: $F(3)=-F(1)$
+O: $F(2)=0$
+A: 2
+E: Conjugate symmetry：$F(M-u)=F^*(u)$ → $F(3)=F^*(1)$。用嚟檢查答案。
+
+@ L5q33 open
+Q: 用英文寫出 frequency domain filtering 的步驟。
+A: (1) Pre-process the input (e.g., pad it and multiply by $(-1)^{x+y}$ to centre the transform). (2) Compute the DFT $F(u,v)$. (3) Multiply element-wise by the filter transfer function $H(u,v)$. (4) Compute the inverse DFT of $H(u,v)F(u,v)$. (5) Post-process: take the real part, multiply by $(-1)^{x+y}$ and crop. By the convolution theorem this equals spatial convolution with the corresponding kernel: $g=\mathfrak{F}^{-1}\{HF\}$.
+P: DFT → × H(u,v) → IDFT
+P: Centering $(-1)^{x+y}$ / padding（pre）及 real part / crop（post）
+P: Convolution theorem 解釋點解等價
+
+@ L5q34 open
+Q: 用英文解釋點解 ILPF 會產生 ringing，以及點樣避免。
+A: The ideal lowpass filter has a **sharp (discontinuous) cutoff** in the frequency domain; its spatial-domain kernel is therefore a **sinc-like function with oscillating side lobes**. Convolving the image with it produces **ripples (ringing) around edges**, stronger for smaller $D_0$. Using a filter with a **smooth transition**, such as a **Gaussian** (no ringing) or a low-order **Butterworth** ($n=2$ is a good compromise), avoids it.
+P: Sharp cutoff ⇒ spatial kernel 係 sinc（有 side lobes）
+P: Convolution ⇒ edges 旁出現 ripples
+P: 用 GLPF / 低階 BLPF 避免

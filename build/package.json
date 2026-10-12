@@ -1,0 +1,14 @@
+{
+  "name": "comp4421-midterm-sprint",
+  "version": "1.0.0",
+  "description": "Builds the COMP4421 midterm study site (single HTML file)",
+  "scripts": {
+    "build": "node build.js --index"
+  },
+  "dependencies": {
+    "katex": "^0.16.11",
+    "markdown-it": "^14.1.0",
+    "markdown-it-container": "^4.0.0"
+  },
+  "private": true
+}

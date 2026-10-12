@@ -1,0 +1,6 @@
+build/node_modules/
+site/
+shots/
+__pycache__/
+*.pyc
+.DS_Store
