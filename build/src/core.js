@@ -32,15 +32,23 @@ const minus = (s) => String(s).replace(/-/g, '−');
 const now = () => Date.now();
 const LECTURES = [
   { id: 'L1', n: 1, title: 'Introduction', zh: '課程導論', stars: 1, mins: 10 },
-  { id: 'L2', n: 2, title: 'Image Fundamentals', zh: '影像基礎', stars: 2, mins: 45 },
-  { id: 'L3', n: 3, title: 'Image Transformations', zh: '強度轉換・直方圖', stars: 3, mins: 150 },
-  { id: 'L4', n: 4, title: 'Spatial Filtering', zh: '空間濾波', stars: 3, mins: 120 },
-  { id: 'L5', n: 5, title: 'Frequency Filtering', zh: '頻域濾波', stars: 3, mins: 150 },
+  { id: 'L2', n: 2, title: 'Image Fundamentals', zh: '影像基礎', stars: 2, mins: 25 },
+  { id: 'L3', n: 3, title: 'Image Transformations', zh: '強度轉換・直方圖', stars: 3, mins: 45 },
+  { id: 'L4', n: 4, title: 'Spatial Filtering', zh: '空間濾波', stars: 3, mins: 45 },
+  { id: 'L5', n: 5, title: 'Frequency Filtering', zh: '頻域濾波', stars: 3, mins: 45 },
+  { id: 'L6', n: 6, title: 'Image Restoration', zh: '影像復原', stars: 3, mins: 50 },
+  { id: 'L7', n: 7, title: 'Color Image Processing', zh: '彩色影像處理', stars: 2, mins: 35 },
+  { id: 'L8', n: 8, title: 'Image Compression', zh: '影像壓縮', stars: 3, mins: 50 },
+  { id: 'L9', n: 9, title: 'Morphological Processing', zh: '形態學處理', stars: 3, mins: 45 },
+  { id: 'L10', n: 10, title: 'Image Segmentation', zh: '影像分割', stars: 3, mins: 50 },
+  { id: 'L11', n: 11, title: 'Image Registration', zh: '影像配準', stars: 2, mins: 25 },
+  { id: 'L12', n: 12, title: 'Feature Extraction', zh: '特徵提取', stars: 2, mins: 35 },
+  { id: 'L13', n: 13, title: 'Image Classification & DL', zh: '影像分類・深度學習', stars: 2, mins: 35 },
 ];
 
 /* ---------- state ---------- */
-const STORE_KEY = 'comp4421-midterm-v1';
-const defaultState = () => ({ v: 1, updatedAt: 0, examDate: '', planVariant: 'auto', plan: {}, checks: {}, cards: {}, quiz: {}, drills: {}, blurt: {}, hc: {} });
+const STORE_KEY = 'comp4421-final-v1';
+const defaultState = () => ({ v: 1, updatedAt: 0, examDate: '2026-12-08T09:00', planVariant: 'auto', plan: {}, checks: {}, cards: {}, quiz: {}, drills: {}, blurt: {}, hc: {} });
 let state = defaultState();
 function loadLocal() {
   try {

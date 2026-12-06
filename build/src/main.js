@@ -12,7 +12,7 @@ function buildNav() {
     group('開始', [item('plan', '今日計劃', '▶'), item('method', '學習方法', '?')]),
     group('筆記 Notes', LECTURES.map((L) => item(L.id, L.zh, L.id, h('span', { class: 'stars', title: '考試比重' }, '★'.repeat(L.stars))))),
     group('練習 Practice', [item('drills', '計數操練', '∑'), item('quiz', '測驗', 'Q'), item('cards', '閃卡', '▢'), item('labs', '互動實驗', '◐')]),
-    group('試前 Exam', [DATA.pastpaper ? item('pastpaper', '2022 真題', '22') : null, DATA.assignment ? item('assignment', 'Assignment 1', 'A1') : null, item('mock', '2026 模擬卷', '26'), item('formulas', '公式總表 / 默寫', 'ƒ'), item('phrases', '答題金句', 'EN')].filter(Boolean)),
+    group('試前 Exam', [DATA.pastpaper ? item('pastpaper', '2022 真題', '22') : null, DATA.assignment ? item('assignment', 'Assignments 1–3', 'A1-3') : null, item('mock', 'Final 模擬卷', '90m'), item('formulas', '公式總表 / 默寫', 'ƒ'), item('phrases', '答題金句', 'EN')].filter(Boolean)),
   );
   const bits = h('div', { class: 'nav-group' }, h('h4', {}, '進度（L = 8）'));
   LECTURES.forEach((L) => { const st = lectureStats(L.id); bits.appendChild(h('div', { class: 'row', style: { gap: '8px', padding: '2px 8px' } }, h('span', { class: 'mono small', style: { width: '24px' } }, L.id), bitsBar(st.mastery, st.attempted))); });
@@ -29,9 +29,9 @@ function boot() {
   registerView('quiz', renderQuiz);
   registerView('cards', renderCards);
   registerView('labs', renderLabs);
-  registerView('pastpaper', renderPaper('pastpaper', '2022 Fall Midterm · 60 min', true));
-  registerView('assignment', renderPaper('assignment', 'Assignment 1 · 2026 Fall', false));
-  registerView('mock', renderPaper('mock', 'Mock Midterm 2026 · 60 min', true));
+  registerView('pastpaper', renderPaper('pastpaper', '2022 Fall Midterm · 60 min', 60));
+  registerView('assignment', renderPaper('assignment', 'Assignments 1–3 · 2026 Fall', 0));
+  registerView('mock', renderPaper('mock', '2026 Final Mock Exam · 90 min · Closed Book', 90));
   registerView('formulas', renderFormulas);
   registerView('phrases', renderPhrases);
   const main = $('#main');
@@ -46,7 +46,8 @@ function boot() {
   onState(() => { buildNav(); updateTopChips(); });
   updateTopChips();
   const start = (location.hash || '').replace('#', '');
-  const viewFromHash = VIEWS[start] ? start : (start.match(/^(L\d)-/) ? start.slice(0, 2) : 'plan');
+  const lmHash = start.match(/^(L\d+)-/);
+  const viewFromHash = VIEWS[start] ? start : (lmHash ? lmHash[1] : 'plan');
   go(viewFromHash, VIEWS[start] ? null : start || null);
   window.addEventListener('hashchange', () => { const t = location.hash.replace('#', ''); if (VIEWS[t] && t !== currentView) go(t); });
   sync.setStatus('local');

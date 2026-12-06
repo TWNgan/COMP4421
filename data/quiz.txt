@@ -994,3 +994,395 @@ A: The ideal lowpass filter has a **sharp (discontinuous) cutoff** in the freque
 P: Sharp cutoff ⇒ spatial kernel 係 sinc（有 side lobes）
 P: Convolution ⇒ edges 旁出現 ripples
 P: 用 GLPF / 低階 BLPF 避免
+
+
+# ================= L6 =================
+@ L6q01 mcq pre
+Q: 要去除單純嘅 **Pepper noise（黑色 0 雜點）**，應該揀邊個 Contraharmonic Mean Filter 階數 $Q$？
+O: $Q > 0$（例如 $+1.5$）
+O: $Q < 0$（例如 $-1.5$）
+O: $Q = 0$
+O: $Q = -1$
+A: 1
+E: 記住 **P 對 P**：**P**ositive $Q > 0$ removes **P**epper noise！$Q < 0$（包括 $Q=-1$ Harmonic）係去 Salt，遇到 Pepper (0) 會失效甚至擴大黑斑。
+
+@ L6q02 mcq pre
+Q: 一幅影像同時受 **Salt-and-Pepper（bipolar）noise** 污染，以下邊個濾波器最適合？
+O: Geometric Mean Filter
+O: Contraharmonic Mean Filter（$Q = +1.5$）
+O: Median Filter
+O: Midpoint Filter
+A: 3
+E: 單一固定 $Q$ 嘅 Contraharmonic 只可以去其中一種；Geometric 同 Midpoint 遇 impulse 都會失效。**Median Filter** 直接排序踢走最大同最小極端值，係 mixed S&P 嘅首選。
+
+@ L6q03 mcq
+Q: 如果將 $3\times 3$ **Geometric Mean Filter** 套用到黑色（0）背景上嘅一條 **1-pixel-wide 白色線**，結果會點？
+O: 白線變粗但保持白色
+O: 白線完全變黑（值變成 0）並消失
+O: 白線完全不變
+O: 白線變灰階斜坡但中間仍為 255
+A: 2
+E: 線上面每一點嘅 $3\times 3$ 窗口都會包含黑色背景像素 $0$，所有像素相乘開 9 次方即刻等於 $0$，整條線消失！
+
+@ L6q04 num
+Q: 某 $3\times 3$ 窗口內 9 個像素值為：`3, 5, 3, 2, 7, 2, 5, 3, 5`。計算 **Harmonic Mean Filter** 嘅輸出（保留 3 位小數）。
+A: 3.281
+T: 0.01
+E: $\sum \frac{1}{g} = \frac{3}{3} + \frac{3}{5} + \frac{2}{2} + \frac{1}{7} = 1 + 0.6 + 1 + 0.14286 = 2.74286$，故 $\hat{f} = 9 / 2.74286 = 3.281$。
+
+@ L6q05 num
+Q: 某 $3\times 3$ 窗口排序後為：`0, 0, 0, 0, 0, 4, 5, 6, 7`。使用 **Alpha-Trimmed Mean Filter**（$d = 4$，刪去最細 2 個及最大 2 個），計算輸出。
+A: 1.8
+T: 0.01
+E: 刪走最細 2 個（`0, 0`）同最大 2 個（`6, 7`），餘下 5 個：`0, 0, 0, 4, 5`，平均 $= 9 / 5 = 1.8$。
+
+@ L6q06 mcq
+Q: 在 **Adaptive Median Filter** 中，Level A 嘅條件 $z_{\min} < z_{\text{med}} < z_{\max}$ 測試嘅係乜？
+O: 中心像素 $z_{xy}$ 係咪雜訊
+O: 當前窗口嘅中位數 $z_{\text{med}}$ 係咪一個 impulse（salt/pepper）
+O: 局部方差係咪大過雜訊方差
+O: 影像有冇週期性雜訊
+A: 2
+E: Level A 檢查 $z_{\text{med}}$ 係咪 impulse（如果 Pass 即係安全可以去 Level B）；Level B 先係檢查原中心像素 $z_{xy}$ 係咪 impulse。
+
+@ L6q07 num
+Q: 在線性退化模型 $G = HF + N$（$E[FN^*]=0$）中，已知 $H = 0.5$，$S_f = 16$，$S_n = 1$。求 Direct Inverse Filter 輸出 $\hat{F} = G/H$ 嘅雜訊功率（mean noise power）。
+A: 4
+T: 0.01
+E: $\hat{F} = F + N/H$，雜訊項 $N/H$ 嘅平均功率為 $S_n / |H|^2 = 1 / 0.5^2 = 1 / 0.25 = 4$。
+
+@ L6q08 mcq
+Q: 當雜訊為零（$S_\eta(u,v) = 0$）時，**Wiener Filter** 會退化為邊種濾波器？
+O: Ideal Lowpass Filter
+O: Direct Inverse Filter
+O: Notch Reject Filter
+O: Arithmetic Mean Filter
+A: 2
+E: $\hat{F} = \frac{1}{H}\frac{|H|^2}{|H|^2 + 0} G = \frac{G}{H}$，即 Direct Inverse Filter。
+
+@ L6q09 open
+Q: 用英文解釋如何去除影像中嘅 **Periodic (sinusoidal) noise**。
+A: Compute the centered 2D DFT of the image, locate the symmetric **conjugate impulse pairs** in the magnitude spectrum, apply a **Notch Reject Filter** (e.g., Butterworth notch reject filter) centered at those impulse locations while keeping the phase unchanged, and compute the inverse DFT.
+P: Centered 2D DFT
+P: Locate symmetric conjugate impulse pairs in spectrum
+P: Apply Notch Reject Filter (keep phase)
+P: Inverse DFT
+
+# ================= L7 =================
+@ L7q01 mcq pre
+Q: 計算 RGB $\to$ HSI 嘅 Hue ($H$) 時，當算出 $\theta = \arccos(\dots) = 120^\circ$ 且 **$B > G$**，正確嘅 $H$ 值係幾多？
+O: $120^\circ$
+O: $240^\circ$
+O: $60^\circ$
+O: $-120^\circ$
+A: 2
+E: 當 $B > G$ 時，必須計算 $H = 360^\circ - \theta = 360^\circ - 120^\circ = 240^\circ$（藍紫色半圓）！
+
+@ L7q02 mcq pre
+Q: 如果將一個像素嘅 $(R, G, B)$ 同時乘以 $0.5$（無 clipping），佢嘅 **H, S, I** 會點變化？
+O: H, S, I 全部減半
+O: H 不變，S 同 I 減半
+O: H 同 S 不變，只有 I 減半
+O: 只有 H 變，S 同 I 不變
+A: 3
+E: $H$ 同 $S$ 公式入面嘅比例係數 $0.5$ 喺分子分母完全約掉，所以 $H, S$ 不變；$I = (R+G+B)/3$ 變成原來嘅 $0.5$ 倍。
+
+@ L7q03 nums
+Q: 計算像素 $(R, G, B) = (180, 90, 90)$ 嘅 $H$（度）、$S$（0–1）、$I$（0–255 scale）。
+L: H (deg) ; S ; I
+A: 0 ; 0.25 ; 120
+T: 0.01
+E: $I = (180+90+90)/3 = 120$；$S = 1 - \frac{3\times 90}{360} = 0.25$；$\cos\theta = \frac{0.5(90+90)}{\sqrt{90^2+0}} = 1 \Rightarrow \theta = 0^\circ$，且 $B \le G \Rightarrow H = 0^\circ$。
+
+@ L7q04 mcq
+Q: 喺 **HSI 空間**做彩色影像分割（Color Image Segmentation），通常會用邊啲分量？
+O: 只用 I
+O: 主要用 H 同 S（極少用 I）
+O: 只用 R 同 G
+O: 平均使用 H, S, I
+A: 2
+E: $H$ 同 $S$ 承載色彩資訊（chromaticity），$I$ 唔帶色彩資訊，所以 HSI 分割通常先用 $S$ 做 threshold mask 再喺 $H$ 揀目標色調。
+
+@ L7q05 mcq
+Q: 如果一張 RGB 彩色圖中**只有 Green 通道**受 salt-and-pepper noise 污染，應該喺邊度去噪？
+O: 直接喺 RGB 空間針對 Green 通道用 Median Filter
+O: 先轉去 HSI，只濾走 I 通道
+O: 先轉去 HSI，只濾走 H 通道
+O: 對 R, G, B 同時做 Histogram Equalization
+A: 1
+E: 轉去 HSI 會將單一通道嘅雜訊非線性擴散到 H, S, I 三個通道，所以必須喺 RGB 空間直接針對受污染通道去噪。
+
+@ L7q06 open
+Q: 用英文解釋點解 Full-color Histogram Equalization 應該喺 HSI 嘅 $I$ 通道做而唔係分開對 R, G, B 做。
+A: Equalizing R, G, and B separately alters their relative color ratios and produces **color distortion (erroneous colors)**. Converting to HSI and equalizing only the **Intensity ($I$) component** enhances contrast uniformly while keeping **Hue ($H$) and Saturation ($S$) unchanged**.
+P: Equalizing R, G, B separately causes color distortion / erroneous colors
+P: Equalize only the Intensity (I) component in HSI
+P: Keeps Hue (H) and Saturation (S) unchanged
+
+# ================= L8 =================
+@ L8q01 mcq pre
+Q: 在 Source Encoder（Mapper $\to$ Quantizer $\to$ Symbol Encoder）入面，邊一個模塊係 **Irreversible（不可逆）** 並且負責去除 Psychovisual Redundancy？
+O: Mapper
+O: Quantizer
+O: Symbol Encoder
+O: Inverse Mapper
+A: 2
+E: **Quantizer** 係多對一映射，造成永久資訊損失（irreversible），所以 Decoder 唔會有 Inverse Quantizer。
+
+@ L8q02 mcq pre
+Q: 某無記憶信源嘅 Entropy 為 $\hat{H} = 2.11$ bits/pixel。你設計咗一個無損 Huffman code，咁你計出嚟嘅平均碼長 $L_{\text{avg}}$ 必然滿足：
+O: $L_{\text{avg}} < 2.11$
+O: $L_{\text{avg}} \ge 2.11$
+O: $L_{\text{avg}} = 8.0$
+O: $L_{\text{avg}} \le 1.0$
+A: 2
+E: 根據 **Shannon's First Theorem (Noiseless Coding Theorem)**，無損編碼嘅平均碼長不可低於信源 Entropy（$L_{\text{avg}} \ge \hat{H}$）。
+
+@ L8q03 nums
+Q: 一張 8-bit $4\times 8$ 影像（原大小 256 bits）用 Huffman 編碼後總共只需要 **70 bits**。計算 Compression Ratio $CR$ 同 Relative Data Redundancy $R_D$（保留 3 位小數）。
+L: CR ; RD
+A: 3.657 ; 0.727
+T: 0.01
+E: $CR = 256 / 70 = 3.657$；$R_D = 1 - 1/3.657 = 1 - 0.2734 = 0.727$。
+
+@ L8q04 nums
+Q: Delta Modulation 中 $\alpha = 1,\ \zeta = 8$，初始 $\dot{f}(0) = 5$。輸入 $f(1) = 10,\ f(2) = 15,\ f(3) = 20$。求 $\dot{f}(1), \dot{f}(2), \dot{f}(3)$（當 $e(n) > 0$ 時 $\dot{e}=+8$，否則 $-8$）。
+L: f_dot(1) ; f_dot(2) ; f_dot(3)
+A: 13 ; 21 ; 13
+T: 0.01
+E: $n=1$: $\hat{f}=5, e=+5>0 \Rightarrow \dot{e}=+8, \dot{f}=13$；$n=2$: $\hat{f}=13, e=+2>0 \Rightarrow \dot{e}=+8, \dot{f}=21$；$n=3$: $\hat{f}=21, e=-1\le 0 \Rightarrow \dot{e}=-8, \dot{f}=21-8=13$。
+
+@ L8q05 mcq
+Q: 在 Delta Modulation 入面，當輸入訊號幾乎平緩不變，但重建訊號不斷上下震盪，呢種失真叫乜？成因係乜？
+O: Slope overload — 步長 $\zeta$ 太細
+O: Slope overload — 步長 $\zeta$ 太大
+O: Granular noise — 步長 $\zeta$ 太大
+O: Granular noise — 步長 $\zeta$ 太細
+A: 3
+E: 平緩區震盪係 **Granular noise**，原因係 1-bit 量化器只可輸出 $\pm \zeta$（冇 0），而且 **$\zeta$ 太大**。急升追唔上先係 **Slope overload**（$\zeta$ 太細）。
+
+@ L8q06 open
+Q: 用英文解釋點解 Huffman 編碼後嘅 bitstream 唔需要分隔符（separators）就可以準確解碼。
+A: Huffman coding produces a **prefix-free (instantaneous, uniquely decodable) block code**: every symbol is assigned to a **leaf node** of the binary tree, so **no codeword is a prefix of any other codeword**. Scanning left to right uniquely determines the boundary of each codeword.
+P: Prefix-free / instantaneous / uniquely decodable code
+P: Every symbol is a leaf node (no codeword is a prefix of another)
+P: Scanning left-to-right uniquely identifies each codeword
+
+# ================= L9 =================
+@ L9q01 mcq pre
+Q: 要「切斷物件之間嘅幼橋（narrow bridges）」並「消除外圍細突起（thin protrusions）」，應該用邊個形態學運算？
+O: Dilation
+O: Opening ($A \circ B$)
+O: Closing ($A \bullet B$)
+O: Morphological Gradient
+A: 2
+E: **Opening**（先腐蝕後膨脹，$A\circ B \subseteq A$）切斷幼橋、削細突起；**Closing**（$A\bullet B \supseteq A$）則填補細縫同細孔洞。
+
+@ L9q02 mcq pre
+Q: 邊條公式係用嚟做 **Binary Hole Filling**（孔洞填充）？
+O: $X_k = (X_{k-1} \oplus B) \cap I$
+O: $X_k = (X_{k-1} \oplus B) \cap I^c$
+O: $\beta(A) = A - (A \ominus B)$
+O: $(A \ominus B_1) \cap (A^c \ominus B_2)$
+A: 2
+E: Hole Filling 係喺背景（$I^c$）嘅洞入面膨脹，所以必須交 **$I^c$** 防止衝出邊界；交 $I$ 嗰條係 Connected Components Extraction！
+
+@ L9q03 mcq
+Q: 根據形態學 Duality（對偶性），$(A \ominus B)^c$ 等於：
+O: $A^c \ominus B$
+O: $A^c \oplus B$
+O: $A^c \oplus \hat{B}$
+O: $A \oplus \hat{B}$
+A: 3
+E: Erosion 同 Dilation 關於補集同**反射（$\hat{B}$）**互為對偶：$(A \ominus B)^c = A^c \oplus \hat{B}$。
+
+@ L9q04 mcq
+Q: 要喺**不均勻暗背景**上提取細小嘅**光亮物件**（light objects on a dark background），應該用邊個灰階形態學變換？
+O: Grayscale Erosion
+O: Morphological Gradient $g = (f\oplus b) - (f\ominus b)$
+O: White Top-Hat $T_{\text{hat}}(f) = f - (f \circ b)$
+O: Black Bottom-Hat $B_{\text{hat}}(f) = (f \bullet b) - f$
+A: 3
+E: Opening $(f\circ b)$ 會削走細亮物件並保留緩慢變化嘅暗背景，所以 $f - (f\circ b)$（**Top-Hat**）剛好抽取出亮物件並校正不均勻光照！
+
+@ L9q05 mcq
+Q: 使用對稱 **flat** structuring element 做 **Grayscale Erosion**，實際上等價於空間域邊種濾波器？
+O: Arithmetic Mean Filter
+O: Median Filter
+O: Min Filter
+O: Max Filter
+A: 3
+E: Flat Grayscale Erosion 取局部最小值（**Min Filter**）；Flat Grayscale Dilation 取局部最大值（**Max Filter**）。
+
+# ================= L10 =================
+@ L10q01 mcq pre
+Q: 在 **Canny Edge Detector** 中，邊一步負責將粗邊緣（thick ridges）削幼成單像素闊度（single-pixel width）？
+O: Gaussian smoothing
+O: Nonmaxima suppression (NMS)
+O: Hysteresis double thresholding
+O: Otsu thresholding
+A: 2
+E: **Nonmaxima suppression** 沿梯度方向比較前後鄰居，非局部最大即設為 0，令邊緣變成單像素幼線；Hysteresis thresholding 則負責去假邊緣兼連接弱邊緣。
+
+@ L10q02 mcq pre
+Q: **Otsu's Method** 揀選最佳全域門檻 $k^*$ 嘅數學準則係：
+O: 最小化 Between-class variance $\sigma_B^2(k)$
+O: 最大化 Between-class variance $\sigma_B^2(k)$
+O: 最大化 Global variance $\sigma_G^2$
+O: 令兩類像素數目完全相等 ($P_1 = P_2$)
+A: 2
+E: Otsu 透過**最大化類間方差 $\sigma_B^2(k) = P_1 P_2(m_1 - m_2)^2$**（等價於最大化 $\eta(k) = \sigma_B^2(k)/\sigma_G^2$）搵最佳門檻。
+
+@ L10q03 num
+Q: 某 2-bit 影像歸一化直方圖為 $p_0=0.4, p_1=0.1, p_2=0.2, p_3=0.3$（$m_G = 1.4$）。計算在門檻 $k = 1$ 時嘅 Otsu 類間方差 $\sigma_B^2(1)$。
+A: 1.44
+T: 0.01
+E: $k=1$ 時 $P_1(1) = 0.4+0.1 = 0.5$，$m(1) = 0(0.4)+1(0.1) = 0.1$，故 $\sigma_B^2(1) = \frac{(1.4\times 0.5 - 0.1)^2}{0.5\times 0.5} = \frac{0.36}{0.25} = 1.44$。
+
+@ L10q04 mcq
+Q: 邊緣（Edge）嘅方向同梯度向量（Gradient vector $\nabla f$）嘅幾何關係係？
+O: 平行（Parallel）
+O: 互相垂直（Orthogonal）
+O: 夾角 45°
+O: 冇固定關係
+A: 2
+E: 梯度指向亮度變化最劇烈嘅方向（橫跨邊緣），因此必然**垂直（orthogonal）**於邊緣走向（又稱 edge normal）。
+
+@ L10q05 mcq
+Q: **Minimum Graph Cut** 喺影像分割上有咩主要缺點？
+O: 偏向切走邊角上極細小嘅孤立節點集合
+O: 只可以用喺二值圖
+O: 計算量係 $O(1)$ 太簡單
+O: 唔可以定義邊權重
+A: 1
+E: Min-cut favours cutting small sets of isolated nodes（剪少數邊就得到極細 cut cost）；**Normalized Cut ($Ncut$)** 透過除以 $\operatorname{Assoc}(A,V)$ 解決呢個問題。
+
+@ L10q06 open
+Q: 寫出由 $\sigma_B^2 = P_1(m_1 - m_G)^2 + P_2(m_2 - m_G)^2$ 推導出 $P_1 P_2 (m_1 - m_2)^2$ 嘅關鍵步驟。
+A: Using $P_1 + P_2 = 1$ and $m_G = P_1 m_1 + P_2 m_2$, we have $m_1 - m_G = P_2(m_1 - m_2)$ and $m_2 - m_G = P_1(m_2 - m_1)$. Substituting into $\sigma_B^2$ gives $P_1 P_2^2(m_1 - m_2)^2 + P_2 P_1^2(m_2 - m_1)^2 = P_1 P_2(m_1 - m_2)^2(P_2 + P_1) = P_1 P_2(m_1 - m_2)^2$.
+P: State $P_1 + P_2 = 1$ and $m_G = P_1 m_1 + P_2 m_2$
+P: Derive $m_1 - m_G = P_2(m_1 - m_2)$ and $m_2 - m_G = P_1(m_2 - m_1)$
+P: Factor out $P_1 P_2 (m_1 - m_2)^2 (P_1 + P_2)$
+
+# ================= L11 =================
+@ L11q01 mcq pre
+Q: 要將同一病人嘅 **CT 影像**同 **MRI 影像**（Multi-modal）進行配準，最適合嘅 Objective Function 係？
+O: Sum of Squared Difference (SSD)
+O: Sum of Absolute Difference (SAD)
+O: Correlation Coefficient (CC)
+O: Mutual Information (MI)
+A: 4
+E: CT 同 MRI 亮度之間無相等或線性關係，只有 **Mutual Information ($MI = h(u)+h(v)-h(u,v)$)** 唔作線性假設，對齊時 joint entropy $h(u,v)$ 最小、MI 最大！
+
+@ L11q02 mcq pre
+Q: 估計一個 **3D Affine Transformation**（12 個參數），最少需要幾對非共面嘅 3D 對應點？
+O: 2 對
+O: 3 對
+O: 4 對
+O: 6 對
+A: 3
+E: 每對 3D 對應點提供 3 條方程（$x', y', z'$），解 12 個未知數最少需要 $12 / 3 = \mathbf{4}$ 對非共面點。（對比 2D Affine 係 6 參數、3 對點。）
+
+@ L11q03 mcq
+Q: 相比 SSD，**SAD (Sum of Absolute Difference)** 嘅主要優勢係？
+O: 可以做 multi-modal 配準
+O: 對少數極端誤差點（outliers）較不敏感
+O: 假設線性亮度關係
+O: 唔需要空間變換
+A: 2
+E: SSD 嘅平方罰項會急劇放大 outliers 嘅影響，SAD 用絕對值有效減低 outliers 干擾。
+
+@ L11q04 mcq
+Q: 喺影像配準最佳化中，**Multi-resolution (Coarse-to-fine)** 策略嘅主要好處係？
+O: 減少計算量並避免陷入細微嘅 local minima
+O: 保證搵到全域最優解（global optimum）
+O: 唔需要計算任何梯度
+O: 令 3D 剛體變換變為 2 個參數
+A: 1
+E: 由低解像度粗對齊再到高解像度精修，可顯著加速收斂並減少陷入局部極值。
+
+# ================= L12 =================
+@ L12q01 mcq pre
+Q: 一個二值區域有 $C = 2$ 個連通分量同 $H = 3$ 個孔洞，佢嘅 **Euler Number ($E$)** 係幾多？
+O: 5
+O: 1
+O: -1
+O: -5
+A: 3
+E: $E = C - H = 2 - 3 = -1$。
+
+@ L12q02 mcq pre
+Q: 在 **PCA (Hotelling Transform)** 中，4 維數據協方差矩陣嘅特徵值為 $\lambda = [10, 6, 3, 1]$。若降維至 $k = 2$ 維，重建均方誤差（MSE）係幾多？
+O: 16
+O: 4
+O: 3
+O: 1
+A: 2
+E: 重建 MSE 等於**被丟棄特徵值之和**：$\text{MSE} = \lambda_3 + \lambda_4 = 3 + 1 = 4$。
+
+@ L12q03 mcq
+Q: 喺 **SIFT** 第 1 步（DoG 極值偵測），每個像素點需要同幾多個周圍鄰居比較？最終描述子維度係幾多？
+O: 8 個鄰居；64 維
+O: 26 個鄰居；128 維
+O: 26 個鄰居；36 維
+O: 16 個鄰居；256 維
+A: 2
+E: 同層 8 個 + 上層 9 個 + 下層 9 個 $= \mathbf{26}$ 個鄰居；描述子為 $4 \times 4$ 子區域 $\times 8$ 方向 $= \mathbf{128}$ 維。
+
+@ L12q04 mcq
+Q: 單純使用 **Intensity Histogram**（如 Smoothness, Uniformity）作為紋理描述子嘅主要缺點係？
+O: 無法反映像素之間嘅空間排列關係（spatial relationships）
+O: 計算太慢
+O: 只適用於二值圖
+O: 對旋轉極度敏感
+A: 1
+E: Histogram 只計灰階出現次數，完全無空間位置資訊；所以需要 **GLCM（灰階共生矩陣）** 捕捉像素對嘅空間關係。
+
+@ L12q05 num
+Q: 一個區域面積 $A = 100$，周長 $p = 40$。計算其 **Circularity**（$4\pi A / p^2$，保留 3 位小數）。
+A: 0.785
+T: 0.01
+E: $R_c = \frac{4\pi \times 100}{40^2} = \frac{400\pi}{1600} = \frac{\pi}{4} \approx 0.785$（正是正方形嘅圓度！）。
+
+# ================= L13 =================
+@ L13q01 mcq pre
+Q: 點解單層 **Perceptron** 解決唔到 **XOR** 分類問題？
+O: 因為學習率 $\alpha$ 太細
+O: 因為單層 Perceptron 只能學到一條線性決策邊界，而 XOR 唔係線性可分（not linearly separable）
+O: 因為 XOR 冇訓練樣本
+O: 因為 Perceptron 只可以做回歸
+A: 2
+E: 單層 Perceptron 係線性分類器；XOR 必須用 **Multi-layer Neural Network (MLP)** 配合非線性激活函數先可以分開。
+
+@ L13q02 num pre
+Q: 一個 CNN 輸入為 $32\times 32$ 影像，經過一層 $5\times 5$ convolution（padding $P=0$，stride $S=1$）再加一層 $2\times 2$ Max-Pooling（stride $2$）。輸出 feature map 嘅邊長係幾多？
+A: 14
+T: 0.01
+E: Conv 輸出 $(32 - 5 + 0)/1 + 1 = 28$；$2\times 2$ stride-2 Pooling 輸出 $28 / 2 = \mathbf{14}$。
+
+@ L13q03 mcq
+Q: 在 **Minimum-Distance Classifier** 中，兩類均值為 $\mathbf{m}_1 = [4, 2]^T$ 及 $\mathbf{m}_2 = [2, 0]^T$。佢哋之間嘅決策邊界方程係？
+O: $x_1 + x_2 - 4 = 0$
+O: $x_1 - x_2 - 2 = 0$
+O: $2x_1 + 2x_2 - 12 = 0$
+O: $x_1 + x_2 = 0$
+A: 1
+E: $d_1 = 4x_1+2x_2-10$，$d_2 = 2x_1-2$，相減得 $2x_1+2x_2-8 = 0 \Rightarrow x_1 + x_2 - 4 = 0$。
+
+@ L13q04 mcq
+Q: 喺 CNN 入面，**Pooling（池化層）**嘅主要作用係？
+O: 增加參數量
+O: 降低空間解像度並獲得局部平移不變性（translational invariance）
+O: 取代所有非線性激活函數
+O: 防止梯度爆炸
+A: 2
+E: Pooling（如 $2\times 2$ Max/Average pooling）壓縮 feature map 尺寸、減少計算量，並令特徵對微小平移不敏感。
+
+@ L13q05 mcq
+Q: 以下邊兩種技術專門用嚟防止深度神經網路出現 **Overfitting（過擬合）**？
+O: Increasing learning rate & removing pooling
+O: Data augmentation & Dropout
+O: Vanishing gradient & Sigmoid
+O: Zero padding & Stride
+A: 2
+E: **Data augmentation**（幾何/亮度變換擴充訓練集）同 **Dropout**（訓練時隨機丟棄節點與連接）係講義強調防止 overfitting 嘅兩大核心方法。

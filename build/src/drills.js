@@ -259,6 +259,14 @@ function genQuick() {
 
 /* ---------- drill definitions ---------- */
 const DRILLS = [
+  { id: 'restoration', l: 6, short: 'Restoration', title: 'Harmonic / Contraharmonic / Alpha-Trimmed', desc: 'A2 Q2/Q3 題型：3×3 窗口手計 Harmonic、Contraharmonic ($Q=+1$) 同 Alpha-Trimmed ($d=4$)。' },
+  { id: 'wiener', l: 6, short: 'Wiener/Inv', title: 'Power Spectrum / Inverse / Wiener Filter', desc: 'A2 Q4(2) 題型：計 $S_g$、Inverse 雜訊功率 $S_n/|H|^2$ 同 Wiener 增益。' },
+  { id: 'hsi', l: 7, short: 'RGB→HSI', title: 'RGB → HSI 色彩空間轉換', desc: 'A2 Q4(1) 題型：計 $H$（留意 $B>G$！）、$S$、$I$。' },
+  { id: 'dm', l: 8, short: 'Delta Mod', title: 'Delta Modulation (DM) 表格', desc: 'A3 Q3 題型：逐步計 $\\dot{f}(1)\\dots\\dot{f}(4)$。' },
+  { id: 'huffman', l: 8, short: 'Entropy/CR', title: 'Entropy / Compression Ratio / Redundancy', desc: 'A3 Q1 題型：計 $\\hat{H}$、$L_{\\text{avg}}$、$CR$、$R_D$。' },
+  { id: 'otsu', l: 10, short: 'Otsu', title: "Otsu's Method 類間方差 $\\sigma_B^2(k)$", desc: 'A3 Q4/Q5 題型：計 $m_G$、各 $k$ 嘅 $\\sigma_B^2(k)$ 同最佳門檻 $k^*$。' },
+  { id: 'pca', l: 12, short: 'PCA/Euler', title: 'PCA 重建誤差 & Region Descriptors', desc: 'L12 題型：計 PCA MSE、保留方差 %、Euler number $E=C-H$。' },
+  { id: 'cnn', l: 13, short: 'Classifier/CNN', title: 'Min-Distance 決策邊界 & CNN 輸出尺寸', desc: 'L13 題型：計 $d_{12}(\\mathbf{x})=0$ 邊界常數同 CNN Conv+Pool 尺寸。' },
   { id: 'he', l: 3, short: 'HE', title: 'Histogram equalization', desc: '3-bit 圖：計 $s_k$，再寫 equalized histogram。2022 Q1 / A1 P5 題型。' },
   { id: 'spec', l: 3, short: 'Matching', title: 'Histogram matching（離散）', desc: '計 $s_k$、$G(z_q)$，再 map $r_k\\to z_q$。' },
   { id: 'gamma', l: 3, short: 'γ / log', title: 'Gamma / log / negative / contrast stretching', desc: '代公式計 $s$。' },
@@ -472,6 +480,157 @@ function buildDrill(id) {
     else { st = `<p>一件 ${P.H} m 高的物件距離 ${P.d} m，focal length 17 mm，retinal image 高度（mm）？</p>`; steps = [{ t: 'Step 1', html: `<p>$h = \\frac{${P.H}}{${P.d}}\\times17 = ${P.ans[0]}$ mm</p>` }]; }
     return { statement: st, fields: P.ans.map((a, i) => ({ label: P.labels[i], ans: a, tol: Number.isInteger(a) ? 0 : 0.002 })), steps };
   }
+  if (id === 'restoration') {
+    const g = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => rnd(1, 7)));
+    const flat = g.flat();
+    const sorted = [...flat].sort((a, b) => a - b);
+    const invSum = flat.reduce((a, x) => a + 1 / x, 0);
+    const harm = r3(9 / invSum);
+    const s1 = flat.reduce((a, x) => a + x, 0);
+    const s2 = flat.reduce((a, x) => a + x * x, 0);
+    const contra = r3(s2 / s1);
+    const mid5 = sorted.slice(2, 7);
+    const alpha = r3(mid5.reduce((a, x) => a + x, 0) / 5);
+    const st = `<p>對以下 $3\\times 3$ 局部窗口，計算：(1) **Harmonic Mean**；(2) **Contraharmonic Mean ($Q=+1$)**；(3) **Alpha-Trimmed Mean ($d=4$)**（四捨五入至 3 位小數）：</p>` + matHTML(g);
+    const steps = [
+      { t: 'Step 1 · Harmonic Mean', html: `<p>$\\sum \\frac{1}{g} = ${fmt(invSum, 4)} \\Rightarrow \\hat{f} = 9 / ${fmt(invSum, 4)} = ${harm}$</p>` },
+      { t: 'Step 2 · Contraharmonic (Q=+1)', html: `<p>$\\sum g = ${s1}$，$\\sum g^2 = ${s2} \\Rightarrow \\hat{f} = ${s2}/${s1} = ${contra}$</p>` },
+      { t: 'Step 3 · Alpha-Trimmed (d=4)', html: `<p>排序：<code>${sorted.join(', ')}</code>；刪前後各 2 個剩 <code>${mid5.join(', ')}</code>，平均 $= ${mid5.reduce((a, x) => a + x, 0)}/5 = ${alpha}$</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'Harmonic', ans: harm, tol: 0.01 }, { label: 'Contraharmonic (Q=1)', ans: contra, tol: 0.01 }, { label: 'Alpha-Trimmed (d=4)', ans: alpha, tol: 0.01 }], steps };
+  }
+  if (id === 'wiener') {
+    const H = pick([0.2, 0.25, 0.4, 0.5, 0.8]);
+    const Sf = pick([10, 16, 20, 25, 40]);
+    const Sn = pick([1, 2, 4]);
+    const Sg = r3(H * H * Sf + Sn);
+    const invNoise = r3(Sn / (H * H));
+    const W = r3(H / (H * H + Sn / Sf));
+    const st = `<p>在 $G = HF + N$（$E[FN^*]=0$）中，已知實數 $H = ${H}$，$S_f = ${Sf}$，$S_n = ${Sn}$。計算：(1) $S_g = |H|^2 S_f + S_n$；(2) Inverse filter 雜訊功率 $S_n / |H|^2$；(3) Wiener filter 增益 $W = \\dfrac{H}{|H|^2 + S_n/S_f}$（3 位小數）。</p>`;
+    const steps = [
+      { t: 'Step 1 · Power Spectrum Sg', html: `<p>$S_g = (${H})^2(${Sf}) + ${Sn} = ${r3(H * H * Sf)} + ${Sn} = ${Sg}$</p>` },
+      { t: 'Step 2 · Inverse Noise Power', html: `<p>$S_n / |H|^2 = ${Sn} / ${r3(H * H)} = ${invNoise}$</p>` },
+      { t: 'Step 3 · Wiener Gain', html: `<p>$S_n/S_f = ${Sn}/${Sf} = ${r3(Sn / Sf)} \\Rightarrow W = \\frac{${H}}{${r3(H * H)} + ${r3(Sn / Sf)}} = ${W}$</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'Sg', ans: Sg, tol: 0.01 }, { label: 'Inv noise power', ans: invNoise, tol: 0.01 }, { label: 'Wiener W', ans: W, tol: 0.01 }], steps };
+  }
+  if (id === 'hsi') {
+    const cases = [
+      [180, 90, 90], [60, 60, 180], [90, 180, 90], [180, 180, 60], [60, 180, 180], [180, 60, 180],
+      [240, 120, 120], [120, 120, 240], [120, 240, 120], [200, 100, 100], [100, 100, 200], [150, 150, 30],
+    ];
+    const [R, G, B] = pick(cases);
+    const I = r3((R + G + B) / 3);
+    const S = r3(1 - (3 * Math.min(R, G, B)) / (R + G + B));
+    const num = 0.5 * ((R - G) + (R - B));
+    const den = Math.sqrt((R - G) ** 2 + (R - B) * (G - B));
+    const th = Math.round((Math.acos(Math.max(-1, Math.min(1, num / den))) * 180) / Math.PI);
+    const H = B <= G ? th : (360 - th) % 360;
+    const st = `<p>將像素 $(R, G, B) = (${R}, ${G}, ${B})$ 轉成 **HSI**（$H \\in [0^\\circ, 360^\\circ)$，$S \\in [0,1]$，$I \\in [0,255]$，保留 3 位小數）：</p>`;
+    const steps = [
+      { t: 'Step 1 · Intensity I', html: `<p>$I = (${R}+${G}+${B})/3 = ${I}$</p>` },
+      { t: 'Step 2 · Saturation S', html: `<p>$S = 1 - \\frac{3\\times ${Math.min(R, G, B)}}{${R + G + B}} = ${S}$</p>` },
+      { t: 'Step 3 · Hue H（切記檢查 B > G！）', html: `<p>$\\cos\\theta = ${r3(num / den)} \\Rightarrow \\theta = ${th}^\\circ$；因 $B=${B} ${B > G ? '>' : '\\le'} G=${G}$，故 $H = ${H}^\\circ$</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'H (deg)', ans: H, tol: 0.5 }, { label: 'S', ans: S, tol: 0.01 }, { label: 'I', ans: I, tol: 0.05 }], steps };
+  }
+  if (id === 'dm') {
+    const z = pick([4, 5, 6, 8]);
+    const f0 = rnd(4, 12);
+    const f = [f0];
+    for (let i = 1; i <= 4; i++) f.push(f[i - 1] + rnd(-2, z + 4));
+    const fhat = ['-'], err = ['-'], edot = ['-'], fdot = [f0], recErr = [0];
+    for (let i = 1; i <= 4; i++) {
+      const fh = fdot[i - 1];
+      const e = f[i] - fh;
+      const ed = e > 0 ? z : -z;
+      const fd = fh + ed;
+      fhat.push(fh); err.push(e); edot.push(ed); fdot.push(fd); recErr.push(f[i] - fd);
+    }
+    const st = `<p>**Delta Modulation**：$\\alpha = 1$，步長 $\\zeta = ${z}$（$e(n) > 0 \\Rightarrow +${z}$，否則 $-${z}$），初始 $\\dot{f}(0) = ${f0}$。輸入序列 $f = [${f.join(', ')}]$。計算重建值 $\\dot{f}(1)$ 至 $\\dot{f}(4)$：</p>`;
+    const tbl = rowsTable(['n', 'f(n)', 'f̂(n)', 'e(n)', 'ė(n)', 'ḟ(n)', 'Error'], [0, 1, 2, 3, 4].map((i) => [i, f[i], fhat[i], err[i], edot[i], fdot[i], recErr[i]]));
+    const steps = [{ t: 'Step 1 · 完整 Delta Modulation 遞推表', html: tbl }];
+    return { statement: st, fields: [1, 2, 3, 4].map((i) => ({ label: `ḟ(${i})`, ans: fdot[i], tol: 0 })), steps };
+  }
+  if (id === 'huffman') {
+    const sets = [
+      { c: [25, 12, 8, 5], N: 50 },
+      { c: [16, 8, 4, 4], N: 32 },
+      { c: [20, 10, 6, 4], N: 40 },
+      { c: [30, 15, 10, 5], N: 60 },
+    ];
+    const S = pick(sets);
+    const p = S.c.map((x) => x / S.N);
+    const H = r3(-p.reduce((a, x) => a + x * Math.log2(x), 0));
+    const lens = [1, 2, 3, 3];
+    const Lavg = r3(p.reduce((a, x, i) => a + x * lens[i], 0));
+    const CR = r3(8 / Lavg);
+    const RD = r3(1 - 1 / CR);
+    const st = `<p>一幅 8-bit 灰階圖共 ${S.N} 個像素，4 個符號出現次數為 <code>[${S.c.join(', ')}]</code>（最優 Huffman 碼長為 <code>1, 2, 3, 3</code>）。計算 Entropy $\\hat{H}$、平均碼長 $L_{\\text{avg}}$、壓縮比 $CR$ 及冗餘度 $R_D$（3 位小數）：</p>`;
+    const steps = [
+      { t: 'Step 1 · 機率與 Entropy', html: `<p>$p = [${p.map((x) => r3(x)).join(', ')}]$；$\\hat{H} = -\\sum p\\log_2 p = ${H}$ bits/pixel</p>` },
+      { t: 'Step 2 · L_avg, CR, RD', html: `<p>$L_{\\text{avg}} = \\sum p_i l_i = ${Lavg}$；$CR = 8 / ${Lavg} = ${CR}$；$R_D = 1 - 1/${CR} = ${RD}$</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'Entropy Ĥ', ans: H, tol: 0.01 }, { label: 'L_avg', ans: Lavg, tol: 0.01 }, { label: 'CR', ans: CR, tol: 0.02 }, { label: 'RD', ans: RD, tol: 0.01 }], steps };
+  }
+  if (id === 'otsu') {
+    const hists = [
+      [0.4, 0.1, 0.2, 0.3],
+      [0.3, 0.2, 0.1, 0.4],
+      [0.5, 0.1, 0.1, 0.3],
+      [0.2, 0.3, 0.1, 0.4],
+    ];
+    const p = pick(hists);
+    const mG = r3(p.reduce((a, x, i) => a + i * x, 0));
+    let bestK = 0, bestV = -1;
+    const rows = [];
+    let P1 = 0, mk = 0;
+    for (let k = 0; k < 3; k++) {
+      P1 = r3(P1 + p[k]);
+      mk = r3(mk + k * p[k]);
+      const sb2 = r3(((mG * P1 - mk) ** 2) / (P1 * (1 - P1)));
+      rows.push([k, P1, mk, sb2]);
+      if (sb2 > bestV) { bestV = sb2; bestK = k; }
+    }
+    const st = `<p>2-bit 影像（$i \\in \\{0,1,2,3\\}$）歸一化直方圖為 $p = [${p.join(', ')}]$。用 **Otsu's Method** 計出 Global mean $m_G$、最佳門檻 $k^*$ 同最大類間方差 $\\sigma_B^2(k^*)$（3 位小數）：</p>`;
+    const steps = [
+      { t: 'Step 1 · Global Mean mG', html: `<p>$m_G = 0(${p[0]})+1(${p[1]})+2(${p[2]})+3(${p[3]}) = ${mG}$</p>` },
+      { t: 'Step 2 · 逐個 k 計 σ_B²(k)', html: rowsTable(['k', 'P1(k)', 'm(k)', 'σ_B²(k)'], rows) + `<p>最大喺 $k^* = ${bestK}$，值為 $${bestV}$。</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'mG', ans: mG, tol: 0.01 }, { label: '最佳 k*', ans: bestK, tol: 0 }, { label: '最大 σ_B²', ans: bestV, tol: 0.01 }], steps };
+  }
+  if (id === 'pca') {
+    const l1 = rnd(10, 20), l2 = rnd(5, 9), l3 = rnd(2, 4), l4 = rnd(1, 2);
+    const tot = l1 + l2 + l3 + l4;
+    const mse = l3 + l4;
+    const pct = r2(((l1 + l2) / tot) * 100);
+    const C = rnd(1, 4), H = rnd(0, 5);
+    const E = C - H;
+    const st = `<p>(1) 4D 數據做 **PCA**，特徵值為 $\\lambda = [${l1}, ${l2}, ${l3}, ${l4}]$。降維到 $k = 2$ 時，重建 MSE 同保留方差百分比（%）分別係？<br>(2) 二值區域有 $C=${C}$ 個連通分量、$H=${H}$ 個孔洞，**Euler number $E$** 係？</p>`;
+    const steps = [
+      { t: 'Step 1 · PCA MSE & 方差百分比', html: `<p>$\\text{MSE} = \\lambda_3 + \\lambda_4 = ${l3}+${l4} = ${mse}$；總方差 $= ${tot}$，保留 $(${l1}+${l2})/${tot} = ${pct}\\%$</p>` },
+      { t: 'Step 2 · Euler Number', html: `<p>$E = C - H = ${C} - ${H} = ${E}$</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'PCA MSE', ans: mse, tol: 0 }, { label: '保留方差 %', ans: pct, tol: 0.1 }, { label: 'Euler E', ans: E, tol: 0 }], steps };
+  }
+  if (id === 'cnn') {
+    const N = pick([16, 24, 28, 32, 64]);
+    const F = pick([3, 5]);
+    const P = pick([0, 1]);
+    const S = 1;
+    const Oconv = Math.floor((N - F + 2 * P) / S) + 1;
+    const Opool = Math.floor(Oconv / 2);
+    const m1 = [rnd(3, 6), rnd(1, 4)], m2 = [rnd(0, 2), rnd(0, 2)];
+    const c1 = -0.5 * (m1[0] ** 2 + m1[1] ** 2);
+    const c2 = -0.5 * (m2[0] ** 2 + m2[1] ** 2);
+    const bConst = r2(c1 - c2);
+    const st = `<p>(1) CNN 輸入 $${N}\\times${N}$，經 $${F}\\times${F}$ Conv（padding $P=${P}$、stride $1$），再經 $2\\times 2$ Max-Pool（stride $2$）。求 Conv 後同 Pool 後嘅輸出邊長。<br>(2) Minimum-Distance Classifier 中 $\\mathbf{m}_1 = [${m1[0]}, ${m1[1]}]^T$、$\\mathbf{m}_2 = [${m2[0]}, ${m2[1]}]^T$。求決策邊界 $d_1(\\mathbf{x})-d_2(\\mathbf{x}) = (${m1[0] - m2[0]})x_1 + (${m1[1] - m2[1]})x_2 + c = 0$ 中嘅常數項 $c$：</p>`;
+    const steps = [
+      { t: 'Step 1 · CNN 輸出尺寸', html: `<p>Conv: $(${N}-${F}+2\\times${P})/1 + 1 = ${Oconv}$；$2\\times 2$ Pool (stride 2): $\\lfloor ${Oconv}/2 \\rfloor = ${Opool}$</p>` },
+      { t: 'Step 2 · Min-Distance 常數項', html: `<p>$c = -\\frac{1}{2}\\|\\mathbf{m}_1\\|^2 + \\frac{1}{2}\\|\\mathbf{m}_2\\|^2 = ${c1} - (${c2}) = ${bConst}$</p>` },
+    ];
+    return { statement: st, fields: [{ label: 'Conv 邊長', ans: Oconv, tol: 0 }, { label: 'Pool 邊長', ans: Opool, tol: 0 }, { label: '邊界常數 c', ans: bConst, tol: 0.05 }], steps };
+  }
 }
 
 /* render $...$ inside generated strings: KaTeX (from cdnjs) when available, TeX-lite fallback otherwise */
@@ -505,7 +664,7 @@ function renderDrills(root) {
     h('p', { class: 'lede' }, '每題都係隨機生成，可以無限練。卡住就撳「下一步提示」逐步睇（faded worked example）；做完撳「檢查」。')));
   const tabs = h('div', { class: 'drill-tabs', role: 'tablist' });
   const stage = h('div', { class: 'narrow' });
-  let current = want || 'he';
+  let current = want || 'restoration';
   DRILLS.forEach((d) => {
     const b = h('button', { type: 'button', role: 'tab', 'aria-pressed': String(d.id === current) }, h('span', { class: 'l' }, 'L' + d.l), d.short);
     b.addEventListener('click', () => { current = d.id; $$('button', tabs).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); showDrill(stage, d.id); });

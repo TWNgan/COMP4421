@@ -477,3 +477,192 @@ B: Lowpass：**模糊**（$D_0$ 細更模糊 + ILPF ringing）。Highpass：**�
 @ L5c30 [compare]
 F: BLPF order $n$ 的影響？
 B: $n$ 越大 transition 越 sharp、越接近 ILPF → ringing 越明顯；$n=1$ 冇 ringing；$n=2$ 為 good compromise。
+
+
+# ---------------- L6 ----------------
+@ L6c01 [compare]
+F: **Image Enhancement** vs **Image Restoration** 嘅核心分別？
+B: **Enhancement** is a **subjective** process (improves visual appearance); **Restoration** is an **objective** process that uses **a priori knowledge** of the degradation to model and invert it to recover $f(x,y)$.
+
+@ L6c02 [formula]
+F: Linear, position-invariant degradation model（Spatial & Frequency domain）及兩大假設？
+B: Spatial: $g(x,y) = (h \star f)(x,y) + \eta(x,y)$；Frequency: $G(u,v) = H(u,v)F(u,v) + N(u,v)$。假設：(1) noise is **independent of spatial location** (except periodic noise)；(2) noise is **uncorrelated with the image** ($E[FN^*]=0$).
+
+@ L6c03 [compare]
+F: 6 大 Noise PDFs 對應嘅物理來源 / 形狀？
+B: **Gaussian**（對稱鐘形，electronic circuits/sensor）；**Rayleigh**（右偏，range imaging / MRI background）；**Erlang/Gamma**（laser imaging）；**Exponential**（Erlang $b=1$）；**Uniform**（平頂長方形）；**Impulse (S&P)**（兩端尖峰，faulty switching）。
+
+@ L6c04 [formula]
+F: **Contraharmonic Mean Filter** 公式、$Q$ 正負號用途、以及 $Q=0, -1$ 特例？
+B: $\hat{f}(x,y) = \dfrac{\sum g(r,c)^{Q+1}}{\sum g(r,c)^Q}$。**$Q > 0$ 去 Pepper**（P 對 P！）；**$Q < 0$ 去 Salt**；$Q = 0 \Rightarrow$ Arithmetic mean；$Q = -1 \Rightarrow$ Harmonic mean。**不能同時去 Salt & Pepper**！
+
+@ L6c05 [phrase]
+F: 點解 **Geometric Mean** 同 **Harmonic Mean** 遇到 Pepper noise (0) 會失效？3×3 Geometric Mean 遇 1-pixel 白線會點？
+B: 只要窗口內有任何一個像素係 $0$，Geometric mean 嘅乘積即刻變 $0$（Harmonic 則除以 $0$）。1-pixel 白線每個像素嘅 $3\times 3$ 窗口都會包到黑色背景 $0$，所以**整條白線會完全消失（變 0）**。
+
+@ L6c06 [compare]
+F: **Mixed Salt-and-Pepper noise** vs **S&P + Gaussian 混合 noise** 應該揀咩 Filter？
+B: Mixed S&P $\rightarrow$ **Median Filter**（同時剔除兩端極端值且模糊少）。S&P + Gaussian/Uniform 混合 $\rightarrow$ **Alpha-Trimmed Mean Filter**（刪前後各 $d/2$ 個極端值，再平均其餘 $mn-d$ 個）。
+
+@ L6c07 [formula]
+F: **Adaptive, Local Noise Reduction Filter** 公式同三種情況（$\sigma_\eta^2=0$, $\sigma_S^2=\sigma_\eta^2$, $\sigma_S^2 \gg \sigma_\eta^2$）？
+B: $\hat{f} = g - \dfrac{\sigma_\eta^2}{\sigma_{S}^2}(g - \bar{z}_S)$（若 $\sigma_S^2 < \sigma_\eta^2$ 設比值 $=1$）。$\sigma_\eta^2=0 \Rightarrow g$；$\sigma_S^2=\sigma_\eta^2 \Rightarrow \bar{z}_S$（平滑去噪）；$\sigma_S^2 \gg \sigma_\eta^2 \Rightarrow \approx g$（**保留邊緣**）。
+
+@ L6c08 [calc]
+F: **Adaptive Median Filter** Level A 同 Level B 嘅完整規則？
+B: **Level A**：若 $z_{\min} < z_{\text{med}} < z_{\max}$ $\to$ 去 Level B；否則放大窗口至 $S_{\max}$ 重試，達上限仍 Fail 則輸出 $z_{\text{med}}$。<br>**Level B**：若 $z_{\min} < z_{xy} < z_{\max}$ $\to$ 輸出原值 $z_{xy}$；否則輸出 $z_{\text{med}}$。
+
+@ L6c09 [phrase]
+F: 點樣去除 **Periodic (sinusoidal) noise**？（英文標準四步）
+B: (1) Compute centered 2D DFT; (2) locate the symmetric **conjugate impulse pairs** in the magnitude spectrum; (3) apply a **Notch Reject Filter** $H_{NR} = \prod H_k H_{-k}$ (e.g., Butterworth) while preserving phase; (4) compute the inverse DFT.
+
+@ L6c10 [formula]
+F: 由 $G = HF + N$（$E[FN^*]=0$）推導 $S_g$，以及 Direct Inverse Filter 雜訊功率與致命缺點？
+B: $S_g = E[(HF+N)(HF+N)^*] = |H|^2 S_f + S_n$（交叉項因 $E[FN^*]=0$ 消去）。Inverse filter $\hat{F} = F + N/H$，雜訊功率 $= S_n / |H|^2$。當 $|H| \to 0$ 時雜訊功率 $\to \infty$ 淹沒原訊號；$H=0$ 時 undefined。
+
+@ L6c11 [formula]
+F: **Wiener (MMSE) Filter** 公式、近似式（用 $K$）、同埋兩個極限（$S_\eta=0$ 及 $H=0$）？
+B: $\hat{F} = \left[\dfrac{1}{H}\dfrac{|H|^2}{|H|^2 + S_\eta/S_f}\right]G = \dfrac{H^*}{|H|^2 + K}G$。$S_\eta=0$（noise-free）$\Rightarrow$ 退化為 Direct Inverse Filter；$H=0$（$K>0$）$\Rightarrow$ 分母非零，輸出為 $0$，唔會除以零或爆炸。
+
+# ---------------- L7 ----------------
+@ L7c01 [def]
+F: 記述色光嘅三個量：**Radiance, Luminance, Brightness**？Cones 嘅 R/G/B 比例？CIE 1931 三原色波長？
+B: **Radiance**（光源總能量, Watts）；**Luminance**（觀察者接收能量, Lumens）；**Brightness**（主觀感受）。Cones：**65% R, 33% G, 2% B**。CIE 1931：**R = 700 nm, G = 546.1 nm, B = 435.8 nm**。
+
+@ L7c02 [def]
+F: **Hue**、**Saturation**、**Chromaticity** 嘅定義？
+B: **Hue**：dominant color（主波長決定）；**Saturation**：relative purity（與混入白光量成反比）；**Hue + Saturation = Chromaticity**。
+
+@ L7c03 [formula]
+F: **RGB → CMY → CMYK** 轉換公式？
+B: $C=1-R,\ M=1-G,\ Y=1-B$；令 $K=\min(C,M,Y)$；若 $K=1$ 則 $C'=M'=Y'=0$，否則 $C'=\dfrac{C-K}{1-K}$（$M',Y'$ 同理）。
+
+@ L7c04 [formula]
+F: **RGB → HSI** 完整公式（特別注意 $H$ 嘅條件！）？
+B: $I = \dfrac{R+G+B}{3}$；$S = 1 - \dfrac{3}{R+G+B}\min(R,G,B)$；$\theta = \arccos\dfrac{\frac{1}{2}[(R-G)+(R-B)]}{\sqrt{(R-G)^2+(R-B)(G-B)}}$；**若 $B \le G$ 則 $H=\theta$，若 $B > G$ 則 $H = 360^\circ - \theta$**。
+
+@ L7c05 [calc]
+F: 將像素嘅 $(R,G,B)$ 同時乘以常數 $c > 0$，**H, S, I** 點變？純紅/綠/藍嘅 $H$ 角度？
+B: **$H$ 不變、$S$ 不變**（常數 $c$ 在差值與比值中約掉），**$I$ 乘以 $c$**。純色 $H$：Red $0^\circ$、Yellow $60^\circ$、Green $120^\circ$、Cyan $180^\circ$、Blue $240^\circ$、Magenta $300^\circ$。
+
+@ L7c06 [phrase]
+F: 點解 Full-color **Histogram Equalization** 要喺 HSI 嘅 $I$ 做而唔好分開對 R, G, B 做？
+B: Equalizing R, G, and B separately alters the relative color proportions and causes **color distortion (erroneous colors)**. Equalizing only the **$I$ component in HSI** enhances contrast uniformly while keeping **hue and saturation unchanged**.
+
+@ L7c07 [compare]
+F: Full-color **Smoothing / Segmentation / Single-channel Noise** 喺 RGB 同 HSI 嘅分別？
+B: **Smoothing**：平滑 RGB 三通道與只平滑 HSI 嘅 $I$ **不等價**（只平滑 $I$ 較快）。**Segmentation**：HSI 用 **$H$ 同 $S$**（極少用 $I$）；RGB 用向量距離 $D(\mathbf{c}, \mathbf{c}_T) \le T$。**單通道雜訊**：應喺 **RGB** 去噪，轉去 HSI 會令雜訊擴散到三個通道！
+
+# ---------------- L8 ----------------
+@ L8c01 [formula]
+F: **Compression Ratio ($C$)**、**Relative Data Redundancy ($R$)**、**Self-information ($I$)** 及 **Entropy ($\hat{H}$)** 公式？
+B: $C = \dfrac{b}{b'}$，$R = 1 - \dfrac{1}{C}$，$I(E) = -\log_2 P(E)$，$\hat{H} = -\sum_{k=0}^{L-1} p_r(r_k)\log_2 p_r(r_k)$（bits/pixel）。根據 **Shannon's First Theorem**，無損平均碼長 $L_{\text{avg}} \ge \hat{H}$。
+
+@ L8c02 [compare]
+F: 三種 Redundancy 分別對應 Source Encoder 邊個模塊？邊個 Irreversible？點解 Decoder 冇 Inverse Quantizer？
+B: **Spatial/Temporal redundancy** $\to$ **Mapper**（Reversible）；**Irrelevant / Psychovisual info** $\to$ **Quantizer**（**Irreversible**，lossy 專用）；**Coding redundancy** $\to$ **Symbol Encoder**（Reversible）。因量化不可逆（資訊永久丟失），所以 Decoder 冇 Inverse Quantizer。
+
+@ L8c03 [phrase]
+F: 點解 **Huffman bitstream** 可以唔使分隔符（separators）就無歧義解碼？
+B: Huffman code is a **prefix-free (instantaneous, uniquely decodable) block code**: every symbol is a **leaf node**, so **no codeword is a prefix of any other codeword**. Reading left to right uniquely identifies each codeword's end.
+
+@ L8c04 [formula]
+F: **Delta Modulation (DM)** 四條遞推公式（注意 predictor 用邊個值！）？
+B: $\hat{f}(n) = \alpha \dot{f}(n-1)$（用重建值 $\dot{f}$ 確保編解碼同步！）；$e(n) = f(n) - \hat{f}(n)$；$\dot{e}(n) = +\zeta$ if $e(n) > 0$ else $-\zeta$；$\dot{f}(n) = \hat{f}(n) + \dot{e}(n)$。
+
+@ L8c05 [phrase]
+F: 解釋 Delta Modulation 嘅兩種失真：**Slope Overload** vs **Granular Noise**。
+B: **Slope overload**：input rises/falls faster than $\zeta$ per step so $\dot{f}(n)$ lags behind (**cause: $\zeta$ too small**)。**Granular noise**：input is nearly flat, yet 1-bit quantizer only outputs $+\zeta$ or $-\zeta$ (no 0), causing oscillation around $f(n)$ (**cause: $\zeta$ too large**).
+
+@ L8c06 [formula]
+F: 客觀畫質指標 **$e_{\text{rms}}$** 同 **$SNR_{ms}$** 公式？客觀指標一定同主觀一致嗎？
+B: $e_{\text{rms}} = \left[\frac{1}{MN}\sum\sum(\hat{f}-f)^2\right]^{1/2}$；$SNR_{ms} = \frac{\sum\sum \hat{f}^2}{\sum\sum(\hat{f}-f)^2}$。**唔一定一致**！主觀觀感取決於誤差嘅空間分佈同人眼敏感度。
+
+# ---------------- L9 ----------------
+@ L9c01 [formula]
+F: Binary **Erosion ($A\ominus B$)**、**Dilation ($A\oplus B$)** 定義及 Duality 公式？
+B: Erosion: $A\ominus B = \{z \mid (B)_z \subseteq A\}$（縮小、去細雜點）。Dilation: $A\oplus B = \{z \mid (\hat{B})_z \cap A \neq \emptyset\} = \{a+b \mid a\in A, b\in B\}$（擴大、填細縫）。Duality: $(A\ominus B)^c = A^c \oplus \hat{B}$，$(A\oplus B)^c = A^c \ominus \hat{B}$。
+
+@ L9c02 [compare]
+F: Binary **Opening ($A\circ B$)** vs **Closing ($A\bullet B$)** 嘅定義、包含關係、冪等性同視覺效果？
+B: **Opening** $(A\ominus B)\oplus B \subseteq A$：切斷幼橋（narrow bridges/isthmuses）、削走細突起（thin protrusions）。**Closing** $(A\oplus B)\ominus B \supseteq A$：接通細裂縫（narrow gaps）、填平細凹槽（thin gulfs）同細孔洞（small holes）。兩者皆 **idempotent**（重複做不變）。
+
+@ L9c03 [formula]
+F: 四大 Binary Morphological Algorithms 公式（Hit-or-Miss, Boundary, Hole Filling, Connected Components）？
+B: **Hit-or-Miss**：$(A\ominus B_1)\cap(A^c\ominus B_2)$；**Boundary**：$\beta(A) = A - (A\ominus B)$；**Hole Filling**：$X_k = (X_{k-1}\oplus B)\cap I^c$；**Connected Components**：$X_k = (X_{k-1}\oplus B)\cap I$（迭代至 $X_k = X_{k-1}$）。
+
+@ L9c04 [formula]
+F: Grayscale **Flat Erosion / Dilation**、**Morphological Gradient**、**Top-Hat** 及 **Bottom-Hat** 公式與用途？
+B: Flat Erosion = **Min filter**；Flat Dilation = **Max filter**。**Gradient**：$g = (f\oplus b) - (f\ominus b)$（突出邊緣）。**Top-Hat**：$T_{\text{hat}}(f) = f - (f\circ b)$（提取**暗背景上嘅亮物件** / 校正不均勻光照）。**Bottom-Hat**：$B_{\text{hat}}(f) = (f\bullet b) - f$（提取**亮背景上嘅暗物件**）。
+
+# ---------------- L10 ----------------
+@ L10c01 [compare]
+F: **1st-order** vs **2nd-order derivative** 喺邊緣偵測嘅 4 大差異？
+B: (1) 1st-order 產生**較粗邊緣（thicker edges）**；(2) 2nd-order 對**細微細節（點、幼線）同雜訊反應更強**；(3) 2nd-order 喺 ramp/step 邊緣產生 **double-edge response（zero-crossing 定位）**；(4) 2nd-order **正負號**可判別由暗入光定由光入暗。
+
+@ L10c02 [phrase]
+F: **Canny Edge Detector** 嘅三個設計目標同四個步驟？
+B: 三目標：**Low error rate**, **Well localized**, **Single edge point response**。四步驟：(1) **Gaussian smoothing**; (2) **Gradient magnitude & angle**; (3) **Nonmaxima suppression (NMS)** 變單像素幼線; (4) **Hysteresis (double) thresholding** ($T_H, T_L$) + connectivity analysis（弱邊緣必須連通強邊緣先保留）。
+
+@ L10c03 [formula]
+F: **Otsu's Method** 目標函數 $\sigma_B^2(k)$ 兩條等價公式、$k^*$ 並列處理同可分性指標 $\eta^*$？
+B: $\sigma_B^2(k) = P_1 P_2(m_1 - m_2)^2 = \dfrac{[m_G P_1(k) - m(k)]^2}{P_1(k)[1 - P_1(k)]}$。最大化 $\sigma_B^2(k)$ 搵 $k^*$（若多個 $k$ 並列最大，**取平均值**）。Separability $\eta^* = \dfrac{\sigma_B^2(k^*)}{\sigma_G^2} \in [0,1]$。
+
+@ L10c04 [compare]
+F: 幾時 **Global Otsu** 會失效？點解決？
+B: 遇到**不均勻光照（uneven illumination / shading）**或**前景極細**（直方圖睇唔到雙峰）時失效。解決方法：**Variable / Local Thresholding**（如 local mean/SD $T_{xy} = a\sigma_{xy} + b m_{xy}$ 或 **Moving averages** $T_{xy} = c m_{xy}$）或用 Top-hat 校正光照。
+
+@ L10c05 [def]
+F: **Region Splitting and Merging** 嘅三步流程？
+B: (1) Split any region $R_i$ with $Q(R_i)=\text{FALSE}$ into **four disjoint quadrants** (Quadtree); (2) When no further splitting is possible, **merge** any adjacent regions $R_j, R_k$ with $Q(R_j \cup R_k) = \text{TRUE}$; (3) Stop when no further merging is possible.
+
+@ L10c06 [phrase]
+F: **Minimum Graph Cut** 嘅致命缺點係乜？**Normalized Cut ($Ncut$)** 點解決？
+B: **Min-cut favors cutting small sets of isolated nodes** (few edges cut $\Rightarrow$ trivially small cost). **Normalized Cut** $\operatorname{Ncut}(A,B) = \frac{\operatorname{cut}(A,B)}{\operatorname{Assoc}(A,V)} + \frac{\operatorname{cut}(A,B)}{\operatorname{Assoc}(B,V)}$ divides by total edge weights of each subgraph, heavily penalizing tiny isolated partitions. (Solved approximately via generalized eigenvalue problem.)
+
+# ---------------- L11 ----------------
+@ L11c01 [compare]
+F: **3D Rigid Body** vs **3D Affine**（vs **2D Affine**）各有幾多 DOF / 最少幾對點？Shearing 保持乜、唔保持乜？
+B: 3D Rigid = **6 DOF**（3 rot + 3 trans，保長度角度）；3D Affine = **12 DOF**（最少 **4 對非共面點**）；2D Affine = **6 DOF**（最少 **3 對非共線點**）。Shearing **唔保持長度同角度**，但**保持平行線（parallel lines are preserved）**。
+
+@ L11c02 [compare]
+F: Registration 四大 Objective Functions（**SSD, SAD, CC, MI**）各自 Min 定 Max 及適用場景？
+B: **SSD**（Min，同模態，怕 outliers）；**SAD**（Min，同模態，**抗 outliers**）；**CC**（Max，$-1\le CC\le 1$，假設**線性亮度關係**）；**MI**（Max，$h(u)+h(v)-h(u,v)$，**Multi-modal 如 CT-MRI**，對齊時 joint entropy $h(u,v)$ 最小！）。
+
+@ L11c03 [def]
+F: Registration 點解唔用 Exhaustive Search？Gradient Descent 更新式同兩大防 Local Minima 策略？
+B: 6D+ 參數空間窮舉計算量太大。**Gradient Descent**：$T^{t+1} \leftarrow T^t - \alpha \nabla_T F$。兩大策略：**Multi-resolution (Coarse-to-fine)**（由粗到精加速兼避細局部極值）同 **Multi-start**（多組起點提高穩定性）。
+
+# ---------------- L12 ----------------
+@ L12c01 [formula]
+F: Region Descriptors：**Compactness**、**Circularity** 同 **Euler Number ($E$)** 公式？
+B: $\text{Compactness} = \dfrac{p^2}{A}$；$\text{Circularity} = \dfrac{4\pi A}{p^2}$（圓形 $= 1$）；**Euler number** $E = C - H$（$C=$ connected components，$H=$ holes；在 rubber-sheet distortions 下不變）。
+
+@ L12c02 [phrase]
+F: Histogram 紋理特徵（Smoothness/Uniformity/Entropy）嘅致命缺點係乜？**GLCM** 點克服？
+B: Histograms contain **no information regarding spatial relationships between pixels**. **GLCM** counts pixel pairs $(z_i, z_j)$ separated by a specific **position operator $Q$** (e.g., 1 pixel to the right), capturing spatial texture structure.
+
+@ L12c03 [formula]
+F: **PCA / Hotelling Transform** 轉換式、協方差矩陣 $\mathbf{C}_y$ 性質、以及保留前 $k$ 個主成分嘅重建 **MSE** 公式？
+B: $\mathbf{y} = \mathbf{A}(\mathbf{x}-\mathbf{m}_x)$，其中 $\mathbf{A}$ 嘅 rows 為 $\mathbf{C}_x$ 按特徵值降序排列嘅正交特徵向量。$\mathbf{C}_y = \operatorname{diag}(\lambda_1,\dots,\lambda_n)$（**完全去相關**）。降維至 $k$ 維後重建 $\hat{\mathbf{x}} = \mathbf{A}_k^T \mathbf{y}_k + \mathbf{m}_x$，**$\text{MSE} = \sum_{j=k+1}^n \lambda_j$**（被丟棄特徵值之和！）。
+
+@ L12c04 [phrase]
+F: **SIFT** 四大步驟及必背關鍵數字（鄰居數、低對比門檻、邊緣門檻、描述子維度）？
+B: (1) Scale-space DoG extrema detection（比較 **26 個鄰居**）；(2) Keypoint localization（Taylor 精修；剔除低對比 **$|D(\hat{\mathbf{x}})| < 0.03$** 及邊緣 Hessian ratio **$r > 10$**）；(3) Orientation assignment（實現旋轉不變）；(4) **$4\times 4\times 8 = 128$-D** 單位歸一化描述子。
+
+# ---------------- L13 ----------------
+@ L13c01 [formula]
+F: **Minimum-Distance Classifier** 判別函數 $d_j(\mathbf{x})$ 同決策邊界 $d_{ij}(\mathbf{x}) = 0$？
+B: $d_j(\mathbf{x}) = \mathbf{x}^T\mathbf{m}_j - \frac{1}{2}\mathbf{m}_j^T\mathbf{m}_j$。邊界 $d_i(\mathbf{x}) - d_j(\mathbf{x}) = 0$ 係連接兩類均值 $\mathbf{m}_i, \mathbf{m}_j$ 嘅**垂直平分線（perpendicular bisector）**。
+
+@ L13c02 [calc]
+F: **Perceptron Training Algorithm** 更新規則及單層 Perceptron 嘅致命限制？
+B: 若 $\mathbf{y}\in c_1$ 且 $\mathbf{w}^T\mathbf{y} \le 0 \Rightarrow \mathbf{w} \leftarrow \mathbf{w} + \alpha \mathbf{y}$；若 $\mathbf{y}\in c_2$ 且 $\mathbf{w}^T\mathbf{y} \ge 0 \Rightarrow \mathbf{w} \leftarrow \mathbf{w} - \alpha \mathbf{y}$；否則不變。限制：只能處理 **linearly separable** 類別，**解決唔到 XOR 問題**（需用 MLP + 非線性激活函數）。
+
+@ L13c03 [def]
+F: **CNN** 四大核心概念（Receptive field, Weight sharing, Pooling, Output size）？
+B: **Receptive field**：局部連接鄰域；**Weight sharing**：同一 kernel 滑動全圖大幅減少參數；**Pooling**（Max/Avg/L2）：降維並提供 **translational invariance**；**Output size**：$O = \lfloor(N - F + 2P)/S\rfloor + 1$。
+
+@ L13c04 [phrase]
+F: 深度學習點樣防止 **Overfitting**？咩係 **Vanishing Gradients**？
+B: 防止 Overfitting：(1) **Data Augmentation**（幾何/亮度變換擴充數據）；(2) **Dropout**（訓練時隨機丟棄神經元及其連接）。**Vanishing gradients**：網路愈深，反向傳播梯度連乘愈趨近 0，令前層權重難以更新。

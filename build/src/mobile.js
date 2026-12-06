@@ -1,7 +1,7 @@
 /* ===================== phone & touch: tab bar, sheets, reading position, ± key, theme ===================== */
-const NOTE_VIEWS = ['L1', 'L2', 'L3', 'L4', 'L5'];
+const NOTE_VIEWS = LECTURES.map((L) => L.id);
 const HUB_VIEWS = new Set([...NOTE_VIEWS, 'formulas', 'phrases', 'pastpaper', 'assignment', 'mock', 'labs', 'method']);
-const READPOS_KEY = 'comp4421-readpos';
+const READPOS_KEY = 'comp4421-final-readpos';
 const THEME_KEY = 'comp4421-theme';
 const ICON = {
   plan: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.6 14.6l2.2 2.2 4.6-4.6"/></svg>',

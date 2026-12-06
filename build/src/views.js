@@ -17,103 +17,71 @@ const A = {
 
 const PLANS = {
   '1': {
-    name: '聽日考（1 日衝刺）',
+    name: '24 小時極限搶分（1 日衝刺）',
     days: [
-      { label: '今日', sessions: [
-        ['p1a', 'L3 ①：Histogram equalization（必考計數）', '讀 L3 §2.1–2.2 例題 → 自己做 2 題 HE 操練。', 25, [A.notes('L3', 'L3-s2'), A.drill('he', 'HE 操練')]],
-        ['p1b', 'L3 ②：log / gamma 揀法 + histogram matching', 'L3 §1（γ<1 vs γ>1）、§2.3 連續 + 離散 matching。', 25, [A.notes('L3', 'L3-s1'), A.drill('spec', 'Matching 操練'), A.quiz(3)]],
-        ['p1c', 'L4 ①：correlation / convolution / median / separable', 'L4 §2–3；convolution 記得 rotate 180°。', 25, [A.notes('L4', 'L4-s2'), A.drill('conv', 'Conv 操練'), A.drill('order', 'Median 操練')]],
-        ['p1d', 'L4 ②：Laplacian、Sobel、unsharp masking', 'L4 §4；$c$ 的正負、highboost。', 25, [A.notes('L4', 'L4-s4'), A.drill('lap', 'Laplacian/Sobel 操練'), A.quiz(4)]],
-        ['p1e', 'L5 ①：手計 DFT + spectrum / phase', 'L5 §1、§3；4-point 快捷公式；phase swap。', 25, [A.notes('L5', 'L5-s3'), A.drill('dft4', 'DFT 操練')]],
-        ['p1f', 'L5 ②：ILPF / GLPF / BLPF / highpass + 認圖', 'L5 §4；ringing；D₀ 大細的效果。', 25, [A.notes('L5', 'L5-s4'), A.drill('hval', 'H 值操練'), A.quiz(5)]],
-        ['p1g', 'L2：4/8/m-path + D₄/D₈', 'L2 §4（Assignment P2 題型）。', 25, [A.notes('L2', 'L2-s4'), A.drill('path', 'Path 操練'), A.quiz(2)]],
-        ['p1h', '2022 真題（計時 60 分鐘）', '閉卷做完先睇答案，錯處記低。', 60, [A.view('pastpaper', '2022 真題')]],
-        ['p1i', '混合測驗 + 高信心錯題', 'Interleaving：L2–L5 隨機混合。', 25, [A.mixed(), A.wrong()]],
-        ['p1j', '瞓前 10 分鐘閃卡 → 瞓足 7 小時', '唔好通頂；瞓覺會幫你鞏固今日學嘅嘢。', 15, [A.cards(null, '閃卡')]],
+      { label: '第一段：Tier 1 必考大題（L6・L8・L9・L10）', sessions: [
+        ['p1a', 'L6 影像復原：Mean / Contraharmonic / Adaptive Median + Wiener', '先讀 L6 核心公式（$Q>0$ 去 pepper、$Q<0$ 去 salt、$S_g=|H|^2S_f+S_n$），再做 2 題操練。', 45, [A.notes('L6'), A.drill('restoration', 'Restoration 操練'), A.drill('wiener', 'Wiener 操練'), A.quiz(6)]],
+        ['p1b', 'L8 影像壓縮：Entropy / Huffman + Delta Modulation', 'A3 佔 50 分！練熟 $\\hat{H}$、Huffman 樹、DM 表同 Slope overload / Granular noise。', 45, [A.notes('L8'), A.drill('huffman', 'Entropy/CR 操練'), A.drill('dm', 'DM 操練'), A.quiz(8)]],
+        ['p1c', 'L9 形態學：非對稱 SE Erosion / Dilation / Opening / Closing', '手畫非對稱 SE、記熟 Duality、Hole filling ($\\cap I^c$)、Top-Hat ($f - f\\circ b$)。', 40, [A.notes('L9'), A.quiz(9), A.cards(9)]],
+        ['p1d', 'L10 影像分割：Otsu 推導與計算 + Canny + Quadtree + Ncut', '必背 Otsu $\\sigma_B^2 = P_1P_2(m_1-m_2)^2$、Canny 4 步、Normalized Cut 原因。', 45, [A.notes('L10'), A.drill('otsu', 'Otsu 操練'), A.quiz(10)]],
       ] },
-      { label: '考試當朝', sessions: [
-        ['p1k', '公式默寫（blurting）', '白紙寫晒所有公式，再對答案。', 20, [A.view('formulas', '公式總表')]],
-        ['p1l', '閃卡（到期）+ 答題金句', '唔好再學新嘢，只溫錯過嘅。', 15, [A.cards(null, '閃卡'), A.phrases()]],
+      { label: '第二段：Tier 2 高性價比執分（L7・L11–L13）+ L3–L5 快溫', sessions: [
+        ['p1e', 'L7 彩色處理：RGB → HSI 轉換 + HSI 分割與 HE', '注意 $B>G \\Rightarrow 360^\\circ-\\theta$ 同 RGB 等比例縮放性質！', 30, [A.notes('L7'), A.drill('hsi', 'RGB→HSI 操練'), A.quiz(7)]],
+        ['p1f', 'L11 配準 + L12 特徵提取（MI / Euler / GLCM / PCA / SIFT）', '記熟 SSD/SAD/CC/MI、PCA $\\text{MSE}=\\sum_{j=k+1}^n\\lambda_j$、SIFT 4 步 (26, 0.03, 10, 128)。', 40, [A.notes('L11'), A.notes('L12'), A.drill('pca', 'PCA/Euler 操練'), A.quiz(11), A.quiz(12)]],
+        ['p1g', 'L13 影像分類：Min-Distance 邊界 / Perceptron / CNN', '秒計 $d_1-d_2=0$、Perceptron 3 規則 + XOR、CNN 尺寸公式與 Overfitting 兩招。', 35, [A.notes('L13'), A.drill('cnn', 'Classifier/CNN 操練'), A.quiz(13)]],
+        ['p1h', 'L2–L5 期中核心極速重溫（HE・Conv・4-pt DFT・Filters）', '快速重溫 HE、Convolution rotate 180°、4-pt DFT、Phase swap、Butterworth。', 45, [A.drill('he', 'HE 操練'), A.drill('conv', 'Conv 操練'), A.drill('dft4', 'DFT 操練'), A.drill('hval', 'H 值操練')]],
+        ['p1i', '2026 Final 模擬卷（計時 90 分鐘 · Closed Book）', '全程閉卷帶計數機做晒 6 大題，做完即對答案改錯！', 90, [A.view('mock', 'Final 模擬卷')]],
+        ['p1j', '全卷混合測驗 + 高信心錯題 + 瞓前閃卡', '唔好通頂！瞓覺係最強記憶鞏固。', 30, [A.mixed(), A.wrong(), A.cards(null, '閃卡')]],
+      ] },
+      { label: 'Dec 8 考前當朝（08:45 到達 Rm 5404）', sessions: [
+        ['p1k', 'L1–L13 公式總表遮住默寫', '白紙默寫高頻公式（Otsu、Wiener、HSI、DM、PCA、SIFT、DFT）。', 20, [A.view('formulas', '公式總表')]],
+        ['p1l', '到期閃卡 + Exam-ready English 答題金句', '只溫錯題同英文關鍵字，保持清醒入考場！', 15, [A.cards(null, '閃卡'), A.phrases()]],
       ] },
     ],
   },
   '2': {
-    name: '後日考（2 日計劃）',
+    name: '2 日完整衝刺（L6–L13 + L1–L5）',
     days: [
-      { label: '第 1 日：L1 + L3 + L4', sessions: [
-        ['p2a', '熱身：學習方法 + L1', '5 分鐘睇點樣用呢個網站，再快速讀 L1（定義、EM spectrum）。', 25, [A.view('method', '學習方法'), A.notes('L1'), A.cards(1)]],
-        ['p2b', 'L3 ①：intensity transformations', 'Pretest → §1（negative、log、gamma、contrast stretching、bit-plane）→ 互動 gamma 曲線。', 25, [A.notes('L3', 'L3-s1'), A.drill('gamma', 'γ / log 操練'), A.drill('bit', 'Bit-plane 操練')]],
-        ['p2c', 'L3 ②：histogram equalization', '§2.1–2.2 三個例題 → HE 操練 2–3 題（必考）。', 25, [A.notes('L3', 'L3-s2'), A.drill('he', 'HE 操練')]],
-        ['p2d', 'L3 ③：histogram matching + local HE', '§2.3–2.4：連續（積分）同離散（G(z) 最接近）。', 25, [A.notes('L3', 'L3-s2'), A.drill('spec', 'Matching 操練')]],
-        ['p2e', 'L3 ④：arithmetic、interpolation、affine', '§3–4：averaging σ/√K、bilinear、由 3 對點解 affine。', 25, [A.notes('L3', 'L3-s3'), A.drill('bilinear', 'Bilinear 操練'), A.drill('affine', 'Affine 操練')]],
-        ['p2f', 'L3 測驗 + 閃卡', '答錯嘅會自動再出。', 25, [A.quiz(3), A.cards(3)]],
-        ['p2g', 'L4 ①：correlation vs convolution', 'Pretest → §1–2；用 convolution 互動格仔睇清楚 rotate 180°。', 25, [A.notes('L4', 'L4-s2'), A.drill('conv', 'Conv 操練')]],
-        ['p2h', 'L4 ②：smoothing + order-statistic', '§3：box、Gaussian、median；iterative filtering。', 25, [A.notes('L4', 'L4-s3'), A.drill('order', 'Median 操練')]],
-        ['p2i', 'L4 ③：sharpening', '§4：derivatives、Sobel、Laplacian、unsharp / highboost。', 25, [A.notes('L4', 'L4-s4'), A.drill('lap', 'Laplacian/Sobel 操練')]],
-        ['p2j', 'L4 測驗 + 閃卡', '', 25, [A.quiz(4), A.cards(4)]],
-        ['p2k', '晚上：L3 + L4 混合測驗', 'Interleaving 練分辨題型。', 20, [A.mixed()]],
-        ['p2l', '瞓前 10 分鐘閃卡', '瞓覺前做 retrieval，記憶鞏固最好。', 10, [A.cards(null, '閃卡')]],
+      { label: '第 1 日：L6–L10 核心重災區 + A2/A3', sessions: [
+        ['p2a', '熱身：24 小時搶分攻略 + L6 影像復原', '讀 L6 + 操練 Restoration & Wiener + 測驗。', 60, [A.view('method', '搶分攻略'), A.notes('L6'), A.drill('restoration', 'Restoration'), A.drill('wiener', 'Wiener'), A.quiz(6)]],
+        ['p2b', 'L7 彩色影像處理（RGB→HSI・CMYK・HSI HE/Seg）', '操練 RGB→HSI 至零失誤。', 40, [A.notes('L7'), A.drill('hsi', 'RGB→HSI'), A.quiz(7), A.cards(7)]],
+        ['p2c', 'L8 影像壓縮（Entropy・Huffman・Delta Modulation）', '練熟 Huffman + DM 表 + 兩大失真。', 55, [A.notes('L8'), A.drill('huffman', 'Entropy/CR'), A.drill('dm', 'DM 操練'), A.quiz(8)]],
+        ['p2d', 'L9 形態學（Binary + Grayscale）', '重做 A3-P2 非對稱 SE + 記熟 4 條二值 & 3 條灰階公式。', 50, [A.notes('L9'), A.quiz(9), A.cards(9)]],
+        ['p2e', 'L10 影像分割（Canny・Otsu・Quadtree・Ncut）', '手證 Otsu $\\sigma_B^2$ + 練 Otsu 操練。', 55, [A.notes('L10'), A.drill('otsu', 'Otsu 操練'), A.quiz(10)]],
+        ['p2f', '晚上：重做 Assignment 2 & 3（唔睇答案）', '驗證今日學嘅全部考點。', 45, [A.view('assignment', 'Assignments 1–3'), A.cards(null, '閃卡')]],
       ] },
-      { label: '第 2 日：L5 + L2 + 真題', sessions: [
-        ['p2m', '起身：閃卡 + 公式默寫（L3/L4）', 'Spaced retrieval：琴日學嘅嘢今朝再諗一次。', 20, [A.cards(null, '閃卡'), A.view('formulas', '公式默寫')]],
-        ['p2n', 'L5 ①：complex numbers、FT、convolution theorem', 'Pretest → §1–2。', 25, [A.notes('L5', 'L5-s1')]],
-        ['p2o', 'L5 ②：DFT 手計', '§3.1–3.2：4-point 快捷公式、2×2 2D DFT。', 25, [A.notes('L5', 'L5-s3'), A.drill('dft4', 'DFT 操練')]],
-        ['p2p', 'L5 ③：properties、spectrum vs phase', '§3.3–3.6：translation、rotation、centering、phase swap。', 25, [A.notes('L5', 'L5-s3'), A.view('labs', '互動實驗')]],
-        ['p2q', 'L5 ④：lowpass / highpass filters', '§4：ILPF/GLPF/BLPF、ringing、highpass、high-frequency emphasis；FFT lab 認圖。', 25, [A.notes('L5', 'L5-s4'), A.drill('hval', 'H 值操練')]],
-        ['p2r', 'L5 測驗 + 閃卡', '', 25, [A.quiz(5), A.cards(5)]],
-        ['p2s', 'L2 ①：HVS、acquisition、representation', 'Pretest → §1–3（cones/rods、f=i·r、sampling、false contouring）。', 25, [A.notes('L2', 'L2-s1'), A.drill('storage', 'Storage 操練')]],
-        ['p2t', 'L2 ②：adjacency、paths、distances', '§4：4/8/m-path（Assignment P2 題型）。', 25, [A.notes('L2', 'L2-s4'), A.drill('path', 'Path 操練'), A.drill('dist', 'Distance 操練')]],
-        ['p2u', 'L2 測驗 + 閃卡', '', 20, [A.quiz(2), A.cards(2)]],
-        ['p2v', '2022 真題（計時 60 分鐘）', '閉卷做，做完對答案；錯處加入閃卡溫習。', 60, [A.view('pastpaper', '2022 真題')]],
-        ['p2w', 'Assignment 1 重做（唔睇答案）', '今年 TA 出題風格。', 30, [A.view('assignment', 'Assignment 1')]],
-        ['p2x', '晚上：全部混合測驗 + 高信心錯題', '', 25, [A.mixed(), A.wrong()]],
-        ['p2y', '瞓前閃卡 → 瞓足 7–8 小時', '唔好通頂。', 10, [A.cards(null, '閃卡')]],
+      { label: '第 2 日：L11–L13 + L1–L5 重溫 + 90 分鐘模擬卷', sessions: [
+        ['p2g', 'L11 配準 + L12 特徵提取（MI・GLCM・PCA・SIFT）', '', 60, [A.notes('L11'), A.notes('L12'), A.drill('pca', 'PCA/Euler'), A.quiz(11), A.quiz(12)]],
+        ['p2h', 'L13 影像分類與深度學習（Min-Dist・Perceptron・CNN）', '', 45, [A.notes('L13'), A.drill('cnn', 'Classifier/CNN'), A.quiz(13)]],
+        ['p2i', 'L1–L5 期中重溫（HE・Conv・DFT・Filters・Paths）', '', 60, [A.drill('he', 'HE'), A.drill('conv', 'Conv'), A.drill('dft4', 'DFT'), A.drill('path', 'Path')]],
+        ['p2j', '2026 Final 模擬卷（計時 90 分鐘）', '', 90, [A.view('mock', 'Final 模擬卷')]],
+        ['p2k', '全卷混合測驗 + 高信心錯題 + 閃卡', '', 35, [A.mixed(), A.wrong(), A.cards(null, '閃卡')]],
       ] },
-      { label: '考試當朝', sessions: [
-        ['p2z', '公式默寫（全部）', '', 20, [A.view('formulas', '公式總表')]],
-        ['p2z2', '閃卡（到期）+ 答題金句', '', 15, [A.cards(null, '閃卡'), A.phrases()]],
-        ['p2z3', '睇返高信心錯題', '唔好學新嘢。', 10, [A.wrong()]],
+      { label: 'Dec 8 考前當朝', sessions: [
+        ['p2z', '公式默寫（L1–L13 全部）+ 答題金句', '', 30, [A.view('formulas', '公式總表'), A.phrases()]],
       ] },
     ],
   },
   '3': {
-    name: '大後日考（3 日計劃）',
+    name: '3 日全面複習（全學期 L1–L13）',
     days: [
-      { label: '第 1 日：L1 + L2 + L3 前半', sessions: [
-        ['p3a', '熱身：學習方法 + L1', '', 25, [A.view('method', '學習方法'), A.notes('L1'), A.cards(1)]],
-        ['p3b', 'L2 ①：HVS、acquisition、representation', '', 25, [A.notes('L2', 'L2-s1'), A.drill('storage', 'Storage 操練')]],
-        ['p3c', 'L2 ②：adjacency、paths、distances', '', 25, [A.notes('L2', 'L2-s4'), A.drill('path', 'Path 操練'), A.drill('dist', 'Distance 操練')]],
-        ['p3d', 'L2 測驗 + 閃卡', '', 20, [A.quiz(2), A.cards(2)]],
-        ['p3e', 'L3 ①：intensity transformations', '', 25, [A.notes('L3', 'L3-s1'), A.drill('gamma', 'γ / log 操練'), A.drill('bit', 'Bit-plane 操練')]],
-        ['p3f', 'L3 ②：histogram equalization', '', 25, [A.notes('L3', 'L3-s2'), A.drill('he', 'HE 操練')]],
-        ['p3g', '晚上：L2 + L3 混合測驗 → 瞓前閃卡', '', 25, [A.mixed(), A.cards(null, '閃卡')]],
+      { label: '第 1 日：L1–L5 穩固基礎', sessions: [
+        ['p3a', 'L1–L2 基礎 + Path / Distance 操練', '', 45, [A.notes('L1'), A.notes('L2'), A.drill('path', 'Path'), A.quiz(2)]],
+        ['p3b', 'L3 強度轉換・HE・Matching・Affine', '', 60, [A.notes('L3'), A.drill('he', 'HE'), A.drill('spec', 'Matching'), A.drill('affine', 'Affine')]],
+        ['p3c', 'L4 空間濾波 + L5 頻域濾波', '', 75, [A.notes('L4'), A.notes('L5'), A.drill('conv', 'Conv'), A.drill('dft4', 'DFT'), A.drill('hval', 'H 值')]],
+        ['p3d', '2022 真題 + A1 重溫', '', 60, [A.view('pastpaper', '2022 真題'), A.view('assignment', 'Assignments 1–3')]],
       ] },
-      { label: '第 2 日：L3 後半 + L4', sessions: [
-        ['p3h', '起身：閃卡 + 公式默寫（L2/L3）', '', 20, [A.cards(null, '閃卡'), A.view('formulas', '公式默寫')]],
-        ['p3i', 'L3 ③：histogram matching + local HE', '', 25, [A.notes('L3', 'L3-s2'), A.drill('spec', 'Matching 操練')]],
-        ['p3j', 'L3 ④：arithmetic、interpolation、affine', '', 25, [A.notes('L3', 'L3-s3'), A.drill('bilinear', 'Bilinear 操練'), A.drill('affine', 'Affine 操練')]],
-        ['p3k', 'L3 測驗 + 閃卡', '', 25, [A.quiz(3), A.cards(3)]],
-        ['p3l', 'L4 ①：correlation vs convolution', '', 25, [A.notes('L4', 'L4-s2'), A.drill('conv', 'Conv 操練')]],
-        ['p3m', 'L4 ②：smoothing + order-statistic', '', 25, [A.notes('L4', 'L4-s3'), A.drill('order', 'Median 操練')]],
-        ['p3n', 'L4 ③：sharpening', '', 25, [A.notes('L4', 'L4-s4'), A.drill('lap', 'Laplacian/Sobel 操練')]],
-        ['p3o', 'L4 測驗 + 閃卡', '', 25, [A.quiz(4), A.cards(4)]],
-        ['p3p', 'Assignment 1 重做', '', 30, [A.view('assignment', 'Assignment 1')]],
-        ['p3q', '晚上：混合測驗 → 瞓前閃卡', '', 25, [A.mixed(), A.cards(null, '閃卡')]],
+      { label: '第 2 日：L6–L9 深度攻克', sessions: [
+        ['p3e', 'L6 影像復原 + L7 彩色影像處理', '', 80, [A.notes('L6'), A.notes('L7'), A.drill('restoration', 'Restoration'), A.drill('wiener', 'Wiener'), A.drill('hsi', 'RGB→HSI')]],
+        ['p3f', 'L8 影像壓縮 + L9 形態學', '', 80, [A.notes('L8'), A.notes('L9'), A.drill('huffman', 'Entropy/CR'), A.drill('dm', 'DM'), A.quiz(8), A.quiz(9)]],
       ] },
-      { label: '第 3 日：L5 + 真題 + 模擬卷', sessions: [
-        ['p3r', '起身：閃卡 + 公式默寫（L3/L4）', '', 20, [A.cards(null, '閃卡'), A.view('formulas', '公式默寫')]],
-        ['p3s', 'L5 ①：complex、FT、convolution theorem', '', 25, [A.notes('L5', 'L5-s1')]],
-        ['p3t', 'L5 ②：DFT 手計', '', 25, [A.notes('L5', 'L5-s3'), A.drill('dft4', 'DFT 操練')]],
-        ['p3u', 'L5 ③：spectrum vs phase、properties', '', 25, [A.notes('L5', 'L5-s3'), A.view('labs', '互動實驗')]],
-        ['p3v', 'L5 ④：frequency filters + 認圖', '', 25, [A.notes('L5', 'L5-s4'), A.drill('hval', 'H 值操練')]],
-        ['p3w', 'L5 測驗 + 閃卡', '', 25, [A.quiz(5), A.cards(5)]],
-        ['p3x', '2022 真題（計時 60 分鐘）', '', 60, [A.view('pastpaper', '2022 真題')]],
-        ['p3y', '2026 模擬卷（計時 60 分鐘）', '', 60, [A.view('mock', '模擬試卷')]],
-        ['p3z', '晚上：高信心錯題 + 瞓前閃卡', '瞓足 7–8 小時。', 20, [A.wrong(), A.cards(null, '閃卡')]],
+      { label: '第 3 日：L10–L13 + 90 分鐘 Final 模擬卷', sessions: [
+        ['p3g', 'L10 影像分割 + L11 影像配準', '', 70, [A.notes('L10'), A.notes('L11'), A.drill('otsu', 'Otsu'), A.quiz(10), A.quiz(11)]],
+        ['p3h', 'L12 特徵提取 + L13 影像分類與深度學習', '', 70, [A.notes('L12'), A.notes('L13'), A.drill('pca', 'PCA/Euler'), A.drill('cnn', 'Classifier/CNN')]],
+        ['p3i', '2026 Final 模擬卷（計時 90 分鐘）+ 混合測驗', '', 110, [A.view('mock', 'Final 模擬卷'), A.mixed(), A.wrong()]],
       ] },
-      { label: '考試當朝', sessions: [
-        ['p3z1', '公式默寫（全部）', '', 20, [A.view('formulas', '公式總表')]],
-        ['p3z2', '閃卡（到期）+ 答題金句', '', 15, [A.cards(null, '閃卡'), A.phrases()]],
+      { label: 'Dec 8 考前當朝', sessions: [
+        ['p3z', '公式默寫 + 閃卡 + 答題金句', '', 35, [A.view('formulas', '公式總表'), A.cards(null, '閃卡'), A.phrases()]],
       ] },
     ],
   },
@@ -154,9 +122,9 @@ function renderPlan(root) {
   const plan = PLANS[variant];
   const t = examTime();
   const head = h('div', { class: 'page-head' },
-    h('div', { class: 'eyebrow' }, 'Midterm sprint · L1 → L5'),
-    h('h1', {}, 'COMP4421 中期試衝刺'),
-    h('p', { class: 'lede' }, '由零開始、用最短時間攞最多分：先睇高分題型（HE、convolution、DFT、filters），每一節都係「先試 → 例題 → 自己做 → 測驗」。進度會自動儲存。'));
+    h('div', { class: 'eyebrow' }, 'Final exam sprint · L1 → L13 · Dec 8, 09:00–10:30 · Rm 5404 (Closed Book)'),
+    h('h1', {}, 'COMP4421 Final 極速搶分'),
+    h('p', { class: 'lede' }, '全學期 L1–L13 閉卷考試（可帶計數機）：按 80/20 法則先搶最高分嘅 Tier 1 必考計算大題（Restoration、Huffman/DM、Morphology、Otsu、HSI、HE/DFT），每節即學即練，進度自動儲存。'));
 
   // countdown + settings
   const cd = h('div', { class: 'countdown' });
@@ -185,7 +153,7 @@ function renderPlan(root) {
     h('div', { class: 'row', style: { justifyContent: 'space-between', alignItems: 'flex-start' } },
       cd,
       h('div', { class: 'stack', style: { gap: '8px' } },
-        h('label', { class: 'small muted', for: 'exam-dt' }, '考試日期時間（2022 年係 09:00–10:00）'), dt)),
+        h('label', { class: 'small muted', for: 'exam-dt' }, '考試日期時間（Dec 8, 09:00–10:30 · Rm 5404）'), dt)),
     h('div', { class: 'row', style: { marginTop: '12px' } }, h('span', { class: 'small muted' }, '計劃：'), seg, h('span', { class: 'chip accent' }, plan.name)));
 
   // mastery
@@ -203,7 +171,12 @@ function renderPlan(root) {
 
   // quick actions
   let last = null; try { last = localStorage.getItem('comp4421-lastview'); } catch (e) { /* ignore */ }
-  const lastNames = { L1: 'L1 筆記', L2: 'L2 筆記', L3: 'L3 筆記', L4: 'L4 筆記', L5: 'L5 筆記', drills: '計數操練', quiz: '測驗', cards: '閃卡', labs: '互動實驗', pastpaper: '2022 真題', assignment: 'Assignment 1', mock: '2026 模擬卷', formulas: '公式總表', phrases: '答題金句', method: '學習方法' };
+  const lastNames = Object.fromEntries([
+    ...LECTURES.map((L) => [L.id, `${L.id} 筆記`]),
+    ['drills', '計數操練'], ['quiz', '測驗'], ['cards', '閃卡'], ['labs', '互動實驗'],
+    ['pastpaper', '2022 真題'], ['assignment', 'Assignments 1–3'], ['mock', 'Final 模擬卷'],
+    ['formulas', '公式總表'], ['phrases', '答題金句'], ['method', '搶分攻略'],
+  ]);
   const due = dueCards(DATA.cards).length;
   const hcCount = Object.keys(state.hc || {}).filter((k) => state.hc[k]).length;
   const quick = h('div', { class: 'panel' }, h('h2', {}, '快捷'),
@@ -235,17 +208,17 @@ function renderPlan(root) {
     planBox.appendChild(block);
   });
 
-  const strategy = h('div', { class: 'panel' }, h('h2', {}, '考場策略（60 分鐘、5 題）'),
+  const strategy = h('div', { class: 'panel' }, h('h2', {}, '考場策略（Dec 8 · 90 分鐘 · Rm 5404 · Closed Book）'),
     h('ul', { class: 'small', style: { margin: 0, paddingLeft: '1.2em' } },
       ...[
-        '每題約 11 分鐘，留 5 分鐘檢查；先做最有把握的計數題。',
-        '先寫公式，再代數字：method marks 好重要；HE / matching 表格每一欄都要寫。',
-        'HE：檢查 $\\sum n_k = MN$、CDF 最後一行 = 1，最後合併相同 $s_k$ 的數量。',
-        'Convolution 先 rotate kernel 180°；correlation 唔使。Symmetric kernel 兩者一樣。',
-        'DFT：用 $F(1)=(f_0-f_2)-j(f_1-f_3)$，再用 $F(3)=F^*(1)$ 檢查。',
-        '認圖題：lowpass = 模糊；highpass = 黑底 edges；band-pass = 灰底波紋；$D_0$ 細 → 更模糊 / highpass 保留更多。',
-        '解釋題用英文關鍵句（見「答題金句」），例如 “No. HE may increase the contrast of background noise…”',
-        '唔識都要寫：定義、公式、方向性答案都有分。',
+        '08:45 提早 15 分鐘到 Rm 5404（Lift 17–18），帶齊科學計數機（確認識撳 $\\log_2 x = \\ln x / \\ln 2$ 同 $\\arccos$ DEG 模式）。',
+        '先做最有把握嘅計算大題（Huffman、Delta Modulation、Otsu、RGB→HSI、Mean/Adaptive Median、HE），每題寫齊公式同中間表攞足 method marks！',
+        'L6 防錯：Contraharmonic $Q>0$ 去 Pepper（P 對 P）、$Q<0$ 去 Salt；Mixed S&P 用 Median；Wiener $K=0$ 退化為 Inverse。',
+        'L7 防錯：RGB→HSI 計完 $\\theta$ 必 check $B > G$（要 $360^\\circ - \\theta$）；等比例縮放 RGB 唔變 $H, S$，只變 $I$。',
+        'L8 防錯：Huffman 必滿足 $L_{\\text{avg}} \\ge \\hat{H}$；DM 預測用重建值 $\\dot{f}(n-1)$；急升滯後＝Slope overload（$\\zeta$ 太細），平緩震盪＝Granular noise（$\\zeta$ 太大）。',
+        'L9 防錯：非對稱 SE 做 Closing 要喺全平面先做 dilation 再 erosion；Hole filling 交 $I^c$，Connected components 交 $I$。',
+        'L10–L13 防錯：Otsu 最大化 $\\sigma_B^2 = P_1P_2(m_1-m_2)^2$；Multi-modal 配準必選 Mutual Information；PCA MSE $=$ 被丟棄特徵值之和；CNN 尺寸 $\\lfloor(N-F+2P)/S\\rfloor+1$。',
+        '解釋題直接套用「答題金句」英文關鍵字；唔識都要寫定義同公式，千祈唔好留白！',
       ].map((t) => h('li', { html: inlineMath(t) }))));
 
   root.append(head, h('div', { class: 'grid-2' }, h('div', { class: 'stack' }, settings, quick), mast), planBox, h('div', { style: { height: '14px' } }), strategy);
@@ -356,11 +329,12 @@ function renderPhrases(root) {
     enEl.addEventListener('click', () => enEl.classList.add('shown'));
     return h('div', { class: 'phrase' }, h('div', { class: 'zh' }, h('span', { class: 'chip', style: { marginRight: '8px' } }, 'L' + l), h('span', { html: zh })), enEl);
   };
-  for (const n of [1, 2, 3, 4, 5]) {
+  for (const L of LECTURES) {
+    const n = L.n;
     const items = list.filter((c) => c.l === n);
     const oq = opens.filter((q) => q.l === n);
     if (!items.length && !oq.length) continue;
-    wrap.appendChild(h('h2', { style: { margin: '22px 0 8px', fontSize: '1.15rem' } }, `L${n} ${LECTURES[n - 1].zh}`));
+    wrap.appendChild(h('h2', { style: { margin: '22px 0 8px', fontSize: '1.15rem' } }, `L${n} ${L.zh}`));
     items.forEach((c) => wrap.appendChild(mk(c.f, c.b, n)));
     oq.forEach((q) => wrap.appendChild(mk(q.q, q.a, n)));
   }
@@ -401,7 +375,7 @@ function renderPaper(key, eyebrow, timed) {
     const toc = h('nav', { class: 'toc', 'aria-label': '題目' }, h('h4', {}, '題目'),
       ...DATA[key].toc.map((t) => h('a', { href: '#' + t.id, onclick: (e) => { e.preventDefault(); const el = document.getElementById(t.id); if (el) el.scrollIntoView({ block: 'start' }); } }, t.text)));
     const openAll = h('button', { class: 'btn sm', type: 'button', onclick: () => $$('details.answer', art).forEach((d) => { d.open = !d.open; }) }, '展開 / 收埋全部答案');
-    root.append(h('div', { class: 'content-grid' }, h('div', {}, h('div', { class: 'eyebrow' }, eyebrow), timed ? timerWidget(60) : null, h('div', { class: 'row', style: { marginBottom: '6px' } }, openAll), art), toc));
+    root.append(h('div', { class: 'content-grid' }, h('div', {}, h('div', { class: 'eyebrow' }, eyebrow), timed ? timerWidget(typeof timed === 'number' ? timed : 60) : null, h('div', { class: 'row', style: { marginBottom: '6px' } }, openAll), art), toc));
   };
 }
 

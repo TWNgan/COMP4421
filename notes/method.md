@@ -1,20 +1,38 @@
-## 呢個網站點樣幫你用最短時間攞最高分
+# 24 小時搶分攻略：科學高效應試策略
 
-研究結論好一致：**最有效的係「自己諗答案（retrieval practice）＋分開幾次溫（spacing）」**；重讀筆記、highlight、抄 summary 屬 low-utility（[Dunlosky et al., 2013](https://www.psychologicalscience.org/journals/pspi/1529100612453266/)）。所以呢度每一部分都逼你**先答、後睇**。
+> **距離 Final Exam（Dec 8, 9:00–10:30am, Rm 5404, Closed Book）時間極短！**
+> 呢個網站係按認知心理學實證最有效嘅「短時間極限提分法則」設計——目標唔係慢慢睇書，而係**用最短時間執到最多分數**。
 
-| 研究發現 | 網站入面點用 |
-|---|---|
-| **Pretesting**：學之前先試答，就算答錯，之後都學得更好（[Richland et al., 2009](https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf)） | 每章筆記頂部有 3 題「先試」；唔識都照揀 |
-| **Words + diagrams** 比只得文字有效（[Mayer](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf)）；**先教 key terms** | 筆記中英對照、每章有互動圖（gamma 曲線、convolution、FFT 濾波） |
-| **Worked examples** 對初學者勝過自己硬做（[Sweller & Cooper, 1985](https://doi.org/10.1207/s1532690xci0201_3)）；之後逐步 **fade** 提示（[Atkinson et al., 2003](https://doi.org/10.1037/0022-0663.95.4.774)） | 「計數操練」：先睇完整例題 → 用「下一步提示」→ 最後完全自己做 |
-| **Testing effect**：測試比重溫有效，有 feedback 效果更大（g ≈ 0.73 vs 0.39）（[Roediger & Karpicke, 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/)；[Rowland, 2014](https://doi.org/10.1037/a0037559)） | 測驗即時顯示詳細解釋；閃卡要你先講出答案先翻 |
-| **Detailed feedback** 比只講對錯好得多（[Van der Kleij et al., 2015](https://doi.org/10.3102/0034654314564881)） | 每題都有「點解」解釋同計算步驟 |
-| **Confidence rating**：高信心答錯的題目特別值得重做（[Butterfield & Metcalfe, 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC3604148)） | 答題前揀信心；「高信心錯題」會自動列出，要重做 |
-| **Interleaving**：混合題型練習，一星期後 63% vs 20%（[Rohrer & Taylor, 2007](https://www.gwern.net/doc/psychology/spaced-repetition/2007-rohrer.pdf)） | 「混合測驗」模式：L2–L5 隨機混合，逼你分辨用邊條公式 |
-| **Successive relearning / spacing**：分幾次、每次答對為止，記憶保持 68% vs 26%（[Rawson & Dunlosky, 2022](https://journals.sagepub.com/doi/full/10.1177/09637214221100484)；[Cepeda et al., 2008](https://pubmed.ncbi.nlm.nih.gov/19076480/)） | 閃卡用 Leitner boxes：答錯返 Box 1，同一 session 會再出；答對先升 box |
-| **Free recall（blurting）** 勝過畫 concept map（[Karpicke & Blunt, 2011](https://www.purdue.edu/newsroom/research/2011/110120KarpickeScience.html)） | 「公式默寫」：白紙寫晒公式先對答案 |
-| **瞓覺**：學完之後瞓覺幫記憶鞏固；熬夜令記憶同表現都差（[Newbury et al., 2021](https://doi.org/10.1037/bul0000348)；[Gais et al., 2006](https://doi.org/10.1101/lm.132106)） | 計劃入面瞓前做 10 分鐘閃卡、起身再做；**唔好通頂** |
-| **25 分鐘一節 + 小休**，疲勞較少（[Biwer et al., 2023](https://doi.org/10.1111/bjep.12593)） | 每個學習 block 約 25 分鐘，計劃已幫你切好 |
-| 測驗形式同考試越似，效果越好（[Yang et al., 2021](https://doi.org/10.1037/bul0000309)） | <!-- private -->2022 真題 + Assignment 1 + <!-- /private -->2026 模擬卷<!-- public: （原創、60 分鐘考試格式） -->，全部按考試格式 |
+---
 
-**注意**：感覺「識咗」唔等於真係識（judgment of learning 唔準）。進度條只計**隔一段時間之後**答對的題目。
+## 1. 80/20 搶分優先級（Triage）
+
+Final 覆蓋全學期 L1–L13，但按照 A1–A3、2022 真題同 L14 Review，分數高度集中喺以下 **Tier 1 必考計算大題（佔全卷約 70%+）**：
+
+| 優先級 | 章節 | 必考高分題型（每題隨時 10–20 分！） | 網站對應工具 |
+|---|---|---|---|
+| **Tier 1（保底 70 分！）** | **L6 Restoration** | Mean / Contraharmonic / Alpha-trimmed / Adaptive Median 表、$S_g=|H|^2S_f+S_n$、Inverse vs Wiener | 計數操練（L6）+ 筆記 |
+| **Tier 1** | **L8 Compression** | Entropy $\hat{H}$ + Huffman 樹 + $L_{\text{avg}}/CR/R_D$、Delta Modulation 表 + 兩種失真 | 計數操練（L8）+ 筆記 |
+| **Tier 1** | **L9 Morphology** | 非對稱 SE Binary Erosion / Dilation / Opening / Closing、Hole Filling / Top-Hat 公式 | 計數操練（L9）+ 筆記 |
+| **Tier 1** | **L10 Segmentation** | Otsu $\sigma_B^2(k)$ 手計與推導、Canny 四步、Quadtree Split & Merge、Ncut vs Min-cut | 計數操練（L10）+ 筆記 |
+| **Tier 1** | **L3 & L4 & L5** | Histogram Eq / Matching、Convolution / Sobel / Laplacian、4-pt DFT / Phase Swap / Butterworth | 計數操練（L3–L5） |
+| **Tier 2（高性價比執分）** | **L7 Color** | RGB $\to$ HSI 手計（注意 $B>G$！）+ 縮放性質、HSI HE/Segmentation | 計數操練（L7）+ 閃卡 |
+| **Tier 2** | **L11–L13** | SSD/SAD/CC/MI 選擇、Euler / GLCM / PCA MSE / SIFT 4步、Min-Distance 邊界 / Perceptron / CNN 尺寸 | 計數操練（L11–13）+ 測驗 |
+| **Tier 3（快掃概念）** | **L1 & L2** | Retinal height、$D_4/D_8/m$-path、Sampling & Quantization（每題 2–5 分） | 閃卡 + 測驗 |
+
+---
+
+## 2. 四大實證高效學習法（已內置喺網站）
+
+1. **Testing Effect（主動提取 > 重讀筆記 3 倍）**：唔好齋睇筆記！每讀完一課嘅「核心概念」同「例題」，**即刻去「計數操練」自己撳計數機計 2–3 題**，再去「測驗」做該課題目。
+2. **Pretesting（先做小測再睇書）**：進入每一章前先答頂部 2–3 條 Pretest，答錯唔怕——大腦會自動標記盲點，之後睇筆記吸收率倍增。
+3. **Interleaving（穿插混合練習）**：考場係 L1–L13 隨機出題，唔會話你知呢題係邊一課！讀完 Tier 1 後，用「測驗 → 全卷隨機」同「90 分鐘模擬卷」訓練「一秒認題型、一秒呼喚公式」。
+4. **Spaced Leitner Flashcards（錯題高頻重現）**：臨考 24 小時，用「閃卡」快速背 **Exam-ready English 滿分句** 同 **Closed-book 公式**（配埋公式總表嘅「遮住公式自測」模式！）。
+
+---
+
+## 3. 考場實戰 Checklist（Dec 8, 9:00–10:30am）
+- [ ] **08:45 到達 Rm 5404（Lift 17–18）**（提早 15 分鐘）
+- [ ] **必帶科學計數機**（確認識撳 $\log_2 x = \ln x / \ln 2$、$\arccos$ 設喺 **DEG** 模式！）
+- [ ] 計算題**一定要寫清楚公式同中間表**（例如 HE/Otsu/DM/Huffman 步驟），Closed Book 改卷有大量 step marks！
+- [ ] 寫英文解釋題時，直接套用網站「Exam-ready English」入面嘅核心關鍵字（例如 *prefix-free*, *slope overload*, *granular noise*, *decouples intensity from chromaticity*, *joint entropy*）。

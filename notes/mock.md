@@ -1,160 +1,194 @@
-# 模擬試卷 2026（60 分鐘、5 題 × 20 分）
+# 2026 Final Exam 模擬卷（90 分鐘 · 100 分 · Closed Book）
 
-> 根據 2022 試卷 + 今年 Assignment 1 的風格擬題，覆蓋 L2–L5。**計時 60 分鐘、閉卷、可用計數機**，做完先對答案。所有答案已用程式驗算。
+> **計時建議**：共 6 大題，滿分 100 分，限時 **90 分鐘**（平均每 1 分用 0.9 分鐘；手計大題每題約 15 分鐘）。帶計數機，全程唔准睇筆記，寫完先開答案對分！
 
-## Q1（20 分）Image Fundamentals【L2】
+---
 
-**(a)**（4 分）Define **sampling** and **quantization**. A $1024\times1024$ image has 256 gray levels: how many **bytes** are needed (no compression)? What artifact appears if the gray levels are reduced to 8?
+## Q1. Spatial & Frequency Filtering + Restoration（18 分，L4/L5/L6）
 
-::: answer
-Sampling = digitizing the **coordinate** values；quantization = digitizing the **amplitude** values。$1024\times1024\times8$ bits $=$ **1,048,576 bytes**（1 MB）。8 levels → **false contouring**。
+考慮以下 3-bit（灰階 $0$–$7$）嘅 $3\times 3$ 局部影像窗口（中心為 $(3,3)$，其值為 $0$）：
+$$\begin{bmatrix} 0 & 4 & 4 \\ 0 & 0 & 5 \\ 6 & 4 & 7 \end{bmatrix}$$
+
+**(a) (4 分)** 計算該窗口中心像素套用 $3\times 3$ **Contraharmonic Mean Filter**（$Q = +1$）同 **Alpha-Trimmed Mean Filter**（$d = 4$）嘅輸出（四捨五入至小數點後 3 位）。
+
+::: answer 顯示 Q1(a) 答案
+- **Contraharmonic ($Q = +1$)**：
+  - $\sum g = 0+4+4+0+0+5+6+4+7 = 30$
+  - $\sum g^2 = 0+16+16+0+0+25+36+16+49 = 158$
+  - $\hat{f} = 158 / 30 = \mathbf{5.267}$
+- **Alpha-Trimmed Mean ($d = 4$)**：
+  - 排序：`0, 0, 0, 4, 4, 4, 5, 6, 7`
+  - 刪走最細 2 個（`0, 0`）同最大 2 個（`6, 7`），餘下 5 個：`0, 4, 4, 4, 5`
+  - $\hat{f} = (0+4+4+4+5)/5 = 17/5 = \mathbf{3.400}$
 :::
 
-**(b)**（10 分）For the image below (coordinates (row, col), 1-based), $p=(1,1)$, $q=(5,5)$, $V=\{2,3\}$. Find the shortest **4-, 8- and m-paths** (give the path and its length, or explain why none exists).
+**(b) (6 分)** 假設對上述 $3\times 3$ 窗口執行 **Adaptive Median Filter**（$S_{\max} = 5\times 5$），外圍 $5\times 5$ 環繞嘅 16 個像素全部等於 $4$。請列出 $3\times 3$ 同 $5\times 5$ 嘅 Level A 判斷、Level B 判斷及最終輸出。
 
-$$\begin{bmatrix}3&1&2&1&0\\0&2&0&3&1\\1&2&1&0&2\\3&0&2&2&1\\1&1&0&3&2\end{bmatrix}$$
-
-::: answer
-- **4-path：不存在**。$p=(1,1)=3$ 的 4-neighbours $(1,2)=1$、$(2,1)=0$ 都唔屬 V → p 孤立（4-adjacency 下）。
-- **8-path：length 5**：$(1,1)\to(2,2)\to(3,2)\to(4,3)\to(4,4)\to(5,5)$。（$D_8=4$，但 $(3,3)=1$ 擋住直斜線，所以要 5。）
-- **m-path：length 6**：$(1,1)\to(2,2)\to(3,2)\to(4,3)\to(4,4)\to(5,4)\to(5,5)$。檢查：$(1,1)\to(2,2)$ 共同 4-nbrs $(1,2)=1,(2,1)=0$ 唔屬 V ✓；$(3,2)\to(4,3)$ 共同 4-nbrs $(3,3)=1,(4,2)=0$ ✓；但 $(4,4)\to(5,5)$ 共同 4-nbr $(5,4)=3\in V$ ✗ → 要經 $(5,4)$，多一步。
+::: answer 顯示 Q1(b) 答案
+- **$3\times 3$ 窗口**：$z_{\min} = 0,\ z_{\text{med}} = 4,\ z_{\max} = 7$。
+  - **Level A**：$0 < 4 < 7$ 成立（**Pass**！）$\rightarrow$ 直接 **Go to Level B**（唔需要放大去 $5\times 5$！）。
+- **Level B**（於 $3\times 3$ 窗口）：檢查 $z_{\min} < z_{xy} < z_{\max}$，即 $0 < 0 < 7$ $\rightarrow$ **False**（中心像素為 impulse）。
+- **最終輸出**：current median $= \mathbf{4}$。
 :::
 
-**(c)**（6 分）Compute $D_4(p,q)$, $D_8(p,q)$ and $D_e(p,q)$ for $p=(1,1)$, $q=(5,5)$. Why can the $D_m$ distance differ from $D_8$?
+**(c) (8 分)** 在線性空間不變退化模型 $G(u,v) = H(u,v)F(u,v) + N(u,v)$ 中，已知某頻率點 $|H| = 0.2$，$S_f = 25$，$S_n = 1$（且 $E[FN^*]=0$）。
+1. 求 Direct Inverse Filter 輸出嘅雜訊功率（mean noise power），並解釋為何當 $|H|\to 0$ 時 Direct Inverse Filter 會失效。
+2. 寫出 **Wiener Filter** 公式（用 $S_n / S_f$），計算該點嘅濾波增益 $|W(u,v)|$（設 $H = 0.2$ 為實數），並說明當 $S_n = 0$ 時 Wiener Filter 會退化為何種濾波器。
 
-::: answer
-$D_4=4+4=\mathbf 8$；$D_8=\max(4,4)=\mathbf 4$；$D_e=\sqrt{32}=\mathbf{5.657}$。$D_4,D_8$ only depend on **coordinates**；$D_m$ is the length of the **shortest m-path**, which depends on the **values of the pixels along the path and their neighbours**（本題 $D_m=6$）。
+::: answer 顯示 Q1(c) 答案
+1. Inverse filter $\hat{F} = F + N/H$，雜訊功率 $= S_n / |H|^2 = 1 / 0.04 = \mathbf{25}$。當 $|H| \to 0$ 時，$S_n/|H|^2 \to \infty$，雜訊項 $N/H$ 無限放大並淹沒原訊號 $F$（在 $H=0$ 更為 undefined）。
+2. Wiener Filter：$\hat{F} = \left[\dfrac{1}{H}\dfrac{|H|^2}{|H|^2 + S_n/S_f}\right] G$。
+   代入 $H=0.2, |H|^2=0.04, S_n/S_f = 1/25 = 0.04$：
+   $$W = \frac{0.2}{0.04 + 0.04} = \frac{0.2}{0.08} = \mathbf{2.5}$$
+   （對比 Inverse filter 增益 $1/0.2 = 5$，Wiener 明顯壓抑咗雜訊放大！）
+   當 $S_n = 0$（noise-free）時，Wiener Filter 退化為 **Direct Inverse Filter**（$G/H$）。
 :::
 
-## Q2（20 分）Intensity Transformation & Histograms【L3】
+---
 
-**(a)**（10 分）A 3-bit image with $MN=1000$：
+## Q2. Color Image Processing（14 分，L7）
 
-| $r_k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| $n_k$ | 100 | 250 | 300 | 150 | 80 | 60 | 40 | 20 |
+**(a) (8 分)** 某像素嘅 RGB 值（$[0,255]$ 範圍）為 $(R, G, B) = (60, 60, 180)$。計算其 **HSI** 分量（$H \in [0^\circ, 360^\circ)$，$S \in [0,1]$，$I \in [0,255]$），並說明若將 $(R, G, B)$ 改為 $(120, 120, 360)$（假設無 clipping），$H, S, I$ 會如何變化。
 
-Perform histogram equalization (show $p_r$, CDF, CDF×7, rounded $s_k$) and give the equalized histogram.
-
-::: answer
-| $r_k$ | $n_k$ | $p_r$ | CDF | ×7 | $s_k$ |
-|---|---|---|---|---|---|
-| 0 | 100 | 0.10 | 0.10 | 0.70 | 1 |
-| 1 | 250 | 0.25 | 0.35 | 2.45 | 2 |
-| 2 | 300 | 0.30 | 0.65 | 4.55 | 5 |
-| 3 | 150 | 0.15 | 0.80 | 5.60 | 6 |
-| 4 | 80 | 0.08 | 0.88 | 6.16 | 6 |
-| 5 | 60 | 0.06 | 0.94 | 6.58 | 7 |
-| 6 | 40 | 0.04 | 0.98 | 6.86 | 7 |
-| 7 | 20 | 0.02 | 1.00 | 7.00 | 7 |
-
-Equalized：0:0、1:**100**、2:**250**、3:0、4:0、5:**300**、6:**230**、7:**120**。
+::: answer 顯示 Q2(a) 答案
+- $I = (60 + 60 + 180)/3 = \mathbf{100}$
+- $S = 1 - \dfrac{3}{300}\min(60, 60, 180) = 1 - 0.6 = \mathbf{0.4}$
+- $\cos\theta = \dfrac{\frac{1}{2}[(60-60)+(60-180)]}{\sqrt{(60-60)^2 + (60-180)(60-180)}} = \dfrac{-60}{120} = -0.5 \Rightarrow \theta = 120^\circ$
+- 因為 $B = 180 > G = 60$，所以 $H = 360^\circ - 120^\circ = \mathbf{240^\circ}$。
+- 全部乘以 $2$ 後：**$H$ 不變（$240^\circ$）、$S$ 不變（$0.4$）**（常數因子在差與比值中約掉），**$I$ 變為兩倍（$200$）**。
 :::
 
-**(b)**（4 分）Is the result uniform? Which input levels are merged? Why?
+**(b) (6 分)** 簡短用英文回答：
+1. Why should histogram equalization of a full-color image be performed on the $I$ component of HSI instead of separately on R, G, and B?
+2. If only the Green channel of an RGB image is corrupted by salt-and-pepper noise, should we denoise in RGB space or convert to HSI first? Explain why.
 
-::: answer
-**No.** Levels $r=3,4\to6$ and $r=5,6,7\to7$ are merged, while $s=0,3,4$ are empty. In the discrete case all pixels of the same input level must map to the same output level (a bin cannot be split), and rounding merges levels — HE only spreads the histogram over a wider range.
+::: answer 顯示 Q2(b) 答案
+1. Equalizing R, G, and B separately alters the relative ratios among the three channels, causing **erroneous colors / color distortion**. Equalizing only the **$I$ component in HSI** enhances contrast uniformly while keeping **hue ($H$) and saturation ($S$) unchanged**.
+2. Denoise in **RGB space** (specifically on the G channel). Converting to HSI mixes R, G, and B nonlinearly into $H$, $S$, and $I$, causing the single-channel noise to **spread into all three HSI channels** (severely corrupting $H$ and $S$).
 :::
 
-**(c)**（6 分）Continuous case: $p_r(r)=\dfrac{2(L-1-r)}{(L-1)^2}$ and the specified $p_z(z)=\dfrac{2z}{(L-1)^2}$ on $[0,L-1]$. Find $z=f(r)$. Evaluate for $L=256$, $r=100$.
+---
 
-::: answer
-$s=T(r)=(L-1)\int_0^r\frac{2(L-1-w)}{(L-1)^2}dw=2r-\frac{r^2}{L-1}$；
-$G(z)=(L-1)\int_0^z\frac{2t}{(L-1)^2}dt=\frac{z^2}{L-1}=s$ ⇒ $z=\sqrt{(L-1)s}=\boxed{\sqrt{2(L-1)r-r^2}}$。
-$L=256,r=100$：$z=\sqrt{51000-10000}=\sqrt{41000}\approx\mathbf{202.5}$。（檢查：$r=0\to0$、$r=L-1\to L-1$ ✓）
+## Q3. Image Compression: Huffman & Delta Modulation（20 分，L8）
+
+**(a) (10 分)** 一幅 8-bit 灰階影像有 50 個像素，只包含 4 種灰階值：`{20: 25個, 80: 12個, 150: 8個, 220: 5個}`。
+1. 計算此影像嘅 **Entropy** $\hat{H}$（bits/pixel，保留 3 位小數）。
+2. 建構 Binary **Huffman Code**（每次合併兩個最少頻率節點，細者標 `0`、大者標 `1`），列出每個灰階值嘅碼字，計算平均碼長 $L_{\text{avg}}$、總編碼位元數、Compression Ratio $CR$ 及 Relative Data Redundancy $R_D$。
+
+::: answer 顯示 Q3(a) 答案
+1. 機率：$p(20)=0.50,\ p(80)=0.24,\ p(150)=0.16,\ p(220)=0.10$。
+   $$\hat{H} = -(0.5\log_2 0.5 + 0.24\log_2 0.24 + 0.16\log_2 0.16 + 0.10\log_2 0.10)$$
+   $$= 0.5000 + 0.4941 + 0.4230 + 0.3322 = \mathbf{1.749\text{ bits/pixel}}$$
+2. 合併步驟：
+   - Step 1：合併 `220(5)` (`0`) 同 `150(8)` (`1`) $\to N_1(13)$。剩：`80(12), N1(13), 20(25)`。
+   - Step 2：合併 `80(12)` (`0`) 同 `N1(13)` (`1`) $\to N_2(25)$。剩：`20(25), N2(25)`。
+   - Step 3：合併 `20(25)` (`0`) 同 `N2(25)` (`1`) $\to \text{Root}(50)$。
+   - 碼字：`20 -> 0` (1 bit), `80 -> 10` (2 bits), `150 -> 111` (3 bits), `220 -> 110` (3 bits)。
+   - $L_{\text{avg}} = 0.5(1) + 0.24(2) + 0.16(3) + 0.10(3) = 0.5 + 0.48 + 0.48 + 0.30 = \mathbf{1.76\text{ bits/pixel}}$（$\ge \hat{H} = 1.749$ ✓）。
+   - 總位元數 $= 50 \times 1.76 = \mathbf{88\text{ bits}}$（原圖 $50\times 8 = 400$ bits）。
+   - $CR = 400 / 88 = \mathbf{4.545}$；$R_D = 1 - 1/4.545 = \mathbf{0.780}$。
 :::
 
-## Q3（20 分）Spatial Filtering【L4】
+**(b) (10 分)** Delta Modulation (DM) 使用 $\hat{f}(n) = \dot{f}(n-1)$（$\alpha=1$），步長 $\zeta = 5$，當 $e(n) > 0$ 時 $\dot{e}(n)=+5$ 否則 $-5$。輸入序列 $f = [10, 12, 22, 30, 31]$（初始 $\dot{f}(0) = 10$）。
+1. 填寫 $n=1..4$ 嘅 $\hat{f}(n), e(n), \dot{e}(n), \dot{f}(n)$ 及誤差 $f(n)-\dot{f}(n)$。
+2. 指出並解釋 DM 嘅兩種主要失真（distortions）及其成因。
 
-$$f=\begin{bmatrix}2&4&6&8&10\\1&3&5&7&9\\0&2&9&6&8\\5&1&3&2&4\\7&6&0&1&3\end{bmatrix},\qquad w=\begin{bmatrix}0&1&2\\-1&0&1\\-2&-1&0\end{bmatrix}$$
+::: answer 顯示 Q3(b) 答案
+| $n$ | $f(n)$ | $\hat{f}(n)$ | $e(n)$ | $\dot{e}(n)$ | $\dot{f}(n)$ | Error $f-\dot{f}$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 10 | - | - | - | 10 | 0 |
+| 1 | 12 | 10 | $+2$ | $+5$ | 15 | $-3$ |
+| 2 | 22 | 15 | $+7$ | $+5$ | 20 | $+2$ |
+| 3 | 30 | 20 | $+10$ | $+5$ | 25 | $+5$ |
+| 4 | 31 | 25 | $+6$ | $+5$ | 30 | $+1$ |
 
-**(a)**（6 分）With $w$ centred at $(3,3)$ (1-based), compute the **correlation** and **convolution** values.
-
-::: answer
-Window $=\begin{bmatrix}3&5&7\\2&9&6\\1&3&2\end{bmatrix}$。
-Correlation：$0+5+14-2+0+6-2-3+0=\mathbf{18}$。
-Convolution：$w$ rotate 180° $=\begin{bmatrix}0&-1&-2\\1&0&-1\\2&1&0\end{bmatrix}$ → $\mathbf{-18}$。
+2. **Slope overload**（$\zeta$ 過細，訊號急升/急降時每步最多變 $\pm\zeta$ 追唔上而滯後）同 **Granular noise**（$\zeta$ 過大，訊號平緩時 1-bit 量化器無 0 輸出，喺原值上下來回震盪）。
 :::
 
-**(b)**（4 分）3×3 **median** and 3×3 **box** outputs at $(3,3)$. Which better handles the bright outlier at the centre? Why?
+---
 
-::: answer
-Sorted $1,2,2,3,\mathbf 3,5,6,7,9$ → median **3**；box $=38/9\approx\mathbf{4.22}$。Median 好啲：outlier 9 排喺尾，median 唔會揀；average 會將佢攤開。
+## Q4. Morphological Image Processing（14 分，L9）
+
+給定 $5\times 5$ Binary Image $A$（`1` 為前景）同非對稱 Structuring Element $B = \{(0,0), (0,1)\}$（原點在左格，即自己加右邊一格）：
+$$A = \begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$$
+
+**(a) (8 分)** 計算 $A \ominus B$（Erosion）、$A \oplus B$（Dilation）同 $A \circ B$（Opening）嘅 $5\times 5$ 結果（圖外為 0）。
+
+::: answer 顯示 Q4(a) 答案
+- **Erosion $A \ominus B$**（自己同右鄰皆為 1 才保留）：
+  $$\begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$$
+- **Dilation $A \oplus B$**（每個 1 保留自己並點亮右鄰）：
+  $$\begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 1 & 1 & 0 \\ 0 & 1 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$$
+- **Opening $A \circ B = (A \ominus B) \oplus B$**（將上面 Erosion 結果嘅每個 1 連同右鄰點亮）：
+  $$\begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$$
+  （可見第 4 行孤立嘅單格突出 `(4,3)` 被 Opening 削走，其餘完全保留！）
 :::
 
-**(c)**（4 分）Using $K_8=\begin{bmatrix}1&1&1\\1&-8&1\\1&1&1\end{bmatrix}$, compute $\nabla^2f$ at $(3,3)$ and the sharpened value $g=f+c\nabla^2f$.
+**(b) (6 分)** 寫出以下三個操作嘅形態學公式及核心用途：(1) Binary Hole Filling；(2) Grayscale Morphological Gradient；(3) White Top-Hat Transformation。
 
-::: answer
-Neighbours sum $=38-9=29$；$\nabla^2f=29-72=\mathbf{-43}$；centre negative → $c=-1$：$g=9+43=\mathbf{52}$。
+::: answer 顯示 Q4(b) 答案
+1. **Hole Filling**：$X_k = (X_{k-1} \oplus B) \cap I^c$，由洞內種子點 $X_0$ 迭代至 $X_k = X_{k-1}$，最後取 $X_k \cup I$。用途：填滿被前景邊界包圍嘅背景孔洞。
+2. **Morphological Gradient**：$g = (f \oplus b) - (f \ominus b)$。用途：突出灰階影像中劇烈亮度過渡（邊緣）。
+3. **White Top-Hat**：$T_{\text{hat}}(f) = f - (f \circ b)$。用途：提取暗背景上嘅細小亮物件，並校正不均勻光照。
 :::
 
-**(d)**（3 分）Is $w$ separable? Justify. What is the computational advantage of a separable 9×9 kernel?
+---
 
-::: answer
-**No**：rows $[0,1,2],[-1,0,1],[-2,-1,0]$ 唔係互相的倍數（rank = 2，separable 要 rank 1）。9×9 separable：$\frac{81}{18}=\mathbf{4.5}$。
+## Q5. Image Segmentation: Otsu, Canny & Graph Cuts（18 分，L10）
+
+**(a) (10 分)** 一幅 2-bit 灰階影像（灰階 $i \in \{0, 1, 2, 3\}$）嘅 normalized histogram 為：$p_0 = 0.4,\ p_1 = 0.1,\ p_2 = 0.2,\ p_3 = 0.3$。
+使用 **Otsu's method** 計算所有候選門檻 $k \in \{0, 1, 2\}$ 嘅 $P_1(k), m(k), \sigma_B^2(k)$，找出最佳門檻 $k^*$，並計算可分性指標 $\eta^* = \sigma_B^2(k^*)/\sigma_G^2$。
+
+::: answer 顯示 Q5(a) 答案
+- Global mean：$m_G = 0(0.4) + 1(0.1) + 2(0.2) + 3(0.3) = 0 + 0.1 + 0.4 + 0.9 = \mathbf{1.4}$
+- Global variance：$\sigma_G^2 = \sum (i - 1.4)^2 p_i = 1.96(0.4) + 0.16(0.1) + 0.36(0.2) + 2.56(0.3) = 0.784 + 0.016 + 0.072 + 0.768 = \mathbf{1.64}$
+- 逐個 $k$ 計 $\sigma_B^2(k) = \dfrac{[m_G P_1(k) - m(k)]^2}{P_1(k)(1 - P_1(k))}$：
+  - $k = 0$：$P_1 = 0.4,\ m(0) = 0 \Rightarrow \sigma_B^2(0) = \dfrac{(1.4 \times 0.4 - 0)^2}{0.4 \times 0.6} = \dfrac{0.3136}{0.24} = \mathbf{1.307}$
+  - $k = 1$：$P_1 = 0.5,\ m(1) = 0.1 \Rightarrow \sigma_B^2(1) = \dfrac{(1.4 \times 0.5 - 0.1)^2}{0.5 \times 0.5} = \dfrac{0.36}{0.25} = \mathbf{1.440}$
+  - $k = 2$：$P_1 = 0.7,\ m(2) = 0.5 \Rightarrow \sigma_B^2(2) = \dfrac{(1.4 \times 0.7 - 0.5)^2}{0.7 \times 0.3} = \dfrac{0.2304}{0.21} = \mathbf{1.097}$
+- 最佳門檻 **$k^* = 1$**（將 $\{0,1\}$ 同 $\{2,3\}$ 分開），最大 $\sigma_B^2(1) = 1.440$。
+- Separability：$\eta^* = 1.440 / 1.64 = \mathbf{0.878}$。
 :::
 
-**(e)**（3 分）Describe unsharp masking. Using the 3×3 box result from (b) as $\bar f$ and $k=1$, compute $g$ at $(3,3)$.
+**(b) (8 分)** 簡短用英文回答：
+1. Explain the role of **Nonmaxima Suppression** and **Hysteresis (Double) Thresholding** in the Canny edge detector.
+2. What is the major drawback of **Minimum Graph Cut**, and how does **Normalized Cut (Ncut)** solve it?
 
-::: answer
-Blur → mask $=f-\bar f$ → $g=f+k\cdot\text{mask}$（$k>1$ = highboost）。$g=9+(9-4.22)=\mathbf{13.78}$。
+::: answer 顯示 Q5(b) 答案
+1. **Nonmaxima suppression** thins thick gradient ridges to **single-pixel-wide edges** by suppressing any pixel whose gradient magnitude is not a local maximum along the quantized gradient direction. **Hysteresis thresholding** uses $T_H$ and $T_L$ so that weak edge pixels ($T_L \le g_N < T_H$) are retained **only if connected** to strong edge pixels ($g_N \ge T_H$), reducing spurious noise edges while preserving continuous contours.
+2. **Minimum cut** favors cutting **small sets of isolated nodes** (because few edges are cut, giving a trivially small cut cost). **Normalized cut** divides $\operatorname{cut}(A,B)$ by $\operatorname{Assoc}(A,V)$ and $\operatorname{Assoc}(B,V)$ ($\operatorname{Ncut}(A,B) = \frac{\operatorname{cut}(A,B)}{\operatorname{Assoc}(A,V)} + \frac{\operatorname{cut}(A,B)}{\operatorname{Assoc}(B,V)}$), heavily penalizing small isolated partitions since their $\operatorname{Assoc}$ denominator is tiny.
 :::
 
-## Q4（20 分）Frequency Domain【L5】
+---
 
-**(a)**（6 分）$f(x)=[2,0,1,3]$. Compute $F(0),F(1),F(2),F(3)$ using $F(u)=\sum_{x=0}^{3}f(x)e^{-j2\pi ux/4}$, and $|F(1)|$ and its phase angle.
+## Q6. Registration, Feature Extraction & Classification（16 分，L11/L12/L13）
 
-::: answer
-$F(0)=6$；$F(1)=(2-1)-j(0-3)=\mathbf{1+3j}$；$F(2)=2-0+1-3=\mathbf 0$；$F(3)=\mathbf{1-3j}$（$=F^*(1)$ ✓）。$|F(1)|=\sqrt{10}\approx\mathbf{3.162}$；phase $=\arctan(3/1)\approx\mathbf{71.57°}$。（IDFT 檢查：$f(0)=\frac{6+(1+3j)+0+(1-3j)}{4}=2$ ✓）
+**(a) (4 分)** 你需要將同一病人的 **CT 掃描**與 **MRI 掃描**進行 3D 配準。在 SSD、SAD、CC、Mutual Information (MI) 中應選哪一個目標函數？請解釋原因並寫出公式。
+
+::: answer 顯示 Q6(a) 答案
+應選 **Mutual Information (MI)**：$MI(u,v) = h(u) + h(v) - h(u,v)$（Maximize）。
+CT 與 MRI 屬於 **multi-modal images**，兩者灰階強度之間既唔相等亦唔係線性關係（所以 SSD、SAD、CC 都會失效）。MI 唔假設任何線性強度關係；當兩幅影像正確對齊時，**joint entropy $h(u,v)$ 達到最小**，從而令 **MI 最大化**。
 :::
 
-**(b)**（4 分）How do the Fourier spectrum and phase change when the image is (i) translated, (ii) rotated by 45°?
+**(b) (6 分)** 一個 4 維特徵集做 PCA（Hotelling Transform），協方差矩陣 $\mathbf{C}_x$ 嘅特徵值為 $\lambda_1 = 12,\ \lambda_2 = 5,\ \lambda_3 = 2,\ \lambda_4 = 1$。
+1. 若將維度由 4 降到 $k = 2$，重建均方誤差（MSE）是多少？保留了多少百分比的總方差？
+2. 寫出 SIFT 中剔除低對比度點同邊緣響應點嘅兩個數值準則，以及 SIFT 最終描述子嘅維度。
 
-::: answer
-(i) Translation multiplies $F$ by $e^{-j2\pi(ux_0/M+vy_0/N)}$：**spectrum unchanged, phase changes**。(ii) Rotation：**the spectrum rotates by the same 45°**（phase 亦改變）。
+::: answer 顯示 Q6(b) 答案
+1. 丟棄最小兩個特徵值 $\lambda_3, \lambda_4$：$\text{MSE} = \lambda_3 + \lambda_4 = 2 + 1 = \mathbf{3}$。
+   總方差 $= 12+5+2+1 = 20$，保留百分比 $= (12+5)/20 = \mathbf{85\%}$。
+2. 低對比度剔除：$|D(\hat{\mathbf{x}})| < 0.03$；邊緣剔除：Hessian 特徵值比 $r > 10$（$\frac{(r+1)^2}{r} > 12.1$）；描述子維度：$4 \times 4 \times 8 = \mathbf{128}$ 維。
 :::
 
-**(c)**（6 分）$D_0=20$. Give $H$ at $D=20$ and $D=40$ for ILPF, GLPF and BLPF ($n=2$). Which filter gives ringing and why?
+**(c) (6 分)** 兩個類別嘅均值向量為 $\mathbf{m}_1 = [4, 2]^T$ 同 $\mathbf{m}_2 = [2, 0]^T$。
+1. 用 **Minimum-Distance Classifier** 求兩類之間嘅線性決策邊界方程 $d_{12}(\mathbf{x}) = 0$，並分類測試點 $\mathbf{x} = [2, 3]^T$。
+2. 一個 CNN 輸入為 $32\times 32$ 影像，經過一層 kernel $5\times 5$、padding $P=0$、stride $S=1$ 嘅卷積層，再經過 $2\times 2$ Max-Pooling（stride $2$），輸出 feature map 尺寸係幾多？
 
-::: answer
-| | $D=20$ | $D=40$ |
-|---|---|---|
-| ILPF | 1 | 0 |
-| GLPF $e^{-D^2/2D_0^2}$ | 0.607 | $e^{-2}=$ 0.135 |
-| BLPF $\frac{1}{1+(D/D_0)^4}$ | 0.5 | $\frac1{17}=$ 0.0588 |
-
-**ILPF** gives ringing：its sharp cutoff corresponds to a sinc-like spatial kernel with side lobes → ripples near edges。GLPF 冇 ringing；BLPF $n=2$ 幾乎睇唔到。
-:::
-
-**(d)**（4 分）Explain high-frequency-emphasis filtering $g=\mathfrak F^{-1}\{[k_1+k_2H_{HP}]F\}$ and why it is preferred to a plain highpass filter for X-ray enhancement.
-
-::: answer
-Plain highpass sets $H(0,0)=0$ → average intensity (DC) removed → dark image with only edges。$k_1$ **offsets the transfer function so the average intensity/tonality is kept**；$k_2$ **controls how much high frequency is added** → edges sharpened while gray tones remain（例 $k_1=0.5,k_2=0.75$，之後可再 HE）。
-:::
-
-## Q5（20 分）綜合【L3/L4】
-
-**(a)**（5 分）An 8-bit pixel has value 200. Write its bit planes (8→1). If only planes 8–5 are kept, what is the reconstructed value and the storage fraction?
-
-::: answer
-$200=11001000_2$：plane 8..1 = 1,1,0,0,1,0,0,0。保留 8–5：$128+64=\mathbf{192}$；storage **1/2**。
-:::
-
-**(b)**（5 分）Each noisy frame has zero-mean uncorrelated noise with $\sigma=12$. How many frames must be averaged to get $\sigma=3$?
-
-::: answer
-$\sigma/\sqrt K=3\Rightarrow\sqrt K=4\Rightarrow K=\mathbf{16}$。
-:::
-
-**(c)**（5 分）Rotate by 90° about the origin, then translate by $(t_x,t_y)=(5,2)$. Give the single affine matrix and the image of $(3,4)$.
-
-::: answer
-$A=T\cdot R=\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}=\begin{bmatrix}0&-1&5\\1&0&2\\0&0&1\end{bmatrix}$；$(3,4)\to(-4+5,\ 3+2)=\mathbf{(1,5)}$。（次序：先做的 matrix 放右邊。）
-:::
-
-**(d)**（5 分）Bilinear interpolation: $f(0,0)=20$, $f(1,0)=60$, $f(0,1)=40$, $f(1,1)=100$. Find $f(0.5,0.25)$.
-
-::: answer
-$R_1=f(0.5,0)=0.5(20)+0.5(60)=40$；$R_2=f(0.5,1)=0.5(40)+0.5(100)=70$；$f=0.75(40)+0.25(70)=\mathbf{47.5}$。
+::: answer 顯示 Q6(c) 答案
+1. $d_1(\mathbf{x}) = 4x_1 + 2x_2 - \frac{1}{2}(16+4) = 4x_1 + 2x_2 - 10$；
+   $d_2(\mathbf{x}) = 2x_1 + 0x_2 - \frac{1}{2}(4+0) = 2x_1 - 2$；
+   決策邊界：$d_1(\mathbf{x}) - d_2(\mathbf{x}) = \mathbf{2x_1 + 2x_2 - 8 = 0}$（即 $x_1 + x_2 - 4 = 0$）。
+   代入 $\mathbf{x} = [2, 3]^T$：$2 + 3 - 4 = +1 > 0 \Rightarrow$ 屬於 **$c_1$**。
+2. Conv 輸出：$\lfloor(32 - 5 + 0)/1\rfloor + 1 = 28 \Rightarrow \mathbf{28 \times 28}$；
+   $2\times 2$ Max-Pooling（stride 2）輸出：$\mathbf{14 \times 14}$。
 :::

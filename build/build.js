@@ -42,14 +42,16 @@ const cards = parseBlocks(path.join(DATA_DIR, 'cards.txt')).map((b) => {
   const m = b.head.match(/^(\S+)\s+\[(\w+)\]/);
   if (!m) throw new Error('bad card head ' + b.head);
   const id = m[1];
-  return { id, l: +id[1], tag: m[2], f: renderText(b.fields.F[0], id, errors), b: renderText(b.fields.B[0], id, errors) };
+  const lm = id.match(/^L(\d+)/);
+  return { id, l: lm ? parseInt(lm[1], 10) : 1, tag: m[2], f: renderText(b.fields.F[0], id, errors), b: renderText(b.fields.B[0], id, errors) };
 });
 
 // ---------- quiz ----------
 const quiz = parseBlocks(path.join(DATA_DIR, 'quiz.txt')).map((b) => {
   const parts = b.head.split(/\s+/);
   const id = parts[0], type = parts[1];
-  const q = { id, l: +id[1], type, pre: parts.includes('pre'), q: renderText(b.fields.Q[0], id, errors) };
+  const lm = id.match(/^L(\d+)/);
+  const q = { id, l: lm ? parseInt(lm[1], 10) : 1, type, pre: parts.includes('pre'), q: renderText(b.fields.Q[0], id, errors) };
   const A = (b.fields.A || [''])[0].trim();
   if (type === 'mcq') { q.o = b.fields.O.map((o) => renderText(o, id, errors)); q.a = parseInt(A, 10); if (!(q.a >= 1 && q.a <= q.o.length)) errors.push(id + ' bad mcq answer'); }
   else if (type === 'num') { q.a = parseFloat(A); if (!isFinite(q.a)) errors.push(id + ' bad num'); }
@@ -75,7 +77,21 @@ function doc(file, prefix, optional) {
   return renderDoc(src, file, errors, prefix);
 }
 const notes = {};
-for (const [lid, file] of [['L1', 'L1_introduction.md'], ['L2', 'L2_fundamentals.md'], ['L3', 'L3_image_transformation.md'], ['L4', 'L4_spatial_filtering.md'], ['L5', 'L5_frequency_filtering.md']]) {
+for (const [lid, file] of [
+  ['L1', 'L1_introduction.md'],
+  ['L2', 'L2_fundamentals.md'],
+  ['L3', 'L3_image_transformation.md'],
+  ['L4', 'L4_spatial_filtering.md'],
+  ['L5', 'L5_frequency_filtering.md'],
+  ['L6', 'L6_image_restoration.md'],
+  ['L7', 'L7_color_image_processing.md'],
+  ['L8', 'L8_image_compression.md'],
+  ['L9', 'L9_morphological_image_processing.md'],
+  ['L10', 'L10_image_segmentation.md'],
+  ['L11', 'L11_image_registration.md'],
+  ['L12', 'L12_feature_extraction.md'],
+  ['L13', 'L13_image_classification.md'],
+]) {
   notes[lid] = doc(file, lid);
 }
 const formulas = doc('formulas.md', 'F').html;
@@ -112,11 +128,11 @@ const page = shell
   .replace('%%DATA%%', () => json)
   .replace('%%SCRIPTS%%', () => scripts);
 
-fs.writeFileSync(path.join(OUT, 'comp4421-midterm.html'), page);
+fs.writeFileSync(path.join(OUT, 'comp4421-final.html'), page);
 const standalone = '<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + page + '</body></html>';
-fs.writeFileSync(path.join(OUT, 'COMP4421_Midterm_Study.html'), standalone);
-if (process.argv.includes('--index')) fs.writeFileSync(path.join(SP, 'index.html'), standalone); // GitHub Pages entry
+fs.writeFileSync(path.join(OUT, 'COMP4421_Final_Study.html'), standalone);
+if (process.argv.includes('--index')) fs.writeFileSync(path.join(SP, 'index.html'), standalone);
 
-console.log('edition', edition, '| cards', cards.length, 'quiz', quiz.length, 'by lecture:', [1, 2, 3, 4, 5].map((l) => `L${l}:${cards.filter((c) => c.l === l).length}c/${quiz.filter((q) => q.l === l).length}q`).join(' '));
+console.log('edition', edition, '| cards', cards.length, 'quiz', quiz.length, 'by lecture:', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((l) => `L${l}:${cards.filter((c) => c.l === l).length}c/${quiz.filter((q) => q.l === l).length}q`).join(' '));
 console.log('page size', (page.length / 1024).toFixed(0), 'KB; json', (json.length / 1024).toFixed(0), 'KB; katex css', (kcss.length / 1024).toFixed(0), 'KB');
 if (errors.length) { console.log('ERRORS:'); errors.forEach((e) => console.log(' -', e)); process.exitCode = 1; }
