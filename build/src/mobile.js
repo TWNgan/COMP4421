@@ -96,7 +96,12 @@ function openNotesHub() {
     items.push(h('div', { class: 'sheet-sec' }, '繼續閱讀'),
       sheetBtn('resume', () => go(v, r.id), h('span', { class: 'code' }, '↩'), h('span', { class: 't' }, `${v} ${L.zh}`, h('small', {}, '§ ' + r.text))));
   }
-  items.push(h('div', { class: 'sheet-sec' }, '五章筆記'));
+  items.push(h('div', { class: 'sheet-sec' }, '極速搶分'));
+  items.push(h('div', { class: 'sheet-list' },
+    sheetBtn(currentView === 'cram3h' ? 'current' : '', () => go('cram3h'),
+      h('span', { class: 'code' }, '🔥'),
+      h('span', { class: 't' }, '3 小時零基礎保底 60% 手冊', h('small', {}, '12 個必考套路 + 保姆級手算示範')))));
+  items.push(h('div', { class: 'sheet-sec' }, '全學期筆記（L1–L13）'));
   items.push(h('div', { class: 'sheet-list' }, ...LECTURES.map((L) => {
     const st = lectureStats(L.id);
     const r = rp[L.id];
@@ -107,7 +112,7 @@ function openNotesHub() {
       bitsBar(st.mastery, st.attempted));
   })));
   items.push(h('div', { class: 'sheet-sec' }, '試前資料'));
-  items.push(h('div', { class: 'sheet-grid' }, ...[['formulas', 'ƒ', '公式總表 / 默寫'], ['phrases', 'EN', '答題金句'], ['pastpaper', '22', '2022 真題'], ['mock', '26', '2026 模擬卷'], ['assignment', 'A1', 'Assignment 1'], ['labs', '◐', '互動實驗'], ['method', '?', '學習方法']]
+  items.push(h('div', { class: 'sheet-grid' }, ...[['formulas', 'ƒ', '公式總表 / 默寫'], ['phrases', 'EN', '答題金句'], ['mock', '90m', 'Final 模擬卷'], ['assignment', 'A1–3', 'Assignments 1–3'], ['pastpaper', '22', '2022 真題'], ['labs', '◐', '互動實驗'], ['method', '?', '搶分攻略']]
     .filter(([v]) => VIEWS[v] && DATA[v] !== null)
     .map(([v, code, label]) => sheetBtn(currentView === v ? 'current' : '', () => go(v), h('span', { class: 'code' }, code), h('span', { class: 't' }, label)))));
   openSheet('筆記 · 試前資料', ...items);

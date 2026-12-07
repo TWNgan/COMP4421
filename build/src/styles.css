@@ -297,8 +297,10 @@ body.sheet-open { overflow: hidden; }
 .btn.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
 .btn.amber { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--paper); flex-wrap: wrap; }
-.seg button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--ink-2); font-size: .9rem; }
+.seg { display: inline-flex; max-width: 100%; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--paper); flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 6px 10px; cursor: pointer; color: var(--ink-2); font-size: .88rem; }
+.grid-2 > *, .stack, .panel { min-width: 0; max-width: 100%; }
+input[type="datetime-local"] { max-width: 100%; box-sizing: border-box; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent-2); color: var(--accent); font-weight: 600; }
 
