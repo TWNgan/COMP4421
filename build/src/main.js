@@ -9,7 +9,7 @@ function buildNav() {
   };
   nav.innerHTML = '';
   nav.append(
-    group('開始', [item('plan', '今日計劃', '▶'), item('method', '學習方法', '?')]),
+    group('開始', [item('plan', '今日計劃', '▶'), item('cram3h', '3小時保底60%', '🔥'), item('method', '搶分攻略', '?')]),
     group('筆記 Notes', LECTURES.map((L) => item(L.id, L.zh, L.id, h('span', { class: 'stars', title: '考試比重' }, '★'.repeat(L.stars))))),
     group('練習 Practice', [item('drills', '計數操練', '∑'), item('quiz', '測驗', 'Q'), item('cards', '閃卡', '▢'), item('labs', '互動實驗', '◐')]),
     group('試前 Exam', [DATA.pastpaper ? item('pastpaper', '2022 真題', '22') : null, DATA.assignment ? item('assignment', 'Assignments 1–3', 'A1-3') : null, item('mock', 'Final 模擬卷', '90m'), item('formulas', '公式總表 / 默寫', 'ƒ'), item('phrases', '答題金句', 'EN')].filter(Boolean)),
@@ -23,6 +23,7 @@ function buildNav() {
 function boot() {
   loadLocal();
   registerView('plan', renderPlan, { always: true });
+  registerView('cram3h', renderPaper('cram3h', 'Zero-to-60% in 180 min · 10 High-ROI Recipes', 180));
   registerView('method', renderMethod);
   LECTURES.forEach((L) => registerView(L.id, renderNotes(L.id)));
   registerView('drills', renderDrills);

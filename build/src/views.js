@@ -16,6 +16,19 @@ const A = {
 };
 
 const PLANS = {
+  '3h': {
+    name: '🔥 3 小時零基礎保底 60%（180 分鐘極限通關）',
+    days: [
+      { label: '180 分鐘高回報搶分路線（10 個必考套路 → 目標 60–75%）', sessions: [
+        ['c3a', 'Block 1 (0:00–0:35) · L6 濾波器 + Inverse / Wiener', '讀速成手冊套路 1–2（$Q>0$ 去 Pepper、Adaptive Median、$S_g=|H|^2S_f+S_n$），即做 Restoration + Wiener 各 1 題。', 35, [A.view('cram3h', '🔥 速成手冊'), A.drill('restoration', 'Restoration 操練'), A.drill('wiener', 'Wiener 操練')]],
+        ['c3b', 'Block 2 (0:35–1:10) · L8 Entropy / Huffman + Delta Modulation', '讀套路 3–4（$\\hat{H}$、Huffman prefix-free、DM 表 + Slope overload / Granular noise），即做 Entropy + DM 各 1 題。', 35, [A.view('cram3h', '🔥 速成手冊'), A.drill('huffman', 'Entropy/CR 操練'), A.drill('dm', 'DM 操練')]],
+        ['c3c', 'Block 3 (1:10–1:40) · L9 形態學 + L10 Otsu / Canny / Ncut', '讀套路 5–6（非對稱 SE、Hole filling $\\cap I^c$、Top-Hat、Otsu 3 行證明 + 手計、Canny 4 步），即做 Otsu 1 題。', 30, [A.view('cram3h', '🔥 速成手冊'), A.drill('otsu', 'Otsu 操練'), A.quiz(9), A.quiz(10)]],
+        ['c3d', 'Block 4 (1:40–2:10) · L7 RGB→HSI + L11–L13 必執公式', '讀套路 7–9（$B>G \\Rightarrow 360^\\circ-\\theta$、MI 多模態、PCA MSE、SIFT 26/0.03/10/128、Min-Dist/CNN），各做 1 題。', 30, [A.view('cram3h', '🔥 速成手冊'), A.drill('hsi', 'RGB→HSI'), A.drill('pca', 'PCA/Euler'), A.drill('cnn', 'Classifier/CNN')]],
+        ['c3e', 'Block 5 (2:10–2:35) · L3–L5 高頻期中套路（HE / Conv / 4-pt DFT）', '讀套路 10（HE 合併表、Conv rotate 180°、4-pt DFT 快捷式、Phase swap、Ringing），即做 HE + DFT 各 1 題。', 25, [A.view('cram3h', '🔥 速成手冊'), A.drill('he', 'HE 操練'), A.drill('dft4', 'DFT 操練')]],
+        ['c3f', 'Block 6 (2:35–3:00) · 25 分鐘鎖分（混合測驗 15 題 + 金句 + 公式默寫）', '訓練「一見題目即認套路」，遮住默寫 10 條核心公式 + 背 12 句英文滿分句！', 25, [A.mixed('全卷混合測驗'), A.phrases('答題金句'), A.view('formulas', '公式默寫')]],
+      ] },
+    ],
+  },
   '1': {
     name: '24 小時極限搶分（1 日衝刺）',
     days: [
@@ -146,7 +159,7 @@ function renderPlan(root) {
   const dt = h('input', { type: 'datetime-local', id: 'exam-dt', value: state.examDate && state.examDate.length > 10 ? state.examDate : (state.examDate ? state.examDate + 'T09:00' : ''), 'aria-label': '考試日期時間' });
   dt.addEventListener('change', () => { state.examDate = dt.value; commit(); VIEWS.plan.rendered = false; go('plan'); });
   const seg = h('div', { class: 'seg', role: 'group', 'aria-label': '計劃長度' });
-  [['auto', '自動'], ['1', '聽日考'], ['2', '後日考'], ['3', '大後日考']].forEach(([k, lbl]) => {
+  [['3h', '🔥 3小時保底60%'], ['auto', '自動'], ['1', '1日衝刺'], ['2', '2日計劃'], ['3', '3日計劃']].forEach(([k, lbl]) => {
     seg.appendChild(h('button', { type: 'button', 'aria-pressed': String(state.planVariant === k), onclick: () => { state.planVariant = k; commit(); VIEWS.plan.rendered = false; go('plan'); } }, lbl));
   });
   const settings = h('div', { class: 'panel' },
@@ -173,7 +186,7 @@ function renderPlan(root) {
   let last = null; try { last = localStorage.getItem('comp4421-lastview'); } catch (e) { /* ignore */ }
   const lastNames = Object.fromEntries([
     ...LECTURES.map((L) => [L.id, `${L.id} 筆記`]),
-    ['drills', '計數操練'], ['quiz', '測驗'], ['cards', '閃卡'], ['labs', '互動實驗'],
+    ['cram3h', '🔥 3小時保底60%'], ['drills', '計數操練'], ['quiz', '測驗'], ['cards', '閃卡'], ['labs', '互動實驗'],
     ['pastpaper', '2022 真題'], ['assignment', 'Assignments 1–3'], ['mock', 'Final 模擬卷'],
     ['formulas', '公式總表'], ['phrases', '答題金句'], ['method', '搶分攻略'],
   ]);
@@ -181,8 +194,9 @@ function renderPlan(root) {
   const hcCount = Object.keys(state.hc || {}).filter((k) => state.hc[k]).length;
   const quick = h('div', { class: 'panel' }, h('h2', {}, '快捷'),
     h('div', { class: 'row' },
+      h('button', { class: 'btn primary', type: 'button', onclick: () => go('cram3h') }, '🔥 3 小時保底 60% 手冊'),
       last && lastNames[last] ? h('button', { class: 'btn', type: 'button', onclick: () => { const r = NOTE_VIEWS.includes(last) ? readPos()[last] : null; go(last, r && r.id ? r.id : undefined); } }, `繼續上次：${lastNames[last]}`) : null,
-      h('button', { class: 'btn primary', type: 'button', onclick: () => openCards({}) }, `閃卡（${due} 張到期）`),
+      h('button', { class: 'btn', type: 'button', onclick: () => openCards({}) }, `閃卡（${due} 張到期）`),
       h('button', { class: 'btn', type: 'button', onclick: () => openQuiz({ mode: 'mixed' }) }, '混合測驗'),
       h('button', { class: 'btn', type: 'button', onclick: () => openQuiz({ mode: 'hc' }), disabled: hcCount ? null : true }, `高信心錯題（${hcCount}）`),
       h('button', { class: 'btn', type: 'button', onclick: () => go('drills') }, '計數操練'),

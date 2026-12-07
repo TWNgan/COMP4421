@@ -48,7 +48,7 @@ const LECTURES = [
 
 /* ---------- state ---------- */
 const STORE_KEY = 'comp4421-final-v1';
-const defaultState = () => ({ v: 1, updatedAt: 0, examDate: '2026-12-08T09:00', planVariant: 'auto', plan: {}, checks: {}, cards: {}, quiz: {}, drills: {}, blurt: {}, hc: {} });
+const defaultState = () => ({ v: 1, updatedAt: 0, examDate: '2026-12-08T09:00', planVariant: '3h', plan: {}, checks: {}, cards: {}, quiz: {}, drills: {}, blurt: {}, hc: {} });
 let state = defaultState();
 function loadLocal() {
   try {

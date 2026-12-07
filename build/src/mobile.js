@@ -1,6 +1,6 @@
 /* ===================== phone & touch: tab bar, sheets, reading position, ± key, theme ===================== */
 const NOTE_VIEWS = LECTURES.map((L) => L.id);
-const HUB_VIEWS = new Set([...NOTE_VIEWS, 'formulas', 'phrases', 'pastpaper', 'assignment', 'mock', 'labs', 'method']);
+const HUB_VIEWS = new Set([...NOTE_VIEWS, 'cram3h', 'formulas', 'phrases', 'pastpaper', 'assignment', 'mock', 'labs', 'method']);
 const READPOS_KEY = 'comp4421-final-readpos';
 const THEME_KEY = 'comp4421-theme';
 const ICON = {

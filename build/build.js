@@ -96,12 +96,13 @@ for (const [lid, file] of [
 }
 const formulas = doc('formulas.md', 'F').html;
 const method = doc('method.md', 'M').html;
+const cram3h = doc('cram3h.md', 'C3');
 const pastpaper = doc('pastpaper.md', 'PP', true);
 const assignment = doc('assignment.md', 'AS', true);
 const mock = doc('mock.md', 'MK');
 
 const edition = pastpaper && assignment ? 'full' : 'public';
-const DATA = { edition, notes, formulas, method, pastpaper, assignment, mock, cards, quiz };
+const DATA = { edition, notes, formulas, method, cram3h, pastpaper, assignment, mock, cards, quiz };
 
 // ---------- KaTeX css with inlined fonts ----------
 const kdir = path.join(__dirname, 'node_modules/katex/dist');
